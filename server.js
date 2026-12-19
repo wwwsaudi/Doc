@@ -106,7 +106,9 @@ const auditFile = path.join(DATA, 'audit.log');
 function auditLog(o) { try { fs.appendFileSync(auditFile, JSON.stringify({ t: Date.now(), ...o }) + '\n'); } catch {} }
 const hasAdmin = () => Object.values(accts).some(x => x.admin);
 function claimAdmin(acc, tc) { if (String(tc || '').toUpperCase() === 'DOC-T01' && !hasAdmin()) { acc.admin = true; } }
-function authOf(req) { const id = str(req.headers['x-aid'], 40), tok = str(req.headers['x-auth'], 80), acc = accts[id]; return acc && tok && (acc.toks || []).includes(sha(tok)) ? acc : null; }
+function uaLabel(req) { const u = String(req.headers['user-agent'] || ''); const os = /iPhone/.test(u) ? 'iPhone' : /iPad/.test(u) ? 'iPad' : /Android/.test(u) ? 'Android' : /Windows/.test(u) ? 'Windows' : /Mac OS X|Macintosh/.test(u) ? 'Mac' : /Linux/.test(u) ? 'Linux' : 'Device'; const br = /Brave/.test(u) ? 'Brave' : /Edg\//.test(u) ? 'Edge' : /OPR\//.test(u) ? 'Opera' : /Firefox|FxiOS/.test(u) ? 'Firefox' : /Chrome|CriOS/.test(u) ? 'Chrome' : /Safari/.test(u) ? 'Safari' : 'Browser'; return os + ' · ' + br; }
+function touchSess(acc, tok, req) { const h = sha(tok), se = (acc.sess || []).find(x => x.h === h); if (se && Date.now() - se.last > 60000) { se.last = Date.now(); persistAcc(); } }
+function authOf(req) { const id = str(req.headers['x-aid'], 40), tok = str(req.headers['x-auth'], 80), acc = accts[id]; if (acc && tok && (acc.toks || []).includes(sha(tok))) { touchSess(acc, tok, req); return acc; } return null; }
 const scryptP = (pw, salt) => new Promise((ok, no) => crypto.scrypt(String(pw), salt, 32, (e, k) => (e ? no(e) : ok(k.toString('hex')))));
 const tries = new Map();
 function throttle(key) { const now = Date.now(); let a = tries.get(key); if (!a || now - a.t > 600000) a = { n: 0, t: now }; a.n++; tries.set(key, a); return a.n <= 12; }
@@ -229,7 +231,7 @@ const server = http.createServer(async (req, res) => {
       let b; try { b = JSON.parse(await body(req, 3_000_000)); } catch { return json(res, 400, { error: 'json' }); }
       b = b || {};
       const find = (idv) => { const k = str(idv, 120).toLowerCase(); return Object.values(accts).find(x => x.handle.toLowerCase() === k || x.email === k); };
-      const newTok = acc => { const tok = crypto.randomBytes(24).toString('hex'); acc.toks = [...(acc.toks || []).slice(-7), sha(tok)]; return tok; };
+      const newTok = acc => { const tok = crypto.randomBytes(24).toString('hex'), h = sha(tok); acc.toks = [...(acc.toks || []).slice(-7), h]; acc.sess = [...(acc.sess || []).filter(x => acc.toks.includes(x.h)), { h, ua: uaLabel(req), t: Date.now(), last: Date.now() }]; return tok; };
       const blobOf = acc => { let bl = {}; try { bl = JSON.parse(acc.blob || '{}'); } catch {} const pd = pend[acc.handle.toLowerCase()]; if (pd) applyPatchSrv(bl, pd.patch); return bl; };
       if (u.pathname === '/api/auth/register') {
         if (!throttle('reg:' + ip)) return json(res, 429, { error: 'slow' });
@@ -274,8 +276,16 @@ const server = http.createServer(async (req, res) => {
         if (!acc || !tok || !(acc.toks || []).includes(sha(tok))) return json(res, 401, { error: 'auth' });
         if ((await scryptP(str(b.old, 200), acc.salt)) !== acc.hash) return json(res, 401, { error: 'bad' });
         const np = str(b.pw, 200); if (np.length < 6) return json(res, 400, { error: 'short' });
-        acc.salt = crypto.randomBytes(16).toString('hex'); acc.hash = await scryptP(np, acc.salt); acc.toks = [sha(tok)]; persistAcc();
+        acc.salt = crypto.randomBytes(16).toString('hex'); acc.hash = await scryptP(np, acc.salt); acc.toks = [sha(tok)]; acc.sess = (acc.sess || []).filter(x => x.h === sha(tok)); persistAcc();
         return json(res, 200, { ok: true });
+      }
+      if (['/api/auth/sessions', '/api/auth/logout-others', '/api/auth/logout', '/api/auth/ping'].includes(u.pathname)) {
+        const acc = authOf(req); if (!acc) return json(res, 401, { error: 'auth' });
+        const cur = sha(str(req.headers['x-auth'], 80));
+        if (u.pathname === '/api/auth/ping') return json(res, 200, { ok: true });
+        if (u.pathname === '/api/auth/logout') { acc.toks = (acc.toks || []).filter(x => x !== cur); acc.sess = (acc.sess || []).filter(x => x.h !== cur); persistAcc(); auditLog({ by: acc.handle, ev: 'logout' }); return json(res, 200, { ok: true }); }
+        if (u.pathname === '/api/auth/logout-others') { const n = (acc.toks || []).length - 1; acc.toks = [cur]; acc.sess = (acc.sess || []).filter(x => x.h === cur); persistAcc(); auditLog({ by: acc.handle, ev: 'logout-others', n }); return json(res, 200, { ok: true, closed: Math.max(0, n) }); }
+        return json(res, 200, { ok: true, sessions: (acc.sess || []).map(x => ({ id: x.h.slice(0, 10), ua: x.ua, t: x.t, last: x.last, current: x.h === cur })).sort((a, b) => b.last - a.last) });
       }
       return json(res, 404, { error: 'not-found' });
     }
