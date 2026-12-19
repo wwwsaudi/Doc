@@ -14,6 +14,17 @@ const MAX_BODY = 512 * 1024;
 const MAX_CLIENTS = 500;
 fs.mkdirSync(DATA, { recursive: true });
 const DIR_FILE = path.join(DATA, 'dir.json');
+const PEND_FILE = path.join(DATA, 'pend.json');
+const TOMB_FILE = path.join(DATA, 'tomb.json');
+const ACC_FILE = path.join(DATA, 'accts.json');
+let tomb = {}; try { tomb = JSON.parse(fs.readFileSync(TOMB_FILE, 'utf8')); } catch { tomb = {}; }
+let accts = {}; try { accts = JSON.parse(fs.readFileSync(ACC_FILE, 'utf8')); } catch { accts = {}; }   // id -> { id, handle, email, phone, salt, hash, toks[], blob }
+const saveJson = (file, obj) => { const tmp = file + '.tmp'; fs.writeFile(tmp, JSON.stringify(obj), err => { if (!err) fs.rename(tmp, file, () => {}); }); };
+let accT = null; const persistAcc = () => { clearTimeout(accT); accT = setTimeout(() => saveJson(ACC_FILE, accts), 400); };
+const persistTomb = () => saveJson(TOMB_FILE, tomb);
+let pend = {};                      // handle(lowercase) -> latest account directive from the admin, kept until the owner acknowledges it
+try { pend = JSON.parse(fs.readFileSync(PEND_FILE, 'utf8')); } catch { pend = {}; }
+function persistPend() { const tmp = PEND_FILE + '.tmp'; fs.writeFile(tmp, JSON.stringify(pend), err => { if (!err) fs.rename(tmp, PEND_FILE, () => {}); }); }
 
 /* ---------- public directory ---------- */
 let dir = {};                       // id -> { pub, th }  (th = sha256 of the owner's secret token)
@@ -39,6 +50,7 @@ function clean(b) {                 // whitelist: nothing private can pass throu
     hide: { birth: !!hide.birth, followers: !!hide.followers, following: !!hide.following, lastseen: !!hide.lastseen },
     country: b.country && typeof b.country === 'object' ? { ar: str(b.country.ar, 30), en: str(b.country.en, 30) } : null,
     sched: Array.isArray(b.sched) ? b.sched.slice(0, 5).map(x => ({ id: str(x.id, 20), title: str(x.title, 60), at: num(x.at) })) : [],
+    tc: str(b.tc, 8),
     following: Array.isArray(b.following) ? b.following.slice(0, 2000).map(x => str(x, 16)).filter(Boolean) : [],
   };
   if (bi) o.birth = { d: num(bi.d), m: num(bi.m), y: o.hide.birth ? 0 : num(bi.y) };
@@ -75,12 +87,32 @@ fetchWorld();
 
 /* ---------- http helpers ---------- */
 const json = (res, code, obj) => { res.writeHead(code, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }); res.end(JSON.stringify(obj)); };
-const body = req => new Promise((ok, no) => {
+const body = (req, lim) => new Promise((ok, no) => {
   let n = 0; const ch = [];
-  req.on('data', d => { n += d.length; if (n > MAX_BODY) { no(new Error('big')); req.destroy(); } else ch.push(d); });
+  req.on('data', d => { n += d.length; if (n > (lim || MAX_BODY)) { no(new Error('big')); req.destroy(); } else ch.push(d); });
   req.on('end', () => ok(Buffer.concat(ch).toString('utf8')));
   req.on('error', no);
 });
+function applyPatchSrv(x, p) {
+  if (p.status) x.status = p.status;
+  if ('sanction' in p) { if (p.sanction) x.sanction = p.sanction; else delete x.sanction; }
+  if ('deletedBy' in p) { if (p.deletedBy) { x.deletedBy = p.deletedBy; x.deletedAt = p.deletedAt || Date.now(); } else { delete x.deletedBy; delete x.deletedAt; } }
+  if (p.verify) x.verify = p.verify;
+  if ('role' in p) { if (p.role) { x.role = p.role; if (p.perms) x.perms = p.perms; } else { delete x.role; delete x.perms; } }
+  if (p.newHandle) x.handle = p.newHandle;
+  if (p.premiumPaid) x.premiumPaid = true;
+}
+const auditFile = path.join(DATA, 'audit.log');
+function auditLog(o) { try { fs.appendFileSync(auditFile, JSON.stringify({ t: Date.now(), ...o }) + '\n'); } catch {} }
+const hasAdmin = () => Object.values(accts).some(x => x.admin);
+function claimAdmin(acc, tc) { if (String(tc || '').toUpperCase() === 'DOC-T01' && !hasAdmin()) { acc.admin = true; } }
+function authOf(req) { const id = str(req.headers['x-aid'], 40), tok = str(req.headers['x-auth'], 80), acc = accts[id]; return acc && tok && (acc.toks || []).includes(sha(tok)) ? acc : null; }
+const scryptP = (pw, salt) => new Promise((ok, no) => crypto.scrypt(String(pw), salt, 32, (e, k) => (e ? no(e) : ok(k.toString('hex')))));
+const tries = new Map();
+function throttle(key) { const now = Date.now(); let a = tries.get(key); if (!a || now - a.t > 600000) a = { n: 0, t: now }; a.n++; tries.set(key, a); return a.n <= 12; }
+setInterval(() => { const now = Date.now(); for (const [k, a] of tries) if (now - a.t > 600000) tries.delete(k); }, 300000);
+const cleanPhone = v => str(v, 24).replace(/[^0-9+]/g, '');
+const mailOk = v => /^[^\s@]{1,64}@[^\s@]{1,100}$/.test(v);
 const SEC = {
   'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer',
   'permissions-policy': 'camera=(self), microphone=(self), geolocation=(self)',
@@ -128,7 +160,43 @@ const server = http.createServer(async (req, res) => {
       const raw = await body(req);
       let m; try { m = JSON.parse(raw); } catch { return json(res, 400, { error: 'json' }); }
       if (!m || typeof m !== 'object' || typeof m.t !== 'string' || m.t.length > 24) return json(res, 400, { error: 'msg' });
-      if (m.t === 'srv-id') { c.h = str(m.h, 16).toLowerCase(); res.writeHead(204); return res.end(); }
+      if (m.t === 'srv-id') {
+        c.h = str(m.h, 16).toLowerCase();
+        if (pend[c.h]) { try { send(c.res, JSON.stringify(pend[c.h])); } catch {} }
+        res.writeHead(204); return res.end();
+      }
+      if (m.t === 'acctdir') {                // staff → account owner: the sender must hold a valid server session of an admin/mod account
+        const who = authOf(req);
+        if (!who || !(who.admin || who.mod)) return json(res, 403, { error: 'forbidden' });
+        const to = str(m.h, 16).toLowerCase(), p = m.patch && typeof m.patch === 'object' ? m.patch : {}, np = {};
+        if (!to) return json(res, 400, { error: 'h' });
+        const tgt = Object.values(accts).find(x => x.handle.toLowerCase() === to);
+        if (tgt && (tgt.admin || tgt === who)) return json(res, 403, { error: 'protected' });
+        if (tgt && tgt.mod && !who.admin) return json(res, 403, { error: 'protected' });
+        if (!who.admin && (('role' in p) || p.premiumPaid || p.newHandle || p.status === 'deleted')) return json(res, 403, { error: 'admin-only' });
+        auditLog({ by: who.handle, to, patch: p });
+        if (typeof p.status === 'string') np.status = str(p.status, 10);
+        if ('sanction' in p) np.sanction = p.sanction && typeof p.sanction === 'object' ? { type: str(p.sanction.type, 8), reason: str(p.sanction.reason, 200), until: num(p.sanction.until), days: num(p.sanction.days) } : null;
+        if ('deletedBy' in p) { np.deletedBy = str(p.deletedBy, 10); np.deletedAt = num(p.deletedAt); }
+        if (p.verify && typeof p.verify === 'object') np.verify = { s: str(p.verify.s, 10), free: !!p.verify.free };
+        if ('role' in p) { np.role = str(p.role, 6); np.perms = p.perms && typeof p.perms === 'object' ? { approveAccounts: !!p.perms.approveAccounts, reports: !!p.perms.reports } : null; }
+        if (typeof p.newHandle === 'string' && /^[A-Za-z0-9\u0621-\u064A]{1,16}$/.test(p.newHandle)) np.newHandle = p.newHandle;
+        if (p.premiumPaid) np.premiumPaid = true;
+        if (tgt && 'role' in np) { tgt.mod = np.role === 'mod'; persistAcc(); }
+        const prev = pend[to] || { patch: {} };
+        const d = { t: 'acctdir', h: to, id: str(m.id, 30), by: who.handle, patch: { ...prev.patch, ...np } };
+        pend[to] = d; persistPend();
+        const acc = Object.values(accts).find(x => x.handle.toLowerCase() === to);        // keep the server copy of the account in step
+        if (acc) { try { const bl = JSON.parse(acc.blob || '{}'); applyPatchSrv(bl, np); acc.blob = JSON.stringify(bl); if (np.newHandle && !Object.values(accts).some(x => x !== acc && x.handle.toLowerCase() === np.newHandle.toLowerCase())) acc.handle = np.newHandle; persistAcc(); } catch {} }
+        const raw2 = JSON.stringify(d);
+        for (const [k, cl] of clients) if (cl.h && cl.h === to) { try { send(cl.res, raw2); } catch { clients.delete(k); } }
+        res.writeHead(204); return res.end();
+      }
+      if (m.t === 'acctack') {
+        const to = str(m.h, 16).toLowerCase();
+        if (pend[to] && pend[to].id === str(m.id, 30)) { delete pend[to]; persistPend(); }
+        res.writeHead(204); return res.end();
+      }
       if (m.t === 'dm' || m.t === 'dmreq' || m.t === 'dmacc' || m.t === 'sgift') {          // private: only to the addressee
         const to = str(m.to, 16).toLowerCase(), raw2 = JSON.stringify(m);
         for (const [k, cl] of clients) if (k !== cid && cl.h && cl.h === to) { try { send(cl.res, raw2); } catch { clients.delete(k); } }
@@ -138,7 +206,7 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(204); return res.end();
     }
     if (req.method === 'GET' && u.pathname === '/api/dir') {
-      return json(res, 200, { list: Object.values(dir).map(r => ({ ...r.pub })) });
+      return json(res, 200, { list: Object.values(dir).map(r => ({ ...r.pub })), deleted: Object.values(tomb) });
     }
     if (req.method === 'POST' && u.pathname === '/api/dir/put') {
       const tok = str(req.headers['x-tok'], 80);
@@ -152,6 +220,74 @@ const server = http.createServer(async (req, res) => {
       if (lc === 'a' && !(cur && cur.pub.handle.toLowerCase() === 'a')) return json(res, 409, { error: 'reserved' });
       for (const r of Object.values(dir)) if (r.pub.id !== p.id && r.pub.handle.toLowerCase() === lc) return json(res, 409, { error: 'handle-taken' });
       dir[p.id] = { pub: p, th: sha(tok) }; persist();
+      if (tomb[p.id]) { delete tomb[p.id]; persistTomb(); }
+      broadcast(JSON.stringify({ t: 'dirchg' }), null);
+      return json(res, 200, { ok: true });
+    }
+    if (u.pathname.startsWith('/api/auth/') && req.method === 'POST') {
+      const ip = str(String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim(), 60);
+      let b; try { b = JSON.parse(await body(req, 3_000_000)); } catch { return json(res, 400, { error: 'json' }); }
+      b = b || {};
+      const find = (idv) => { const k = str(idv, 120).toLowerCase(); return Object.values(accts).find(x => x.handle.toLowerCase() === k || x.email === k); };
+      const newTok = acc => { const tok = crypto.randomBytes(24).toString('hex'); acc.toks = [...(acc.toks || []).slice(-7), sha(tok)]; return tok; };
+      const blobOf = acc => { let bl = {}; try { bl = JSON.parse(acc.blob || '{}'); } catch {} const pd = pend[acc.handle.toLowerCase()]; if (pd) applyPatchSrv(bl, pd.patch); return bl; };
+      if (u.pathname === '/api/auth/register') {
+        if (!throttle('reg:' + ip)) return json(res, 429, { error: 'slow' });
+        const id = str(b.id, 40), handle = str(b.handle, 16), email = str(b.email, 120).toLowerCase(), phone = cleanPhone(b.phone), pw = str(b.pw, 200);
+        if (!id || !/^[A-Za-z0-9\u0621-\u064A]{1,16}$/.test(handle) || !mailOk(email) || phone.length < 6 || pw.length < 6) return json(res, 400, { error: 'fields' });
+        const cur = accts[id];
+        if (cur) {                                    // already known: only the owner (right password) may overwrite it
+          if (!throttle('pw:' + id)) return json(res, 429, { error: 'slow' });
+          if ((await scryptP(pw, cur.salt)) !== cur.hash) return json(res, 401, { error: 'bad' });
+          claimAdmin(cur, b.tc); const tok = newTok(cur); persistAcc(); return json(res, 200, { ok: true, token: tok, admin: !!cur.admin });
+        }
+        const all = Object.values(accts);
+        if (all.some(x => x.handle.toLowerCase() === handle.toLowerCase())) return json(res, 409, { error: 'handle' });
+        if (all.some(x => x.email === email)) return json(res, 409, { error: 'email' });
+        if (all.some(x => x.phone === phone)) return json(res, 409, { error: 'phone' });
+        const salt = crypto.randomBytes(16).toString('hex'), acc = { id, handle, email, phone, salt, hash: await scryptP(pw, salt), toks: [], blob: JSON.stringify(b.acct && typeof b.acct === 'object' ? b.acct : {}), t: Date.now() };
+        claimAdmin(acc, b.tc); const tok = newTok(acc); accts[id] = acc; persistAcc();
+        return json(res, 200, { ok: true, token: tok, admin: !!acc.admin });
+      }
+      if (u.pathname === '/api/auth/login') {
+        const acc = find(b.id), pw = str(b.pw, 200);
+        if (!throttle('lg:' + ip) || !throttle('lg:' + str(b.id, 60).toLowerCase())) return json(res, 429, { error: 'slow' });
+        if (!acc) return json(res, 404, { error: 'nouser' });
+        if ((await scryptP(pw, acc.salt)) !== acc.hash) return json(res, 401, { error: 'bad' });
+        const tok = newTok(acc); persistAcc();
+        { const bl = blobOf(acc); if (acc.admin) bl.role = 'admin'; else if (acc.mod) bl.role = 'mod'; else if (bl.role) delete bl.role; return json(res, 200, { ok: true, token: tok, id: acc.id, acct: bl, admin: !!acc.admin }); }
+      }
+      if (u.pathname === '/api/auth/sync') {
+        const acc = accts[str(b.id, 40)], tok = str(req.headers['x-auth'], 80);
+        if (!acc || !tok || !(acc.toks || []).includes(sha(tok))) return json(res, 401, { error: 'auth' });
+        if (!b.acct || typeof b.acct !== 'object') return json(res, 400, { error: 'acct' });
+        const a = b.acct, all = Object.values(accts).filter(x => x !== acc);
+        if (typeof a.handle === 'string' && /^[A-Za-z0-9\u0621-\u064A]{1,16}$/.test(a.handle) && !all.some(x => x.handle.toLowerCase() === a.handle.toLowerCase())) acc.handle = a.handle;
+        const em = str(a.email, 120).toLowerCase(); if (mailOk(em) && !all.some(x => x.email === em)) acc.email = em;
+        const ph = cleanPhone(a.phone); if (ph.length >= 6 && !all.some(x => x.phone === ph)) acc.phone = ph;
+        const bl = { ...a }; if (acc.admin) bl.role = 'admin'; else if (acc.mod) bl.role = 'mod'; else delete bl.role; const pd = pend[acc.handle.toLowerCase()]; if (pd) applyPatchSrv(bl, pd.patch);   // never let a stale device undo a pending admin action
+        acc.blob = JSON.stringify(bl); persistAcc();
+        return json(res, 200, { ok: true });
+      }
+      if (u.pathname === '/api/auth/pw') {
+        const acc = accts[str(b.id, 40)], tok = str(req.headers['x-auth'], 80);
+        if (!acc || !tok || !(acc.toks || []).includes(sha(tok))) return json(res, 401, { error: 'auth' });
+        if ((await scryptP(str(b.old, 200), acc.salt)) !== acc.hash) return json(res, 401, { error: 'bad' });
+        const np = str(b.pw, 200); if (np.length < 6) return json(res, 400, { error: 'short' });
+        acc.salt = crypto.randomBytes(16).toString('hex'); acc.hash = await scryptP(np, acc.salt); acc.toks = [sha(tok)]; persistAcc();
+        return json(res, 200, { ok: true });
+      }
+      return json(res, 404, { error: 'not-found' });
+    }
+    if (req.method === 'POST' && u.pathname === '/api/dir/del') {
+      const tok = str(req.headers['x-tok'], 80);
+      if (tok.length < 16) return json(res, 401, { error: 'tok' });
+      let b; try { b = JSON.parse(await body(req)); } catch { return json(res, 400, { error: 'json' }); }
+      const id = str(b && b.id, 40), cur = dir[id];
+      if (!cur) return json(res, 200, { ok: true });
+      if (cur.th !== sha(tok)) return json(res, 403, { error: 'owner' });
+      tomb[id] = { id, handle: cur.pub.handle, name: cur.pub.name, color: cur.pub.color, t: Date.now(), by: str(b.by, 8) === 'admin' ? 'admin' : 'self' }; persistTomb();
+      delete dir[id]; persist();
       broadcast(JSON.stringify({ t: 'dirchg' }), null);
       return json(res, 200, { ok: true });
     }
@@ -162,4 +298,4 @@ const server = http.createServer(async (req, res) => {
 });
 server.keepAliveTimeout = 65000;
 server.listen(PORT, () => console.log('Doc server on :' + PORT));
-process.on('SIGTERM', () => { try { fs.writeFileSync(DIR_FILE, JSON.stringify(dir)); } catch {} process.exit(0); });
+process.on('SIGTERM', () => { try { fs.writeFileSync(DIR_FILE, JSON.stringify(dir)); fs.writeFileSync(ACC_FILE, JSON.stringify(accts)); fs.writeFileSync(PEND_FILE, JSON.stringify(pend)); fs.writeFileSync(TOMB_FILE, JSON.stringify(tomb)); } catch {} process.exit(0); });
