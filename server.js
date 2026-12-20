@@ -16,6 +16,12 @@ fs.mkdirSync(DATA, { recursive: true });
 const DIR_FILE = path.join(DATA, 'dir.json');
 const PEND_FILE = path.join(DATA, 'pend.json');
 const TOMB_FILE = path.join(DATA, 'tomb.json');
+const CODES_FILE = path.join(DATA, 'codes.json'), PWR_FILE = path.join(DATA, 'pwreq.json');
+let codes = {}, pwreq = {};
+try { codes = JSON.parse(fs.readFileSync(CODES_FILE, 'utf8')); } catch {}
+try { pwreq = JSON.parse(fs.readFileSync(PWR_FILE, 'utf8')); } catch {}
+const saveCodes = () => saveJson(CODES_FILE, codes), savePwr = () => saveJson(PWR_FILE, pwreq);
+const TCODE = v => { const c = String(v || '').trim().toUpperCase(); const m = /^DOC-T(\d{2})$/.exec(c); return m && +m[1] >= 1 && +m[1] <= 35 ? c : ''; };
 const ACC_FILE = path.join(DATA, 'accts.json');
 let tomb = {}; try { tomb = JSON.parse(fs.readFileSync(TOMB_FILE, 'utf8')); } catch { tomb = {}; }
 let accts = {}; try { accts = JSON.parse(fs.readFileSync(ACC_FILE, 'utf8')); } catch { accts = {}; }   // id -> { id, handle, email, phone, salt, hash, toks[], blob }
@@ -105,13 +111,18 @@ function applyPatchSrv(x, p) {
 const auditFile = path.join(DATA, 'audit.log');
 function auditLog(o) { try { fs.appendFileSync(auditFile, JSON.stringify({ t: Date.now(), ...o }) + '\n'); } catch {} }
 const hasAdmin = () => Object.values(accts).some(x => x.admin);
+// A test code belongs to the first account that claims it (T35 is reserved: only an admin can grant it).
+function effCode(id, raw) { const c = TCODE(raw); if (!c) return { code: '', ok: true };
+  if (codes[c] && codes[c] !== id) return { code: '', ok: false };
+  if (!codes[c]) { if (c === 'DOC-T35') return { code: '', ok: false }; codes[c] = id; saveCodes(); }
+  return { code: c, ok: true }; }
 function claimAdmin(acc, tc) { if (String(tc || '').toUpperCase() === 'DOC-T01' && !hasAdmin()) { acc.admin = true; } }
 function uaLabel(req) { const u = String(req.headers['user-agent'] || ''); const os = /iPhone/.test(u) ? 'iPhone' : /iPad/.test(u) ? 'iPad' : /Android/.test(u) ? 'Android' : /Windows/.test(u) ? 'Windows' : /Mac OS X|Macintosh/.test(u) ? 'Mac' : /Linux/.test(u) ? 'Linux' : 'Device'; const br = /Brave/.test(u) ? 'Brave' : /Edg\//.test(u) ? 'Edge' : /OPR\//.test(u) ? 'Opera' : /Firefox|FxiOS/.test(u) ? 'Firefox' : /Chrome|CriOS/.test(u) ? 'Chrome' : /Safari/.test(u) ? 'Safari' : 'Browser'; return os + ' · ' + br; }
 function touchSess(acc, tok, req) { const h = sha(tok), se = (acc.sess || []).find(x => x.h === h); if (se && Date.now() - se.last > 60000) { se.last = Date.now(); persistAcc(); } }
 function authOf(req) { const id = str(req.headers['x-aid'], 40), tok = str(req.headers['x-auth'], 80), acc = accts[id]; if (acc && tok && (acc.toks || []).includes(sha(tok))) { touchSess(acc, tok, req); return acc; } return null; }
 const scryptP = (pw, salt) => new Promise((ok, no) => crypto.scrypt(String(pw), salt, 32, (e, k) => (e ? no(e) : ok(k.toString('hex')))));
 const tries = new Map();
-function throttle(key) { const now = Date.now(); let a = tries.get(key); if (!a || now - a.t > 600000) a = { n: 0, t: now }; a.n++; tries.set(key, a); return a.n <= 12; }
+function throttle(key, max) { const now = Date.now(); let a = tries.get(key); if (!a || now - a.t > 600000) a = { n: 0, t: now }; a.n++; tries.set(key, a); return a.n <= (max || 12); }
 setInterval(() => { const now = Date.now(); for (const [k, a] of tries) if (now - a.t > 600000) tries.delete(k); }, 300000);
 const cleanPhone = v => str(v, 24).replace(/[^0-9+]/g, '');
 const mailOk = v => /^[^\s@]{1,64}@[^\s@]{1,100}$/.test(v);
@@ -124,9 +135,10 @@ function ice() {
   if (process.env.TURN_URL) l.push({ urls: process.env.TURN_URL.split(','), username: process.env.TURN_USER || '', credential: process.env.TURN_PASS || '' });
   return l;
 }
+function appVer() { try { const st = fs.statSync(APP); return crypto.createHash('sha1').update(st.size + ':' + st.mtimeMs).digest('hex').slice(0, 10); } catch { return '0'; } }
 function page() {
   let h = fs.readFileSync(APP, 'utf8');
-  const inj = '<script>window.DOC_SERVER=1;window.DOC_ICE=' + JSON.stringify(ice()).replace(/</g, '\\u003c') + ';</script>';
+  const inj = '<script>window.DOC_SERVER=1;window.DOC_VER="' + appVer() + '";window.DOC_ICE=' + JSON.stringify(ice()).replace(/</g, '\\u003c') + ';</script>';
   return h.includes('<head>') ? h.replace('<head>', '<head>' + inj) : inj + h;
 }
 
@@ -207,6 +219,7 @@ const server = http.createServer(async (req, res) => {
       broadcast(JSON.stringify(m), cid);
       res.writeHead(204); return res.end();
     }
+    if (req.method === 'GET' && u.pathname === '/api/ver') return json(res, 200, { v: appVer() });
     if (req.method === 'GET' && u.pathname === '/api/dir') {
       return json(res, 200, { list: Object.values(dir).map(r => ({ ...r.pub })), deleted: Object.values(tomb) });
     }
@@ -234,30 +247,30 @@ const server = http.createServer(async (req, res) => {
       const newTok = acc => { const tok = crypto.randomBytes(24).toString('hex'), h = sha(tok); acc.toks = [...(acc.toks || []).slice(-7), h]; acc.sess = [...(acc.sess || []).filter(x => acc.toks.includes(x.h)), { h, ua: uaLabel(req), t: Date.now(), last: Date.now() }]; return tok; };
       const blobOf = acc => { let bl = {}; try { bl = JSON.parse(acc.blob || '{}'); } catch {} const pd = pend[acc.handle.toLowerCase()]; if (pd) applyPatchSrv(bl, pd.patch); return bl; };
       if (u.pathname === '/api/auth/register') {
-        if (!throttle('reg:' + ip)) return json(res, 429, { error: 'slow' });
+        if (!throttle('reg:' + ip, 80)) return json(res, 429, { error: 'slow' });
         const id = str(b.id, 40), handle = str(b.handle, 16), email = str(b.email, 120).toLowerCase(), phone = cleanPhone(b.phone), pw = str(b.pw, 200);
         if (!id || !/^[A-Za-z0-9\u0621-\u064A]{1,16}$/.test(handle) || !mailOk(email) || phone.length < 6 || pw.length < 6) return json(res, 400, { error: 'fields' });
         const cur = accts[id];
         if (cur) {                                    // already known: only the owner (right password) may overwrite it
           if (!throttle('pw:' + id)) return json(res, 429, { error: 'slow' });
           if ((await scryptP(pw, cur.salt)) !== cur.hash) return json(res, 401, { error: 'bad' });
-          claimAdmin(cur, b.tc); const tok = newTok(cur); persistAcc(); return json(res, 200, { ok: true, token: tok, admin: !!cur.admin });
+          const ec0 = effCode(id, b.tc); claimAdmin(cur, ec0.code); const tok = newTok(cur); persistAcc(); return json(res, 200, { ok: true, token: tok, admin: !!cur.admin, codeOk: ec0.ok });
         }
         const all = Object.values(accts);
         if (all.some(x => x.handle.toLowerCase() === handle.toLowerCase())) return json(res, 409, { error: 'handle' });
         if (all.some(x => x.email === email)) return json(res, 409, { error: 'email' });
         if (all.some(x => x.phone === phone)) return json(res, 409, { error: 'phone' });
         const salt = crypto.randomBytes(16).toString('hex'), acc = { id, handle, email, phone, salt, hash: await scryptP(pw, salt), toks: [], blob: JSON.stringify(b.acct && typeof b.acct === 'object' ? b.acct : {}), t: Date.now() };
-        claimAdmin(acc, b.tc); const tok = newTok(acc); accts[id] = acc; persistAcc();
-        return json(res, 200, { ok: true, token: tok, admin: !!acc.admin });
+        const ec1 = effCode(id, b.tc); claimAdmin(acc, ec1.code); const tok = newTok(acc); accts[id] = acc; persistAcc();
+        return json(res, 200, { ok: true, token: tok, admin: !!acc.admin, codeOk: ec1.ok });
       }
       if (u.pathname === '/api/auth/login') {
         const acc = find(b.id), pw = str(b.pw, 200);
-        if (!throttle('lg:' + ip) || !throttle('lg:' + str(b.id, 60).toLowerCase())) return json(res, 429, { error: 'slow' });
+        if (!throttle('lg:' + ip, 150) || !throttle('lg:' + str(b.id, 60).toLowerCase())) return json(res, 429, { error: 'slow' });
         if (!acc) return json(res, 404, { error: 'nouser' });
         if ((await scryptP(pw, acc.salt)) !== acc.hash) return json(res, 401, { error: 'bad' });
         const tok = newTok(acc); persistAcc();
-        { const bl = blobOf(acc); if (acc.admin) bl.role = 'admin'; else if (acc.mod) bl.role = 'mod'; else if (bl.role) delete bl.role; return json(res, 200, { ok: true, token: tok, id: acc.id, acct: bl, admin: !!acc.admin }); }
+        { const bl = blobOf(acc); if (acc.admin) bl.role = 'admin'; else if (acc.mod) bl.role = 'mod'; else if (bl.role) delete bl.role; return json(res, 200, { ok: true, token: tok, id: acc.id, acct: bl, admin: !!acc.admin, must: !!acc.must }); }
       }
       if (u.pathname === '/api/auth/sync') {
         const acc = accts[str(b.id, 40)], tok = str(req.headers['x-auth'], 80);
@@ -271,12 +284,37 @@ const server = http.createServer(async (req, res) => {
         acc.blob = JSON.stringify(bl); persistAcc();
         return json(res, 200, { ok: true });
       }
+      if (u.pathname === '/api/auth/pwreq') {              // user (after 3 failed tries) asks the admins for a new password
+        if (!throttle('pwr:' + ip, 30)) return json(res, 429, { error: 'slow' });
+        const acc = find(b.id);
+        if (acc && !acc.admin) { pwreq[acc.handle.toLowerCase()] = { handle: acc.handle, name: str((() => { try { return JSON.parse(acc.blob || '{}').name; } catch { return ''; } })(), 60) || acc.handle, t: Date.now() }; savePwr(); }
+        return json(res, 200, { ok: true });              // same answer whether or not the account exists
+      }
+      if (u.pathname === '/api/auth/pwreqs') {
+        const who = authOf(req); if (!who || !who.admin) return json(res, 403, { error: 'forbidden' });
+        return json(res, 200, { ok: true, list: Object.values(pwreq).sort((a, b2) => a.t - b2.t) });
+      }
+      if (u.pathname === '/api/auth/pwissue') {
+        const who = authOf(req); if (!who || !who.admin) return json(res, 403, { error: 'forbidden' });
+        const h = str(b.handle, 16).toLowerCase(), tmp = str(b.temp, 200), acc = Object.values(accts).find(x => x.handle.toLowerCase() === h);
+        if (!acc || acc.admin || tmp.length < 6) return json(res, 400, { error: 'bad' });
+        acc.salt = crypto.randomBytes(16).toString('hex'); acc.hash = await scryptP(tmp, acc.salt); acc.must = true; acc.toks = []; acc.sess = []; persistAcc();
+        delete pwreq[h]; savePwr(); auditLog({ by: who.handle, act: 'pwissue', target: acc.handle });
+        return json(res, 200, { ok: true });
+      }
+      if (u.pathname === '/api/auth/codegrant') {          // admin hands a test code (e.g. T01/T35) to another account, as a plain user
+        const who = authOf(req); if (!who || !who.admin) return json(res, 403, { error: 'forbidden' });
+        const c = TCODE(b.code), h = str(b.handle, 16).toLowerCase(), acc = Object.values(accts).find(x => x.handle.toLowerCase() === h);
+        if (!c || !acc || acc.admin) return json(res, 400, { error: 'bad' });
+        codes[c] = acc.id; saveCodes(); auditLog({ by: who.handle, act: 'codegrant', code: c, target: acc.handle });
+        return json(res, 200, { ok: true });
+      }
       if (u.pathname === '/api/auth/pw') {
         const acc = accts[str(b.id, 40)], tok = str(req.headers['x-auth'], 80);
         if (!acc || !tok || !(acc.toks || []).includes(sha(tok))) return json(res, 401, { error: 'auth' });
         if ((await scryptP(str(b.old, 200), acc.salt)) !== acc.hash) return json(res, 401, { error: 'bad' });
         const np = str(b.pw, 200); if (np.length < 6) return json(res, 400, { error: 'short' });
-        acc.salt = crypto.randomBytes(16).toString('hex'); acc.hash = await scryptP(np, acc.salt); acc.toks = [sha(tok)]; acc.sess = (acc.sess || []).filter(x => x.h === sha(tok)); persistAcc();
+        acc.salt = crypto.randomBytes(16).toString('hex'); acc.hash = await scryptP(np, acc.salt); acc.must = false; acc.toks = [sha(tok)]; acc.sess = (acc.sess || []).filter(x => x.h === sha(tok)); persistAcc();
         return json(res, 200, { ok: true });
       }
       if (['/api/auth/sessions', '/api/auth/logout-others', '/api/auth/logout', '/api/auth/ping'].includes(u.pathname)) {
