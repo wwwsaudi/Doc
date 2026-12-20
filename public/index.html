@@ -361,6 +361,15 @@ html:not([data-theme=light]) #entch .entbox .btn.sec{background:var(--card);colo
 #ov.mini.edge .mgrip{display:block}
 .pwq{display:flex;flex-direction:column;gap:8px;margin:10px 0}
 .pwq input{width:100%}
+
+/* ===== r27 ===== */
+#hud_mini{width:26px!important;height:26px!important;flex:0 0 26px!important;padding:0;display:inline-flex;align-items:center;justify-content:center}
+#ov:not(.mini) .top .hbtn,#ov:not(.mini) .top .tb,#ov:not(.mini) .top button.x{width:28px;height:28px;flex:0 0 28px;padding:0;font-size:14px}
+#ov:not(.mini) .top .hbtn svg,#ov:not(.mini) .top .tb svg{width:15px;height:15px}
+#ov:not(.mini) .top{gap:5px;flex-wrap:nowrap}
+#ov .top .who,#ov .top .meta{min-width:0;overflow:hidden;text-overflow:ellipsis}
+#wguest{max-width:calc(100% - 12px)}
+#gmw{display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px}
 </style>
 </head>
 <body>
@@ -710,7 +719,7 @@ function pageMap(){
 }
 function pageReplays(){
  if(!replays.length)return `<div class="empty">🎞️<br>لا توجد إعادات بعد.<br>عند إنهاء بث تستطيع حفظه هنا ومشاهدته لاحقاً.</div>`;
- return `<h3>بثوثي المحفوظة</h3>`+replays.sort((a,b)=>b.date-a.date).map(r=>`<div class="card"><button class="row" style="flex:1;text-align:start" data-a="play" data-id="${r.id}"><div class="thumb" style="background:linear-gradient(135deg,${me.color},#222)">▶️</div><div class="meta"><b>${esc(r.title)}</b><small>${new Date(r.date).toLocaleString('ar')}</small><small>⏱ ${fmt(r.dur)} · 👁 ${r.viewers} · ♥ ${r.hearts}</small></div></button><button class="x" data-a="delreplay" data-id="${r.id}">🗑</button></div>`).join('');
+ return `<h3>البثوث المحفوظة</h3>`+replays.sort((a,b)=>b.date-a.date).map(r=>`<div class="card"><button class="row" style="flex:1;text-align:start" data-a="play" data-id="${r.id}"><div class="thumb" style="background:linear-gradient(135deg,${me.color},#222)">▶️</div><div class="meta"><b>${esc(r.title)}</b><small>${new Date(r.date).toLocaleString('ar')}</small><small>⏱ ${fmt(r.dur)} · 👁 ${r.viewers} · ♥ ${r.hearts}</small></div></button><button class="x" data-a="delreplay" data-id="${r.id}">🗑</button></div>`).join('');
 }
 function pageMe(){
  const hd=me.hide||{},b=me.birth,rs=me.restrictedUntil>Date.now();
@@ -881,7 +890,7 @@ async function startBroadcast(){
  },1000));
  /* جمهور تجريبي */
  B.timers.push(setInterval(()=>{
-  B.sim=Math.max(0,Math.min(60,B.sim+Math.round(rnd(-1,3))));
+  B.sim=NOBOTS()?0:Math.max(0,Math.min(60,B.sim+Math.round(rnd(-1,3))));
   if(B.chat&&B.sim>0&&Math.random()<.6)(NOBOTS()||chatLine(pick(BOT_NAMES),pick(COLORS),pick(BOT_MSGS)));
   if(B.sim>0&&Math.random()<.7){B.hearts++;stats.hearts++;sendHeart(false)}
   if(Math.random()<.08){stats.followers++;save();toast('👤 متابع جديد')}
@@ -1514,8 +1523,8 @@ function liveTick(){
 }
 function botTick(){
  if(!B||B.stage!=='live')return;
- B.sim=Math.max(0,Math.min(400,B.sim+Math.round(rnd(-1,3))));if(Math.random()<.2)B.countries.add(pick(BOT_C));
- if(B.chat&&!B.commentsStopped&&B.sim>0&&Math.random()<.6){
+ B.sim=NOBOTS()?0:Math.max(0,Math.min(400,B.sim+Math.round(rnd(-1,3))));if(Math.random()<.2)B.countries.add(pick(BOT_C));
+ if(B.chat&&!B.commentsStopped&&B.sim>0&&!NOBOTS()&&Math.random()<.6){
   const n=pick(BOT_NAMES),mod=B.mods.find(m=>m.on&&m.h===n.toLowerCase());
   if(!B.blocked.has(n.toLowerCase())&&!B.cmuted.has(n.toLowerCase())&&!((B.kicked[n]||0)>Date.now()))chatLine(n,pick(COLORS),pick(BOT_MSGS),'#chat',{h:n,mod:!!mod});
  }
@@ -1579,7 +1588,7 @@ Object.assign(A,{
  ccam:()=>{
   B.audioOnly=!B.audioOnly;B.stream.getVideoTracks().forEach(t=>t.enabled=!B.audioOnly);const v=$('#bv');if(v)v.style.visibility=B.audioOnly?'hidden':'visible';
   if(!B.audioOnly&&B.guests.length>3){const ex=B.guests.splice(3);ex.forEach(g=>chatLine(g.name,g.color,L2('نزل إلى الدردشة','moved down to chat')));toast(L2('الزائدون عن 3 نزلوا إلى الدردشة','Guests beyond 3 moved to chat'))}
-  const b=document.querySelector('[data-a=ccam]');if(b)b.textContent=B.audioOnly?'🎥':'📷';renderTiles()},
+  const b=document.querySelector('[data-a=ccam]');if(b)b.textContent=B.audioOnly?'🎥':'📷';{const sg=ov.querySelector('.stage'),old=sg&&sg.querySelector('.status');if(B.audioOnly){if(sg&&!old)sg.insertAdjacentHTML('beforeend','<div class="status" style="pointer-events:none;font-size:70px">🎙️</div>')}else if(old)old.remove()}renderTiles()},
  mute:()=>{if(!B)return;const a=B.stream.getAudioTracks()[0];if(!a)return toast(L2('لا يوجد ميكروفون','No microphone'));if(B.adminMuted)return toast(L2('كُتم صوتك من الإدارة','Muted by admin'));a.enabled=!a.enabled;$('#bm').textContent=a.enabled?'🎤':'🔇'},
 });
 function kickName(n,vh){B.kicked[n]=Date.now()+15*60000;B.guests=B.guests.filter(g=>g.name!==n&&g.vh!==n);if(bc)bc.postMessage({t:'kick',sid:B.id,h:vh||n,until:B.kicked[n]});chatLine('Doc','#7c5cff',n+' — '+L2('طُرد 15 دقيقة','kicked for 15 min'));updGBadge();gRefresh();npopClose()}
@@ -1721,8 +1730,8 @@ Object.assign(A,{
  wreqx:()=>{const d=$('#wreq');if(d)d.remove();if(W&&W.cpv){W.cpv.getTracks().forEach(t=>t.stop());W.cpv=null}},
  wgcam:async()=>{const d=$('#wreq');if(!d)return;W.gfilter=(me.camPrefs||{}).filter||'none';
   d.style.cssText='flex-direction:column;align-items:stretch;background:rgba(15,15,25,.92);border-radius:16px;padding:12px;bottom:calc(76px + env(safe-area-inset-bottom))';
-  d.innerHTML=`<div class="row" style="justify-content:space-between"><b>🎥 ${L2('ضبط الكاميرا والفلاتر','Camera & filters')}</b><button class="x" data-a="wreqx" style="width:30px;height:30px">✕</button></div><video id="gcv" muted autoplay playsinline style="width:100%;height:150px;object-fit:cover;border-radius:12px;background:#000;transform:scaleX(-1);filter:${filCss(W.gfilter)}"></video><div class="chips">${filChips(W.gfilter,'gfil')}</div><label class="row" style="gap:8px;font-size:13px"><input type="checkbox" id="gsave" ${me.camPrefs?'checked':''}>${L2('حفظ الإعدادات للبثوث القادمة (تستطيع تغييرها متى شئت)','Save for next streams (change any time)')}</label><button class="btn" data-a="wgreq" data-m="av">${L2('إرسال الطلب','Send request')}</button>`;
-  try{W.cpv=await navigator.mediaDevices.getUserMedia({video:true});const v=$('#gcv');if(v){v.srcObject=W.cpv;v.play().catch(()=>{})}}catch(e){toast(L2('الكاميرا غير متاحة — يمكنك طلب الصوت فقط','Camera unavailable — you can request audio only'))}},
+  d.innerHTML=`<div class="row" style="justify-content:space-between"><b>🎥 ${L2('ضبط الكاميرا والفلاتر','Camera & filters')}</b><button class="x" data-a="wreqx" style="width:30px;height:30px">✕</button></div><div style="position:relative"><video id="gcv" muted autoplay playsinline style="width:100%;height:150px;object-fit:cover;border-radius:12px;background:#000;transform:scaleX(-1);filter:${filCss(W.gfilter)}"></video><button class="hbtn" type="button" data-a="gpflip" title="${L2('قلب الكاميرا','Flip camera')}" style="position:absolute;inset-inline-end:8px;bottom:8px;width:30px;height:30px">${ic('flip',16)}</button></div><div class="chips">${filChips(W.gfilter,'gfil')}</div><label class="row" style="gap:8px;font-size:13px"><input type="checkbox" id="gsave" ${me.camPrefs?'checked':''}>${L2('حفظ الإعدادات للبثوث القادمة (تستطيع تغييرها متى شئت)','Save for next streams (change any time)')}</label><button class="btn" data-a="wgreq" data-m="av">${L2('إرسال الطلب','Send request')}</button>`;
+  try{W.cpv=await navigator.mediaDevices.getUserMedia({video:{facingMode:W.gfacing||'user'}});const v=$('#gcv');if(v){v.srcObject=W.cpv;v.play().catch(()=>{})}}catch(e){toast(L2('الكاميرا غير متاحة — يمكنك طلب الصوت فقط','Camera unavailable — you can request audio only'))}},
  gfil:d=>{W.gfilter=d.k;const v=$('#gcv');if(v)v.style.filter=filCss(d.k);document.querySelectorAll('[data-a=gfil]').forEach(b=>b.classList.toggle('on',b.dataset.k===d.k))},
  wpres:()=>{const cur=(me.presence||'all');wsheet(`<div class="row" style="justify-content:space-between"><h2>⚙ ${L2('من يعرف أنك داخل البث','Who can see you are here')}</h2><button class="x" data-a="wclose">✕</button></div><div class="seg" style="flex-direction:column">${[['all',L2('الجميع','Everyone')],['followers',L2('المتابعون','Followers')],['none',L2('لا أحد','No one')]].map(([k,l])=>`<label><input type="radio" name="pres" value="${k}" ${cur===k?'checked':''}><b>${l}</b></label>`).join('')}</div><h3>${L2('التطبيق','Apply to')}</h3><div class="seg" style="flex-direction:column"><label><input type="radio" name="presw" value="now"><b>${L2('البث الحالي','Current stream')}</b></label><label><input type="radio" name="presw" value="both" checked><b>${L2('هذا البث والبثوث القادمة','This stream and next streams')}</b></label></div><button class="btn wide" data-a="wpressave" style="margin-top:12px">${L2('حفظ','Save')}</button>`)},
  wpressave:()=>{const v=(document.querySelector('input[name=pres]:checked')||{}).value||'all',w=(document.querySelector('input[name=presw]:checked')||{}).value;if(w!=='now'){me.presence=v;saveMe()}if((w==='both'||w==='now')&&W){W.pres=v;if(W.s.real&&bc)bc.postMessage({t:'pres',sid:W.id,vid:W.vid,h:me.handle,name:me.name,vis:v})}wclose();toast(L2('تم الحفظ','Saved'))},
@@ -1960,10 +1969,9 @@ function pageReplays(){
  const mine=replays.filter(r=>r.owner===me.handle||(!r.owner)).sort((a,b)=>b.date-a.date);
  const others=replays.filter(r=>r.owner&&r.owner!==me.handle&&r.vis==='public'&&!isBlocked(r.owner,me.handle));
  const demos=[];DEMO.forEach(d=>(d.pubReplays||[]).forEach(r=>demos.push({...r,owner:d.handle,name:d.name,color:d.color})));
- let h=`<button class="mini" data-a="tab" data-t="me" style="color:var(--acc)">${lang==='ar'?'→':'←'} ${t('nav_me')}</button><div class="icons" style="margin:8px 0"><button data-a="slogopen"><span>🗂</span>${L2('سجلات البثوث','Stream logs')}</button></div><h3>${L2('بثوثي المحفوظة','My saved streams')}</h3>`;
+ let h=`<button class="mini" data-a="tab" data-t="me" style="color:var(--acc)">${lang==='ar'?'→':'←'} ${t('nav_me')}</button><div class="icons" style="margin:8px 0"><button data-a="slogopen"><span>🗂</span>${L2('سجلات البثوث','Stream logs')}</button></div><h3>${L2('البثوث المحفوظة','Saved streams')}</h3>`;
  h+=mine.length?mine.map(r=>`<div class="card" style="flex-wrap:wrap"><button class="row" style="flex:1;text-align:start;min-width:0" data-a="play" data-id="${r.id}"><div class="thumb" style="background:linear-gradient(135deg,${me.color},#222);width:70px;height:70px">▶️</div><div class="meta"><b>${esc(r.title)}</b><small>${fmtT(r.date)}</small><small>⏱ ${fmt(r.dur)} · 👁 ${r.viewers} · ♥ ${r.hearts} · 💬 ${(r.comments||[]).length}</small></div></button><button class="x" data-a="delreplay" data-id="${r.id}">🗑</button>
   <div class="row" style="width:100%;gap:8px;flex-wrap:wrap"><button class="btn sm ${r.vis==='public'?'':'sec'}" data-a="rvis" data-id="${r.id}">${r.vis==='public'?'🌐 '+L2('عامة','Public'):'🙈 '+L2('مخفية','Hidden')}</button><button class="btn sm ${r.commentsOpen!==false?'':'sec'}" data-a="rcom" data-id="${r.id}">💬 ${r.commentsOpen!==false?L2('التعليقات مفتوحة','Comments open'):L2('التعليقات مغلقة','Comments closed')}</button>${r.blob?`<button class="btn sm sec" data-a="redl" data-id="${r.id}">⬇ ${L2('حفظ على جهازي','Save to device')}</button>`:''}</div></div>`).join(''):`<div class="empty">🎞️<br>${L2('لا توجد إعادات بعد. عند إنهاء بث تستطيع حفظه هنا.','No replays yet. Save one after you end a stream.')}</div>`;
- h+=`<h3>${L2('إعادات عامة من الجميع','Public replays from everyone')}</h3>`+[...others.map(r=>{const u=userInfo(r.owner)||{name:r.owner,color:'#555'};return `<button class="card" data-a="play" data-id="${r.id}"><div class="thumb" style="background:linear-gradient(135deg,${u.color},#222);width:70px;height:70px">▶️</div><div class="meta"><b>${esc(r.title)}</b><small>${esc(u.name)} · @${esc(r.owner)}</small><small>⏱ ${fmt(r.dur)} · ♥ ${r.hearts}</small></div></button>`}),...demos.map(r=>`<button class="card" data-a="play" data-id="${r.id}"><div class="thumb" style="background:linear-gradient(135deg,hsl(${r.hue} 65% 40%),#222);width:70px;height:70px">${r.emoji}</div><div class="meta"><b>${esc(r.title)}</b><small>${esc(r.name)} · @${esc(r.owner)}</small><small>⏱ ${fmt(r.dur)} · ♥ ${r.hearts}</small></div></button>`)].join('')||`<div class="empty">—</div>`;
  return h;
 }
 /* ================= تشغيل الإعادة + التعليقات + المشاهدة معاً ================= */
@@ -2446,15 +2454,15 @@ function shareLive(){
 }
 /* ===== كاميرا/مايك الضيف ===== */
 async function startGuestMedia(mode){
- W.gm={mode};const want=mode==='av';let st=null;
- try{st=await navigator.mediaDevices.getUserMedia({audio:true,video:want?{facingMode:'user'}:false})}catch(e){
+ W.gm={mode,facing:W.gfacing||'user'};const want=mode==='av';let st=null;
+ try{st=await navigator.mediaDevices.getUserMedia({audio:true,video:want?{facingMode:W.gfacing||'user'}:false})}catch(e){
   if(want){try{st=await navigator.mediaDevices.getUserMedia({audio:true});toast(L2('الكاميرا لم تفتح — فُتح المايك فقط','Camera unavailable — microphone only'))}catch(e2){}}}
  if(!W||!W.gm)return(st&&st.getTracks().forEach(t=>t.stop()));
  W.gm.stream=st;const box=$('#wguest');
  if(box){const hasV=st&&st.getVideoTracks().length;
   box.insertAdjacentHTML('beforeend',`<div id="gmw" style="margin-top:6px">${hasV?`<video id="gpv" muted autoplay playsinline style="width:84px;height:112px;object-fit:cover;border-radius:12px;transform:scaleX(-1);filter:${filCss((me.camPrefs||{}).filter||W.gfilter||'none')}"></video>`:`<div class="pill">${st?'🎤 '+L2('المايك مفتوح','Mic on'):'🔇 '+L2('لا مايك','No mic')}</div>`}</div>`);
   const v=$('#gpv');if(v&&st){v.srcObject=st;v.play().catch(()=>{})}
-  if(hasV){const gm=$('#gmw');if(gm)gm.insertAdjacentHTML('beforeend',`<button class="hbtn" type="button" id="gflip" data-a="gflip" title="${L2('قلب الكاميرا','Flip camera')}" style="margin-top:6px">${ic('flip',20)}</button>`)}}
+  if(hasV){const gm=$('#gmw');if(gm)gm.insertAdjacentHTML('beforeend',`<button class="hbtn" type="button" id="gflip" data-a="gflip" title="${L2('قلب الكاميرا','Flip camera')}" style="margin-top:6px;width:26px;height:26px">${ic('flip',14)}</button><button class="hbtn" type="button" id="gmode" data-a="gmode" title="${L2('صوت فقط / صوت وصورة','Audio only / audio+video')}" style="margin-top:6px;margin-inline-start:6px;width:26px;height:26px">${ic('video',14)}</button>`)}else{const gm=$('#gmw');if(gm)gm.insertAdjacentHTML('beforeend',`<button class="hbtn" type="button" id="gmode" data-a="gmode" title="${L2('إضافة الكاميرا','Add camera')}" style="margin-top:6px;margin-inline-start:6px;width:26px;height:26px">${ic('video',14)}</button>`)}}
  if(st&&W.s.real&&bc){const pc=new RTCPeerConnection({iceServers:(window.DOC_SERVER&&window.DOC_ICE)||[]});W.gm.pc=pc;st.getTracks().forEach(t=>pc.addTrack(t,st));
   pc.onicecandidate=e=>{if(e.candidate)bc.postMessage({t:'gice',sid:W.id,h:me.handle,from:'g',c:e.candidate.toJSON()})};
   const o=await pc.createOffer();await pc.setLocalDescription(o);bc.postMessage({t:'goffer',sid:W.id,h:me.handle,sdp:{type:o.type,sdp:o.sdp}})}
@@ -2632,7 +2640,7 @@ function sgCheck(h){h=String(h||'').trim();if(!h)return{ok:false,empty:true};con
 async function sgCheckA(h){h=String(h||'').trim().replace(/^@+/,'');let r=sgCheck(h);if(!r.ok&&!r.empty&&window.DOC_SERVER&&!findAcct(h)){try{const j=await(await fetch('/api/dir',{cache:'no-store'})).json();RDIR=(j.list||[]).map(x=>({...x,status:'active'}));LS.set('doc_dir',RDIR)}catch(e){}r=sgCheck(h)}return r}
 var sgT=null;
 
-var BUILD='r26';
+var BUILD='r27';
 try{if(sessionStorage.getItem('doc_upd')||localStorage.getItem('doc_upd')){sessionStorage.removeItem('doc_upd');localStorage.removeItem('doc_upd');setTimeout(()=>toast('✅ '+L2('تم التحديث','Updated')+' · '+BUILD),1000)}}catch(e){}
 var USEC={ban:0,susp:0,del:0,act:1};
 const DIRF=()=>db.get('dirflags',{});
@@ -3047,20 +3055,22 @@ ICO.flip='<path d="M4 8V5.500h2.500M20 16v2.500h-2.500"/><path d="M5.500 9A8 8 0
 var DMSEC={gifts:false,msgs:true};
 function giftUnread(){return me?(me.sgIn||[]).filter(x=>x.t>(me.sgSeen||0)).length:0}
 function markGiftsSeen(){if(!me)return;me.sgSeen=Date.now();try{saveMe()}catch(e){}}
+var DMSEC={};
+function giftUnread(){return me?(me.sgIn||[]).filter(x=>x.t>(me.sgSeen||0)).length:0}
+function markGiftsSeen(){if(!me)return;me.sgSeen=Date.now();try{saveMe()}catch(e){}}
 {const _dm0=dmSheet;dmSheet=function(){const raw=_dm0();if(String(sheet).startsWith('dm:'))return raw;
- const mk='data-a="sheetclose">✕</button></div>',i=raw.indexOf(mk);if(i<0)return raw;
- let body=raw.slice(i+mk.length,raw.lastIndexOf('</div>'));body=body.replace(/<div class="row" style="margin-bottom:10px"><button class="btn sm sec" data-a="sglist">[\s\S]*?<\/button><\/div>/,'');
- const inn=(me.sgIn||[]),out=(me.sgSent||[]),gu=giftUnread(),mu=dmUnread();
- const gifts=`<h3>${L2('وصلتني','Received')}</h3>${inn.map(x=>`<div class="tl"><b>${x.cash?'💵 '+usdT(x.cash)+' ('+sarT(x.cash)+')':'💎 '+x.g+' ('+usdT(x.g/100)+' · '+sarT(x.g/100)+')'}</b> · ${x.anon?L2('من مجهول','From anonymous'):esc(x.name)+' <small dir="ltr">@'+esc(x.from)+'</small>'}<small style="color:var(--mut)"> · ${fmtT(x.t)}</small>${x.msg?`<div style="margin-top:6px;white-space:pre-wrap;overflow-wrap:anywhere">${esc(x.msg)}</div>`:''}</div>`).join('')||'<div class="empty">—</div>'}<h3>${L2('أرسلتها','Sent')}</h3>${out.map(x=>`<div class="tl">${x.cash?'💵 '+usdT(x.cash):'💎 '+x.g} → @${esc(x.to)} ${x.anon?'🙈':''}<small style="color:var(--mut)"> · ${fmtT(x.t)}</small></div>`).join('')||'<div class="empty">—</div>'}<button class="btn wide sec" data-a="sgopen" style="margin:8px 0">${L2('إرسال هدية','Send a gift')}</button>`;
- return `<div class="sheet"><div class="row" style="justify-content:space-between"><h2>${L2('الهدايا والرسائل','Gifts & messages')}</h2><button class="x" data-a="sheetclose">✕</button></div>
- <button class="dmsec" data-a="dmsec" data-k="gifts"><span>${ic('gift',20)} ${L2('الهدايا','Gifts')}${gu?`<span class="badge">${gu}</span>`:''}</span><span class="ar">${DMSEC.gifts?'▲':'▼'}</span></button>${DMSEC.gifts?gifts:''}
- <button class="dmsec" data-a="dmsec" data-k="msgs"><span>${ic('mail',20)} ${L2('الرسائل والمحادثات','Messages & chats')}${mu?`<span class="badge">${mu}</span>`:''}</span><span class="ar">${DMSEC.msgs?'▲':'▼'}</span></button>${DMSEC.msgs?body:''}</div>`}}
+ return raw.replace(/<div class="row" style="margin-bottom:10px"><button class="btn sm sec" data-a="sglist">[\s\S]*?<\/button><\/div>/,'')}}
+function giftsSheet(){const inn=(me.sgIn||[]),out=(me.sgSent||[]);
+ return `<div class="sheet"><div class="row" style="justify-content:space-between"><h2>${ic('gift',22)} ${L2('الهدايا','Gifts')}</h2><button class="x" data-a="sheetclose">✕</button></div>
+ <h3>${L2('وصلتني','Received')}</h3>${inn.map(x=>`<div class="tl"><b>${x.cash?'💵 '+usdT(x.cash)+' ('+sarT(x.cash)+')':'💎 '+x.g+' ('+usdT(x.g/100)+' · '+sarT(x.g/100)+')'}</b> · ${x.anon?L2('من مجهول','From anonymous'):esc(x.name)+' <small dir="ltr">@'+esc(x.from)+'</small>'}<small style="color:var(--mut)"> · ${fmtT(x.t)}</small>${x.msg?`<div style="margin-top:6px;white-space:pre-wrap;overflow-wrap:anywhere">${esc(x.msg)}</div>`:''}</div>`).join('')||'<div class="empty">—</div>'}
+ <h3>${L2('أرسلتها','Sent')}</h3>${out.map(x=>`<div class="tl">${x.cash?'💵 '+usdT(x.cash):'💎 '+x.g} → @${esc(x.to)} ${x.anon?'🙈':''}<small style="color:var(--mut)"> · ${fmtT(x.t)}</small></div>`).join('')||'<div class="empty">—</div>'}
+ <button class="btn wide sec" data-a="sgopen" style="margin:8px 0">${L2('إرسال هدية','Send a gift')}</button></div>`}
+{const _sh2=sheetHtml;sheetHtml=function(){if(sheet==='gifts')return giftsSheet();return _sh2.apply(this,arguments)}}
 Object.assign(A,{
- dmbtn:()=>{DMSEC.msgs=true;DMSEC.gifts=false;sheet='dms';render()},
- giftbtn:()=>{DMSEC.gifts=true;DMSEC.msgs=false;markGiftsSeen();sheet='dms';render()},
- dmsec:d=>{DMSEC[d.k]=!DMSEC[d.k];if(d.k==='gifts'&&DMSEC.gifts)markGiftsSeen();render()},
- ngo:d=>{showNotifs=false;DMSEC.gifts=d.go==='gifts';DMSEC.msgs=d.go!=='gifts';if(DMSEC.gifts)markGiftsSeen();sheet='dms';render()},
- sglist:()=>{DMSEC.gifts=true;markGiftsSeen();sheet='dms';render()},
+ dmbtn:()=>{sheet='dms';render()},
+ giftbtn:()=>{markGiftsSeen();sheet='gifts';render()},
+ ngo:d=>{showNotifs=false;if(d.go==='gifts'){markGiftsSeen();sheet='gifts'}else sheet='dms';render()},
+ sglist:()=>{markGiftsSeen();sheet='gifts';render()},
  redl:async d=>{const r=replays.find(x=>x.id===d.id);if(!r||!r.blob){toast(L2('لا يوجد ملف فيديو لهذا البث','No video file for this stream'));return}
   const t=r.blob.type||'video/webm',ext=t.includes('mp4')?'mp4':'webm';
   if(!await askC(L2('حفظ البث على جهازك\nالصيغة: '+ext.toUpperCase()+(ext==='webm'?' (قد لا تُفتح في صور آيفون؛ تعمل في VLC وكروم)':' (تُفتح في معظم الأجهزة)')+'. على الجوال قد تظهر قائمة المشاركة لاختيار «حفظ الفيديو».','Save stream to your device\nFormat: '+ext.toUpperCase()+(ext==='webm'?' (may not open in iPhone Photos; works in VLC/Chrome)':' (opens on most devices)')+'. On phones a share sheet may appear; pick “Save video”.')))return;
@@ -3177,6 +3187,21 @@ setInterval(()=>{try{if(W&&!MINI.on){const t=ov.querySelector('.top');if(t&&!t.q
 try{new MutationObserver(()=>addEyes()).observe(app,{childList:true,subtree:true});addEyes()}catch(e){}
 
 try{if(document.querySelector('#lg_go'))loginScreen()}catch(e){}
+
+/* ===== r27 ===== */
+ICO.video='<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/>';
+Object.assign(A,{
+ gpflip:async()=>{if(!W)return;W.gfacing=W.gfacing==='environment'?'user':'environment';
+  try{const ns=await navigator.mediaDevices.getUserMedia({video:{facingMode:W.gfacing}});if(W.cpv)W.cpv.getTracks().forEach(t=>t.stop());W.cpv=ns;const v=$('#gcv');if(v){v.srcObject=ns;v.style.transform=W.gfacing==='user'?'scaleX(-1)':'none';v.play().catch(()=>{})}}
+  catch(e){W.gfacing=W.gfacing==='user'?'environment':'user';toast(L2('تعذّر قلب الكاميرا','Could not flip the camera'))}},
+ gmode:async()=>{if(!W||!W.guest||!W.gm)return;const nm=W.guest.mode==='av'?'a':'av';
+  if(bc&&W.s.real)bc.postMessage({t:'gmodechg',sid:W.id,h:me.handle,mode:nm});
+  W.guest.mode=nm;const box=$('#wguest');try{stopGuestMedia()}catch(e){}if(box){const g=$('#gmw');if(g)g.remove()}
+  await startGuestMedia(nm);toast(nm==='av'?L2('صوت وصورة','Audio + video'):L2('صوت فقط','Audio only'))}
+});
+/* المضيف: يستقبل تبديل نمط الضيف */
+(function(){if(!bc)return;bc.addEventListener('message',ev=>{const m=ev.data;if(!m||m.t!=='gmodechg'||!B||B.id!==m.sid)return;const g=B.guests.find(x=>lc(x.vh||'')===lc(m.h));if(g){g.mode=m.mode;try{renderTiles()}catch(e){}}})})();
+
 </script>
 </body>
 </html>
