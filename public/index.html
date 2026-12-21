@@ -372,6 +372,12 @@ html:not([data-theme=light]) #entch .entbox .btn.sec{background:var(--card);colo
 #ov .top .who,#ov .top .meta{min-width:0;overflow:hidden;text-overflow:ellipsis}
 #wguest{max-width:calc(100% - 12px)}
 #gmw{display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px}
+
+/* ===== r29 ===== */
+#admmsg{position:absolute;inset-inline:16px;top:50%;transform:translateY(-50%);z-index:60;background:rgba(10,12,20,.88);border:1.5px solid #b9a6ff;border-radius:18px;padding:18px 16px;text-align:center;color:#fff;font-size:21px;line-height:1.5;font-weight:700;overflow-wrap:anywhere;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+#admmsg small{display:block;font-size:12px;color:#b9a6ff;font-weight:600;margin-bottom:6px}
+#admmsg button{position:absolute;top:6px;inset-inline-start:8px;background:none;border:0;color:#fff;font-size:18px}
+.btn.red.on{box-shadow:0 0 0 2px rgba(255,59,92,.35)}
 </style>
 </head>
 <body>
@@ -847,7 +853,7 @@ function camFallback(){
 }
 async function getCam(){
  if(B.stream)B.stream.getTracks().forEach(t=>t.stop());
- try{B.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:B.facing,width:{ideal:720},height:{ideal:1280}},audio:true});B.fake=false}
+ try{B.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:B.facing},audio:true});B.fake=false}
  catch(e1){try{B.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:B.facing}});B.fake=false}
   catch(e2){try{B.stream=await navigator.mediaDevices.getUserMedia({audio:true});B.fake=false;B.audioOnly=true;const r=document.querySelector('input[name=bmode][value=a]');if(r)r.checked=true;const bv=$('#bv');if(bv)bv.style.visibility='hidden';toast(L2('الكاميرا لم تفتح — تم تفعيل البث الصوتي','Camera unavailable — audio-only enabled'))}catch(e3){B.stream=camFallback();B.fake=true;toast('الكاميرا غير متاحة، سيُستخدم عرض تجريبي')}}}
  const v=$('#bv');if(v){v.srcObject=B.stream;v.muted=true;v.play().catch(()=>{})}
@@ -1661,7 +1667,7 @@ function connectViewer(s){
 async function hostJoin(m){
  if(!B||B.stage!=='live'||m.sid!==B.id)return;
  if(!m.stealth)B.viewers.add(m.vid);if(m.cc)B.countries.add(m.cc);
- if(!m.stealth&&m.name&&(m.vis==='all'||(m.vis==='followers'&&following.has(m.h))))chatLine('Doc','#7c5cff','👋 '+m.name+L2(' انضم',' joined'));
+ if(!m.stealth&&m.name&&lc(m.h||'')!=='a'&&lc(m.name)!=='doc'&&(m.vis==='all'||(m.vis==='followers'&&following.has(m.h))))chatLine('Doc','#7c5cff','👋 '+m.name+L2(' انضم',' joined'));
  const pc=new RTCPeerConnection({iceServers:(window.DOC_SERVER&&window.DOC_ICE)||[]});B.pcs.set(m.vid,{pc,q:[]});
  B.stream.getTracks().forEach(t=>pc.addTrack(t,B.stream));
  pc.onicecandidate=e=>{if(e.candidate)bc.postMessage({t:'ice',sid:B.id,vid:m.vid,from:'b',c:e.candidate.toJSON()})};
@@ -1816,11 +1822,11 @@ Object.assign(A,{
  cash:async ()=>{const v=Math.round(+$('#cashamt').value);if(!(v>=15&&v<=499))return toast(L2('المبلغ من 15 إلى 499 دولاراً','Amount must be $15–$499'));
   if(!(await askC(L2('دفع تجريبي (محاكاة): ','Simulated payment: ')+money(v))))return;sendGift('cash',v);wclose()},
  wadm:()=>{
-  const s=W.s,can=p=>hasPerm(p);
+  const s=W.s,can=p=>hasPerm(p);const _st=getStream(W.id)||W.s;W.adm=W.adm||{comments:_st.chat===false,guests:_st.guestsOpen===false,mute:false};
   wsheet(`<div class="row" style="justify-content:space-between"><h2>🛡 ${L2('أدوات الإدارة','Admin tools')}</h2><button class="x" data-a="wclose">✕</button></div>
   <div class="note" style="margin-top:0">${L2('نمط الدخول','Entry mode')}: <b>${W.mode==='declared'?L2('معلن','declared'):W.mode==='stealth'?L2('متخفٍّ','stealth'):L2('عادي','normal')}</b> — ${L2('كل إجراء يُسجَّل في سجل التدقيق.','every action is audit-logged.')}</div>
   <div class="row" style="flex-direction:column;align-items:stretch;gap:8px">
-  ${can('closeStreams')?`<button class="btn red" data-a="adm" data-k="close">⛔ ${L2('إغلاق البث المخالف','Close violating stream')}</button><button class="btn sec" data-a="adm" data-k="comments">💬 ${L2('إيقاف/تشغيل التعليقات','Stop/resume comments')}</button><button class="btn sec" data-a="adm" data-k="guests">✋ ${L2('إيقاف مقاعد الضيوف','Stop guest seats')}</button><button class="btn sec" data-a="adm" data-k="mute">🔇 ${L2('كتم صوت صاحب البث','Mute streamer audio')}</button><button class="btn sec" data-a="adm" data-k="title">✏️ ${L2('تغيير العنوان','Change title')}</button>`:`<div class="empty">${L2('لا تملك صلاحية إغلاق البثوث','No stream-closing permission')}</div>`}
+  ${can('closeStreams')?`<button class="btn red" data-a="adm" data-k="close">⛔ ${L2('إغلاق البث المخالف','Close violating stream')}</button>${admT('comments','💬',L2('إيقاف التعليقات','Stop comments'),L2('التعليقات متوقفة — اضغط للتشغيل','Comments stopped — tap to resume'))}${admT('guests','✋',L2('إيقاف مقاعد الضيوف','Stop guest seats'),L2('مقاعد الضيوف متوقفة — اضغط للتشغيل','Guest seats stopped — tap to resume'))}${admT('mute','🔇',L2('كتم صوت صاحب البث','Mute streamer audio'),L2('صاحب البث مكتوم — اضغط لإلغاء الكتم','Streamer muted — tap to unmute'))}<button class="btn sec" data-a="adm" data-k="title">✏️ ${L2('تغيير العنوان','Change title')}</button>`:`<div class="empty">${L2('لا تملك صلاحية إغلاق البثوث','No stream-closing permission')}</div>`}
   <button class="btn sec" data-a="adm" data-k="msg">📩 ${L2('رسالة تظهر لصاحب البث فقط','Message visible to the owner only')}</button></div>
   <h3>${L2('الضيوف على المسرح','Guests on stage')}</h3>
   ${(()=>{const gl=((getStream(W.id)||W.s).guests||[]).filter(g=>g&&(g.vh||g.name));return gl.length?gl.map(g=>`<div class="card" style="flex-wrap:wrap"><div class="meta"><b>${esc(g.name||g.vh)}</b><small>${g.mode==='av'?'🎥':'🎤'} ${g.muted?'🔇':''}</small></div><div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm sec" data-a="vgact" data-k="${g.muted?'gunmute':'gmute'}" data-h="${esc(g.vh||g.name)}">${g.muted?'🔊 '+L2('تشغيل صوته','Unmute'):'🔇 '+L2('إيقاف صوته','Mute')}</button><button class="btn sm" data-a="vgact" data-k="demote" data-h="${esc(g.vh||g.name)}">⬇ ${L2('إنزاله إلى الدردشة','Move to chat')}</button></div></div>`).join(''):`<div class="mini">${L2('لا ضيوف على المسرح','No guests on stage')}</div>`})()}
@@ -1841,18 +1847,18 @@ Object.assign(A,{
  closeinfo:()=>{const d=$('#minfo');if(d)d.remove()},
 });
 function hostAdm(m){
- if(!m.admin)return;
+ if(!(window.DOC_SERVER?m.va:m.admin))return;
  if(isAdmin()&&m.kind!=='close')return;   // بث الإدارة/الحساب البديل لا يُقفل من الخارج
  if(m.kind==='close'){bc.postMessage({t:'end',sid:B.id,why:L2('أغلقت الإدارة هذا البث لمخالفته الشروط','An admin closed this stream for violating the terms')});B.closedBy=m.by;chatLine('🛡','#b9a6ff',L2('أغلقت الإدارة البث','An admin closed the stream'));setTimeout(()=>endBroadcast(L2('أغلقت الإدارة بثك لمخالفته الشروط','An admin closed your stream for violating the terms')),400)}
- else if(m.kind==='comments'){B.commentsStopped=!B.commentsStopped;const i=$('#bci');if(i){i.disabled=B.commentsStopped;i.placeholder=B.commentsStopped?L2('أوقفت الإدارة التعليقات','Admin stopped comments'):''}}
- else if(m.kind==='guests'){B.guestsOff=true;B.reqs=[];updGBadge()}
- else if(m.kind==='mute'){B.adminMuted=true;B.stream.getAudioTracks().forEach(t=>t.enabled=false);const b=$('#bm');if(b)b.textContent='🔇';toast('🔇 '+L2('كتمت الإدارة صوتك','An admin muted your audio'))}
+ else if(m.kind==='comments'){B.commentsStopped=typeof m.val==='boolean'?m.val:!B.commentsStopped;if(!B.commentsStopped)B.chat=true;const i=$('#bci');if(i){i.disabled=B.commentsStopped;i.placeholder=B.commentsStopped?L2('أوقفت الإدارة التعليقات','Admin stopped comments'):''}}
+ else if(m.kind==='guests'){B.guestsOff=typeof m.val==='boolean'?m.val:true;if(B.guestsOff)B.reqs=[];updGBadge()}
+ else if(m.kind==='mute'){const on=typeof m.val==='boolean'?m.val:true;B.adminMuted=on;B.stream.getAudioTracks().forEach(t=>t.enabled=!on);const b=$('#bm');if(b)b.textContent=on?'🔇':'🎙';toast(on?'🔇 '+L2('كتمت الإدارة صوتك','An admin muted your audio'):'🎙 '+L2('أُلغي كتم صوتك','Your audio was unmuted'))}
  else if(m.kind==='title'){B.title=m.val}
  else if(m.kind==='modrm'||m.kind==='modlock'||m.kind==='modmute'||m.kind==='modkick'){const h=String(m.val).toLowerCase(),md=B.mods.find(x=>x.h===h);
   if(md){if(m.kind==='modrm'){B.mods=B.mods.filter(x=>x!==md)}else if(m.kind==='modlock'){md.on=false;md.locked=true}else if(m.kind==='modmute'){B.cmuted.add(h)}}
   if(m.kind==='modkick'){B.mods=B.mods.filter(x=>x.h!==h);kickName(h,h)}
   chatLine('🛡','#b9a6ff',L2('الإدارة اتخذت إجراءً بحق المشرف ','An admin acted on moderator ')+h,'#chat',{sup:true});gRefresh()}
- else if(m.kind==='msg'){chatLine('🛡 '+L2('الإدارة','Admin'),'#b9a6ff','📩 '+m.val,'#chat',{sup:true});toast('🛡 '+L2('رسالة من الإدارة','Message from admin'))}
+ else if(m.kind==='msg'){showAdminMsg(m.val);toast('🛡 '+L2('رسالة من الإدارة','Message from admin'))}
 }
 
 /* ================= الرسائل الخاصة والبلاغات ================= */
@@ -2475,12 +2481,13 @@ setInterval(()=>{if(!W)return;if(W.guest&&!W.gm)startGuestMedia(W.guest.mode);el
  if(W.gm&&W.gm.stream)W.gm.stream.getAudioTracks().forEach(t=>t.enabled=!W.guestMuted)},600);
 if(bc)bc.addEventListener('message',async ev=>{const m=ev.data;if(!m||!m.t)return;
  if(m.t==='gact'&&B&&B.stage==='live'&&B.id===m.sid){
-  const isM=B.mods.some(x=>x.on&&x.h===lc(m.by)),ok=m.staff||isM;if(!ok)return;if((m.kind==='kick'||m.kind==='ban')&&!m.staff)return;
+  const stf=window.DOC_SERVER?!!m.vs:!!m.staff,isM=B.mods.some(x=>x.on&&x.h===lc(window.DOC_SERVER?(m.vby||''):m.by)),ok=stf||isM;if(!ok)return;if((m.kind==='kick'||m.kind==='ban')&&!stf)return;
   const g=B.guests.find(x=>lc(x.vh||'')===lc(m.h)||lc(x.name)===lc(m.h)),nm=g?g.name:m.h;
   if(m.kind==='demote'&&g){B.guests=B.guests.filter(x=>x!==g);if(bc)bc.postMessage({t:'gend',sid:B.id,h:g.vh});chatLine(g.name,g.color,L2('أُنزل إلى الدردشة','moved down to chat'));updGBadge();gRefresh()}
   else if(m.kind==='cmute'){B.cmuted.add(lc(m.h));toast('🚫 '+nm)}
   else if(m.kind==='gmute'&&g){g.muted=true;if(bc)bc.postMessage({t:'gmute',sid:B.id,h:g.vh,on:true});renderTiles()}
   else if(m.kind==='gunmute'&&g){g.muted=false;if(bc)bc.postMessage({t:'gmute',sid:B.id,h:g.vh,on:false});renderTiles()}
+  else if((m.kind==='gcamoff'||m.kind==='gcamon')&&g){g.camOff=m.kind==='gcamoff';if(bc)bc.postMessage({t:'gcam',sid:B.id,h:g.vh,off:g.camOff});renderTiles()}
   else if(m.kind==='kick')kickName(nm,m.h);else if(m.kind==='ban')blockName(nm,m.h);
   return}
  if(m.t==='goffer'&&B&&B.stage==='live'&&B.id===m.sid){
@@ -2642,7 +2649,7 @@ function sgCheck(h){h=String(h||'').trim();if(!h)return{ok:false,empty:true};con
 async function sgCheckA(h){h=String(h||'').trim().replace(/^@+/,'');let r=sgCheck(h);if(!r.ok&&!r.empty&&window.DOC_SERVER&&!findAcct(h)){try{const j=await(await fetch('/api/dir',{cache:'no-store'})).json();RDIR=(j.list||[]).map(x=>({...x,status:'active'}));LS.set('doc_dir',RDIR)}catch(e){}r=sgCheck(h)}return r}
 var sgT=null;
 
-var BUILD='r28';
+var BUILD='r29';
 try{if(sessionStorage.getItem('doc_upd')||localStorage.getItem('doc_upd')){sessionStorage.removeItem('doc_upd');localStorage.removeItem('doc_upd');setTimeout(()=>toast('✅ '+L2('تم التحديث','Updated')+' · '+BUILD),1000)}}catch(e){}
 var USEC={ban:0,susp:0,del:0,act:1};
 const DIRF=()=>db.get('dirflags',{});
@@ -3275,6 +3282,24 @@ setInterval(()=>{try{if(B&&B.stage==='live'&&B.stream&&B._zs!==B.stream){B._zs=B
   const caps=camZoomCaps(B.stream);let z=Math.max(1,Math.min(caps?caps.max:3,z0*d/Math.max(d0,1)));B.zoom=z;
   if(caps){caps.t.applyConstraints({advanced:[{zoom:Math.max(caps.min,z)}]}).catch(()=>{})}else{const v=$('#bv');if(v)v.style.transform='scale('+z+')'}});
  const up=e=>{P.delete(e.pointerId)};ov.addEventListener('pointerup',up);ov.addEventListener('pointercancel',up)})();
+
+
+/* ===== r29 ===== */
+function admT(k,ic_,off,on){const a=(W&&W.adm&&W.adm[k]);return `<button class="btn ${a?'red on':'sec'}" data-a="admt" data-k="${k}" aria-pressed="${a?'true':'false'}">${ic_} ${a?on:off}</button>`}
+function showAdminMsg(t){const o=$('#admmsg');if(o)o.remove();const d=document.createElement('div');d.id='admmsg';d.innerHTML=`<button type="button" data-a="admmsgx" aria-label="close">✕</button><small>🛡 ${L2('رسالة من الإدارة','Message from admin')}</small>${esc(t)}`;ov.appendChild(d);clearTimeout(window.__amt);window.__amt=setTimeout(()=>{const x=$('#admmsg');if(x)x.remove()},12000)}
+Object.assign(A,{
+ admmsgx:()=>{const x=$('#admmsg');if(x)x.remove()},
+ admt:async d=>{if(!W)return;const k=d.k;W.adm=W.adm||{};W.adm[k]=!W.adm[k];const s=W.s;audit('stream_'+k+(W.adm[k]?'_on':'_off'),'@'+s.handle);
+  if(s.real&&bc)bc.postMessage({t:'adm',sid:s.id,kind:k,val:W.adm[k],by:me.handle,admin:true});
+  else{const dd=DEMO.find(x=>x.id===s.id);if(dd&&k==='comments')dd.chat=!W.adm[k]}
+  A.wadm()},
+ vgx:d=>{const o=$('#vpop');if(o){o.remove();return}if(!W)return;const p=document.createElement('div');p.id='vpop';const adm=isAdmin(),stf=staff(),h=esc(d.h),isMod=((W.s.mods||[]).map(lc)).includes(lc(d.h));
+  const b=(k,l,c)=>`<button class="btn sm ${c||'sec'}" data-a="vgact" data-k="${k}" data-h="${h}">${l}</button>`;
+  p.innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:8px"><b>${esc(d.n)}</b><button class="x" data-a="vgxc" style="width:30px;height:30px">✕</button></div>${basicRow(d.h)}${stf?`<div class="row" style="flex-wrap:wrap;gap:6px;margin-top:8px">${b('demote','⬇ '+L2('إنزال من القست (يبقى في الدردشة)','Remove from stage (stays in chat)'),'')}${b('cmute',L2('إيقاف التعليقات','Stop comments'))}${b('gmute','🔇 '+L2('كتم أثناء القست','Mute on stage'))}${b('gunmute','🔊 '+L2('إلغاء الكتم','Unmute'))}${adm?b('gcamoff','📷 '+L2('قفل الكاميرا أثناء القست','Lock camera on stage'))+b('gcamon','🎥 '+L2('فتح الكاميرا','Unlock camera'))+(isMod?`<button class="btn sm sec" data-a="admmod" data-k="modrm" data-h="${h}">${L2('سحب الإشراف','Remove moderator')}</button>`:''):''}${adm?b('kick',L2('طرد من البث','Kick from stream')):''}${adm?b('ban',L2('حظر','Ban'),'red'):''}</div>`:''}`;ov.appendChild(p)}
+});
+/* الضيف يستقبل قفل الكاميرا من الإدارة */
+if(bc)bc.addEventListener('message',e=>{const m=e.data;if(!m||m.t!=='gcam'||!W||W.id!==m.sid||lc(m.h)!==lc(me.handle)||!W.gm)return;if(window.DOC_SERVER&&lc(m.vby||'')!==lc(W.s.handle||''))return;W.camLocked=!!m.off;try{W.gm.stream.getVideoTracks().forEach(t=>t.enabled=!m.off)}catch(_){}toast(m.off?'📷 '+L2('أقفلت الإدارة كاميرتك','An admin locked your camera'):'🎥 '+L2('أُعيد فتح كاميرتك','Your camera was unlocked'))});
+{const _gm=A.gmode;A.gmode=function(){if(W&&W.camLocked)return toast('📷 '+L2('الكاميرا مقفلة من الإدارة','Camera locked by admin'));return _gm.apply(this,arguments)}}
 
 </script>
 </body>
