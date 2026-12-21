@@ -17,6 +17,11 @@ const DIR_FILE = path.join(DATA, 'dir.json');
 const PEND_FILE = path.join(DATA, 'pend.json');
 const TOMB_FILE = path.join(DATA, 'tomb.json');
 const CODES_FILE = path.join(DATA, 'codes.json'), PWR_FILE = path.join(DATA, 'pwreq.json');
+const MAIL_FILE = path.join(DATA, 'mail.json'), SEED_FILE = path.join(DATA, 'aliaspw.json');
+let mail = {}, aliasPw = null;
+try { mail = JSON.parse(fs.readFileSync(MAIL_FILE, 'utf8')); } catch {}
+try { aliasPw = JSON.parse(fs.readFileSync(SEED_FILE, 'utf8')); } catch {}
+let mailT = null; const saveMail = () => { clearTimeout(mailT); mailT = setTimeout(() => saveJson(MAIL_FILE, mail), 500); };
 let codes = {}, pwreq = {};
 try { codes = JSON.parse(fs.readFileSync(CODES_FILE, 'utf8')); } catch {}
 try { pwreq = JSON.parse(fs.readFileSync(PWR_FILE, 'utf8')); } catch {}
@@ -116,6 +121,11 @@ function effCode(id, raw) { const c = TCODE(raw); if (!c) return { code: '', ok:
   if (codes[c] && codes[c] !== id) return { code: '', ok: false };
   if (!codes[c]) { if (c === 'DOC-T35') return { code: '', ok: false }; codes[c] = id; saveCodes(); }
   return { code: c, ok: true }; }
+// Initial/trial passwords come from environment variables only (never from the source), are stored hashed (scrypt) and flagged until changed.
+async function applySeed(acc) { const pw = process.env.DOC_SEED_ADMIN_PW; if (!pw || !acc || !acc.admin) return; const mark = sha('seed:' + pw);
+  if (acc.seedv === mark) return; acc.salt = crypto.randomBytes(16).toString('hex'); acc.hash = await scryptP(pw, acc.salt); acc.seedv = mark; acc.seed = true; acc.must = false; acc.toks = []; acc.sess = []; persistAcc(); auditLog({ act: 'seed-admin-pw', target: acc.handle }); }
+async function ensureAliasPw() { const pw = process.env.DOC_SEED_ALIAS_PW; if (!pw) return; const mark = sha('seed:' + pw); if (aliasPw && aliasPw.seedv === mark) return;
+  const salt = crypto.randomBytes(16).toString('hex'); aliasPw = { salt, hash: await scryptP(pw, salt), seedv: mark, seed: true }; saveJson(SEED_FILE, aliasPw); auditLog({ act: 'seed-alias-pw' }); }
 function claimAdmin(acc, tc) { if (String(tc || '').toUpperCase() === 'DOC-T01' && !hasAdmin()) { acc.admin = true; } }
 function uaLabel(req) { const u = String(req.headers['user-agent'] || ''); const os = /iPhone/.test(u) ? 'iPhone' : /iPad/.test(u) ? 'iPad' : /Android/.test(u) ? 'Android' : /Windows/.test(u) ? 'Windows' : /Mac OS X|Macintosh/.test(u) ? 'Mac' : /Linux/.test(u) ? 'Linux' : 'Device'; const br = /Brave/.test(u) ? 'Brave' : /Edg\//.test(u) ? 'Edge' : /OPR\//.test(u) ? 'Opera' : /Firefox|FxiOS/.test(u) ? 'Firefox' : /Chrome|CriOS/.test(u) ? 'Chrome' : /Safari/.test(u) ? 'Safari' : 'Browser'; return os + ' · ' + br; }
 function touchSess(acc, tok, req) { const h = sha(tok), se = (acc.sess || []).find(x => x.h === h); if (se && Date.now() - se.last > 60000) { se.last = Date.now(); persistAcc(); } }
@@ -123,6 +133,7 @@ function authOf(req) { const id = str(req.headers['x-aid'], 40), tok = str(req.h
 const scryptP = (pw, salt) => new Promise((ok, no) => crypto.scrypt(String(pw), salt, 32, (e, k) => (e ? no(e) : ok(k.toString('hex')))));
 const tries = new Map();
 function throttle(key, max) { const now = Date.now(); let a = tries.get(key); if (!a || now - a.t > 600000) a = { n: 0, t: now }; a.n++; tries.set(key, a); return a.n <= (max || 12); }
+setInterval(() => { for (const [, cl] of clients) cl.n = 0; }, 60000);   // per-minute budget, not per-connection lifetime
 setInterval(() => { const now = Date.now(); for (const [k, a] of tries) if (now - a.t > 600000) tries.delete(k); }, 300000);
 const cleanPhone = v => str(v, 24).replace(/[^0-9+]/g, '');
 const mailOk = v => /^[^\s@]{1,64}@[^\s@]{1,100}$/.test(v);
@@ -170,13 +181,17 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'POST' && u.pathname === '/api/send') {
       const cid = str(u.searchParams.get('cid'), 40), c = clients.get(cid);
       if (!c) return json(res, 410, { error: 'not-connected' });
-      if (++c.n > 150) return json(res, 429, { error: 'slow-down' });
+      if (++c.n > 400) return json(res, 429, { error: 'slow-down' });
       const raw = await body(req);
       let m; try { m = JSON.parse(raw); } catch { return json(res, 400, { error: 'json' }); }
       if (!m || typeof m !== 'object' || typeof m.t !== 'string' || m.t.length > 24) return json(res, 400, { error: 'msg' });
       if (m.t === 'srv-id') {
-        c.h = str(m.h, 16).toLowerCase();
+        { const hh = str(m.h, 16).toLowerCase(), owner = Object.values(accts).find(x => x.handle.toLowerCase() === hh), who = authOf(req);
+          // a handle that belongs to a server account can only be claimed by that account (or the admin acting as the alias @A)
+          if (owner && !(who && (who === owner || (hh === 'a' && who.admin)))) { res.writeHead(204); return res.end(); }
+          c.h = hh; }
         if (pend[c.h]) { try { send(c.res, JSON.stringify(pend[c.h])); } catch {} }
+        if (mail[c.h] && mail[c.h].length) { const q = mail[c.h]; delete mail[c.h]; saveMail(); const cut = Date.now() - 30 * 864e5; for (const it of q) if (it.t > cut) { try { send(c.res, it.raw); } catch {} } }
         res.writeHead(204); return res.end();
       }
       if (m.t === 'acctdir') {                // staff → account owner: the sender must hold a valid server session of an admin/mod account
@@ -211,9 +226,10 @@ const server = http.createServer(async (req, res) => {
         if (pend[to] && pend[to].id === str(m.id, 30)) { delete pend[to]; persistPend(); }
         res.writeHead(204); return res.end();
       }
-      if (m.t === 'dm' || m.t === 'dmreq' || m.t === 'dmacc' || m.t === 'sgift') {          // private: only to the addressee
-        const to = str(m.to, 16).toLowerCase(), raw2 = JSON.stringify(m);
-        for (const [k, cl] of clients) if (k !== cid && cl.h && cl.h === to) { try { send(cl.res, raw2); } catch { clients.delete(k); } }
+      if (m.t === 'dm' || m.t === 'dmreq' || m.t === 'dmacc' || m.t === 'sgift' || m.t === 'visit') {          // private: only to the addressee (stored when offline)
+        const to = str(m.to, 16).toLowerCase(), raw2 = JSON.stringify(m); let got = 0;
+        for (const [k, cl] of clients) if (k !== cid && cl.h && cl.h === to) { try { send(cl.res, raw2); got++; } catch { clients.delete(k); } }
+        if (!got && to && raw2.length < 6000) { const q = (mail[to] = mail[to] || []); q.push({ t: Date.now(), raw: raw2 }); if (q.length > 120) q.splice(0, q.length - 120); saveMail(); }
         res.writeHead(204); return res.end();
       }
       broadcast(JSON.stringify(m), cid);
@@ -254,14 +270,14 @@ const server = http.createServer(async (req, res) => {
         if (cur) {                                    // already known: only the owner (right password) may overwrite it
           if (!throttle('pw:' + id)) return json(res, 429, { error: 'slow' });
           if ((await scryptP(pw, cur.salt)) !== cur.hash) return json(res, 401, { error: 'bad' });
-          const ec0 = effCode(id, b.tc); claimAdmin(cur, ec0.code); const tok = newTok(cur); persistAcc(); return json(res, 200, { ok: true, token: tok, admin: !!cur.admin, codeOk: ec0.ok });
+          const ec0 = effCode(id, b.tc); claimAdmin(cur, ec0.code); await applySeed(cur); const tok = newTok(cur); persistAcc(); return json(res, 200, { ok: true, token: tok, admin: !!cur.admin, codeOk: ec0.ok });
         }
         const all = Object.values(accts);
         if (all.some(x => x.handle.toLowerCase() === handle.toLowerCase())) return json(res, 409, { error: 'handle' });
         if (all.some(x => x.email === email)) return json(res, 409, { error: 'email' });
         if (all.some(x => x.phone === phone)) return json(res, 409, { error: 'phone' });
         const salt = crypto.randomBytes(16).toString('hex'), acc = { id, handle, email, phone, salt, hash: await scryptP(pw, salt), toks: [], blob: JSON.stringify(b.acct && typeof b.acct === 'object' ? b.acct : {}), t: Date.now() };
-        const ec1 = effCode(id, b.tc); claimAdmin(acc, ec1.code); const tok = newTok(acc); accts[id] = acc; persistAcc();
+        const ec1 = effCode(id, b.tc); claimAdmin(acc, ec1.code); await applySeed(acc); const tok = newTok(acc); accts[id] = acc; persistAcc();
         return json(res, 200, { ok: true, token: tok, admin: !!acc.admin, codeOk: ec1.ok });
       }
       if (u.pathname === '/api/auth/login') {
@@ -270,7 +286,7 @@ const server = http.createServer(async (req, res) => {
         if (!acc) return json(res, 404, { error: 'nouser' });
         if ((await scryptP(pw, acc.salt)) !== acc.hash) return json(res, 401, { error: 'bad' });
         const tok = newTok(acc); persistAcc();
-        { const bl = blobOf(acc); if (acc.admin) bl.role = 'admin'; else if (acc.mod) bl.role = 'mod'; else if (bl.role) delete bl.role; return json(res, 200, { ok: true, token: tok, id: acc.id, acct: bl, admin: !!acc.admin, must: !!acc.must }); }
+        { const bl = blobOf(acc); if (acc.admin) bl.role = 'admin'; else if (acc.mod) bl.role = 'mod'; else if (bl.role) delete bl.role; return json(res, 200, { ok: true, token: tok, id: acc.id, acct: bl, admin: !!acc.admin, must: !!acc.must, seed: !!acc.seed }); }
       }
       if (u.pathname === '/api/auth/sync') {
         const acc = accts[str(b.id, 40)], tok = str(req.headers['x-auth'], 80);
@@ -309,12 +325,26 @@ const server = http.createServer(async (req, res) => {
         codes[c] = acc.id; saveCodes(); auditLog({ by: who.handle, act: 'codegrant', code: c, target: acc.handle });
         return json(res, 200, { ok: true });
       }
+      if (u.pathname === '/api/auth/aliascheck') {          // admin proves the alias password before switching to @A
+        const who = authOf(req); if (!who || !who.admin) return json(res, 403, { error: 'forbidden' });
+        if (!throttle('al:' + who.id, 10)) return json(res, 429, { error: 'slow' });
+        await ensureAliasPw(); if (!aliasPw) return json(res, 200, { ok: true, unset: true });
+        if ((await scryptP(str(b.pw, 200), aliasPw.salt)) !== aliasPw.hash) return json(res, 401, { error: 'bad' });
+        return json(res, 200, { ok: true, seed: !!aliasPw.seed });
+      }
+      if (u.pathname === '/api/auth/aliaspw') {              // rotate the alias password
+        const who = authOf(req); if (!who || !who.admin) return json(res, 403, { error: 'forbidden' });
+        const np = str(b.pw, 200); if (np.length < 8) return json(res, 400, { error: 'short' });
+        if (aliasPw && (await scryptP(str(b.old, 200), aliasPw.salt)) !== aliasPw.hash) return json(res, 401, { error: 'bad' });
+        const salt = crypto.randomBytes(16).toString('hex'); aliasPw = { salt, hash: await scryptP(np, salt), seedv: aliasPw ? aliasPw.seedv : '', seed: false }; saveJson(SEED_FILE, aliasPw); auditLog({ by: who.handle, act: 'alias-pw-change' });
+        return json(res, 200, { ok: true });
+      }
       if (u.pathname === '/api/auth/pw') {
         const acc = accts[str(b.id, 40)], tok = str(req.headers['x-auth'], 80);
         if (!acc || !tok || !(acc.toks || []).includes(sha(tok))) return json(res, 401, { error: 'auth' });
         if ((await scryptP(str(b.old, 200), acc.salt)) !== acc.hash) return json(res, 401, { error: 'bad' });
         const np = str(b.pw, 200); if (np.length < 6) return json(res, 400, { error: 'short' });
-        acc.salt = crypto.randomBytes(16).toString('hex'); acc.hash = await scryptP(np, acc.salt); acc.must = false; acc.toks = [sha(tok)]; acc.sess = (acc.sess || []).filter(x => x.h === sha(tok)); persistAcc();
+        acc.salt = crypto.randomBytes(16).toString('hex'); acc.hash = await scryptP(np, acc.salt); acc.must = false; acc.seed = false; acc.toks = [sha(tok)]; acc.sess = (acc.sess || []).filter(x => x.h === sha(tok)); persistAcc();
         return json(res, 200, { ok: true });
       }
       if (['/api/auth/sessions', '/api/auth/logout-others', '/api/auth/logout', '/api/auth/ping'].includes(u.pathname)) {
@@ -346,4 +376,5 @@ const server = http.createServer(async (req, res) => {
 });
 server.keepAliveTimeout = 65000;
 server.listen(PORT, () => console.log('Doc server on :' + PORT));
+(async () => { try { for (const a of Object.values(accts)) await applySeed(a); await ensureAliasPw(); } catch (e) { console.error('seed', e.message); } })();
 process.on('SIGTERM', () => { try { fs.writeFileSync(DIR_FILE, JSON.stringify(dir)); fs.writeFileSync(ACC_FILE, JSON.stringify(accts)); fs.writeFileSync(PEND_FILE, JSON.stringify(pend)); fs.writeFileSync(TOMB_FILE, JSON.stringify(tomb)); } catch {} process.exit(0); });
