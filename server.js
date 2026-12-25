@@ -203,6 +203,7 @@ const server = http.createServer(async (req, res) => {
         const who = authOf(req); delete m.va; delete m.vs; delete m.vby;
         if (who) { m.vby = who.handle.toLowerCase(); m.vs = (who.admin || who.mod) ? 1 : 0; m.va = who.admin ? 1 : 0; }
       }
+      if (m.t === 'thumb' && (typeof m.img !== 'string' || m.img.length > 40000 || !m.img.startsWith('data:image/jpeg;base64,'))) { res.writeHead(204); return res.end(); }   // live preview frames: small JPEG only
       if (m.t === 'gift' && m.an) {   // anonymous support: the real identity is kept for admins only (audit log), never relayed to the host
         const who = authOf(req); m.h = ''; delete m.vby;
         auditLog({ a: 'anon-support', by: who ? who.handle : '(unauthenticated)', sid: str(m.sid, 40), usd: +m.usd || 0 });
