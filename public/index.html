@@ -391,12 +391,28 @@ html:not([data-theme=light]) #entch .entbox .btn.sec{background:var(--card);colo
 #minfo .mprev{position:relative;inset:auto;margin:8px auto;display:flex}
 .balbig{font-size:18px;margin:8px 0}.packs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pk{display:flex!important;flex-direction:column;gap:2px;align-items:center;padding:10px!important}.pk span{font-size:12px;opacity:.85}.btn.dis{opacity:.4}.supic{font-weight:800}
 .pbar{height:8px;border-radius:6px;background:var(--line);margin:8px 0;overflow:hidden}.pbar i{display:block;height:100%;background:var(--acc)}
-.supb{position:absolute;top:30%;inset-inline:12px;margin:auto;max-width:360px;z-index:30;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:18px;color:#fff;pointer-events:none;animation:supin .5s ease both}.supb b{font-size:16px;unicode-bidi:plaintext}.supb small{opacity:.85}
+.supb{position:absolute;top:30%;inset-inline:12px;margin:auto;max-width:360px;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:18px;color:#fff;pointer-events:none;animation:supin .5s ease both}.supb b{font-size:16px;unicode-bidi:plaintext}.supb small{opacity:.85}
 .supb.l1{background:rgba(124,92,255,.9)}.supb.l2{background:linear-gradient(90deg,#7c5cff,#e056fd);box-shadow:0 0 30px #e056fd99;font-size:17px;padding:14px 18px}.supb.l3{background:linear-gradient(90deg,#f6c94a,#ff7ab6,#7c5cff);box-shadow:0 0 60px #f6c94acc;font-size:20px;padding:20px 22px;top:24%;border:2px solid #fff;animation:supin .5s ease both,supglow 1s ease-in-out infinite alternate;color:#2a1b00}.supb.l3 b{font-size:22px}.sbi{font-size:24px}
 @keyframes supin{from{transform:translateY(20px) scale(.8);opacity:0}to{transform:none;opacity:1}}@keyframes supglow{to{filter:brightness(1.25)}}
 #honor{pointer-events:none;position:absolute;top:96px;inset-inline-start:10px;z-index:12;background:rgba(0,0,0,.5);color:#fff;border-radius:12px;padding:6px 10px;font-size:12px;display:flex;flex-direction:column;gap:2px;max-width:55%}
-#hshare{position:absolute;top:34%;inset-inline:0;text-align:center;z-index:31;pointer-events:none;animation:supin .4s ease both}.hs1{font-size:30px;font-weight:800;color:#fff;text-shadow:0 3px 14px #000}.hs2{font-size:15px;color:#fff;opacity:.9;text-shadow:0 2px 8px #000}
+#hshare{position:absolute;top:34%;inset-inline:0;text-align:center;z-index:21;pointer-events:none;animation:supin .4s ease both}.hs1{font-size:30px;font-weight:800;color:#fff;text-shadow:0 3px 14px #000}.hs2{font-size:15px;color:#fff;opacity:.9;text-shadow:0 2px 8px #000}
 #hnet{background:rgba(0,0,0,.5);color:#fff;border-radius:999px;padding:3px 9px;font-size:12px}.idb{display:inline-block;color:#fff;background:#2ecc8f;border-radius:50%;width:17px;height:17px;line-height:17px;text-align:center;font-size:11px;vertical-align:middle}.ptb{display:inline-block;background:#7c5cff;color:#fff;border-radius:999px;padding:1px 8px;font-size:11px;vertical-align:middle}
+
+.hbtn.cash{font-size:17px;font-weight:800;color:#2ecc8f}
+.tcard{direction:ltr;text-align:left;aspect-ratio:16/11;background:#10131f}.tcard::after{background:linear-gradient(180deg,rgba(0,0,0,.5),transparent 30%,transparent 55%,rgba(0,0,0,.72))}
+.tcard .thero{position:absolute;inset:0;z-index:0;overflow:hidden}.thimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tcard .ttop{inset-inline:14px;left:14px;right:14px;justify-content:flex-start}.tcrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tcity{font-size:36px;font-weight:900;line-height:1.1;text-align:left;unicode-bidi:plaintext}.tview{font-size:15px;padding:6px 12px}
+.tcard .tbot{left:14px;right:14px}.tcard .tbot b{text-align:left;unicode-bidi:plaintext}.tcard .mprev{inset-inline-end:auto;right:12px;left:auto;top:70px}
+.mprev{width:66px;height:90px;background:#111}.mprev .thimg,.mprev .cart{border-radius:0}.mprev i{display:none}
+.cart{position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,hsl(var(--h) 72% 58%),hsl(calc(var(--h) + 40) 62% 24%) 72%)}
+.cart i{display:block!important;position:absolute;left:0;right:0;bottom:0;overflow:hidden}.cart i svg{position:absolute;left:0;top:0;height:100%;width:1800px;max-width:none;animation:cpan1 46s linear infinite}.cart i.cl2 svg{animation:cpan2 24s linear infinite}
+.cart .cl1{height:70%;opacity:.75;}.cart .cl2{height:50%}
+.cart .csun{top:14%;left:58%;width:24%;aspect-ratio:1;height:auto;bottom:auto;right:auto;border-radius:50%;background:radial-gradient(circle,#fffbe6dd,#fff0 70%);animation:csunm 16s ease-in-out infinite alternate}
+@keyframes cpan1{to{transform:translateX(-900px)}}@keyframes cpan2{to{transform:translateX(-900px)}}@keyframes csunm{to{transform:translateX(-90%) translateY(18%)}}
+#minfo .mprev{position:relative;inset:auto;top:auto;left:auto;right:auto;width:132px;height:176px;margin:16px auto 14px;border-radius:16px;border:2px solid var(--line);box-shadow:0 6px 24px #0007;overflow:hidden}
+#minfo .radar{margin-top:6px}
+.mprev .cart i.cl1,.mprev .cart i.cl2{top:auto;bottom:0;left:0;right:0;background-color:transparent}.mprev .cart i.cl1{height:70%}.mprev .cart i.cl2{height:52%}
 </style>
 </head>
 <body>
@@ -1641,7 +1657,7 @@ function openWatch(id,mode){
  <div id="supbar" style="position:absolute;top:calc(64px + env(safe-area-inset-top));inset-inline-end:10px;z-index:5;max-width:44%"></div>
  <div id="hearts"></div>
  <div class="bottom"><div id="chat"></div><form class="cf" id="cf" autocomplete="off"><input id="ci" maxlength="140" placeholder="${s.chat===false?L2('التعليقات مغلقة','Comments closed'):L2('اكتب تعليقاً…','Write a comment…')}" ${s.chat===false?'disabled':''}>
- <button class="hbtn" type="button" data-a="wpres" title="${L2('من يعرف أنك داخل البث','Who sees you here')}">${ic('eye')}</button><button class="hbtn" type="button" data-a="wguestreq" title="${L2('طلب الصعود','Request to join')}">${ic('hand')}</button><button class="hbtn" type="button" data-a="wsupport" title="${L2('دعم','Support')}">${ic('gem')}</button><button class="hbtn" type="button" data-a="wshare" title="${L2('مشاركة','Share')}">${ic('share')}</button><button class="hbtn" type="button" data-a="wreport" title="${L2('إبلاغ','Report')}">${ic('flag')}</button>${adm||staff()?`<button class="hbtn" type="button" data-a="wadm" title="${L2('أدوات الإدارة','Admin tools')}">${ic('tools')}</button>`:''}<button class="hbtn hrt" type="button" data-a="heart">${ic('heart')}</button></form></div>`;
+ <button class="hbtn" type="button" data-a="wpres" title="${L2('من يعرف أنك داخل البث','Who sees you here')}">${ic('eye')}</button><button class="hbtn" type="button" data-a="wguestreq" title="${L2('طلب الصعود','Request to join')}">${ic('hand')}</button><button class="hbtn" type="button" data-a="wsupport" title="${L2('الجواهر','Gems')}">${ic('gem')}</button><button class="hbtn cash" type="button" data-a="wcash" title="${L2('الدعم المالي','Financial support')}">💲</button><button class="hbtn" type="button" data-a="wshare" title="${L2('مشاركة','Share')}">${ic('share')}</button><button class="hbtn" type="button" data-a="wreport" title="${L2('إبلاغ','Report')}">${ic('flag')}</button>${adm||staff()?`<button class="hbtn" type="button" data-a="wadm" title="${L2('أدوات الإدارة','Admin tools')}">${ic('tools')}</button>`:''}<button class="hbtn hrt" type="button" data-a="heart">${ic('heart')}</button></form></div>`;
  /* سحب من اليسار لليمين لإخفاء الدردشة */
  const st=$('.stage',ov);let sx=null;
  st.onpointerdown=e=>{sx=e.clientX};
@@ -2668,7 +2684,7 @@ function sgCheck(h){h=String(h||'').trim();if(!h)return{ok:false,empty:true};con
 async function sgCheckA(h){h=String(h||'').trim().replace(/^@+/,'');let r=sgCheck(h);if(!r.ok&&!r.empty&&window.DOC_SERVER&&!findAcct(h)){try{const j=await(await fetch('/api/dir',{cache:'no-store'})).json();RDIR=(j.list||[]).map(x=>({...x,status:'active'}));LS.set('doc_dir',RDIR)}catch(e){}r=sgCheck(h)}return r}
 var sgT=null;
 
-var BUILD='r31';
+var BUILD='r32';
 try{if(sessionStorage.getItem('doc_upd')||localStorage.getItem('doc_upd')){sessionStorage.removeItem('doc_upd');localStorage.removeItem('doc_upd');setTimeout(()=>toast('✅ '+L2('تم التحديث','Updated')+' · '+BUILD),1000)}}catch(e){}
 var USEC={ban:0,susp:0,del:0,act:1};
 const DIRF=()=>db.get('dirflags',{});
@@ -3721,6 +3737,83 @@ A.wdreq=async()=>{const S=incSums();if(me.noPayout)return toast(L2('يُمنع �
 /* لا توثيق يدوي للهوية من الأدمن (نفاذ فقط) */
 {const _ab=A.admbadge;A.admbadge=function(d){if(d&&d.k==='idv')return toast(L2('التوثيق عبر نفاذ فقط','Verification is via Nafath only'));return _ab.apply(this,arguments)}}
 {const _us2=userSheet;userSheet=function(){let s=_us2.apply(this,arguments);return s.replace(/<button class="btn sm (?:sec)?" data-a="admbadge" data-id="[^"]*" data-k="idv">[^]*?<\/button>/,'')}}
+
+/* ================= r32: طبقات الهدايا/الدعم، فصل 💲 عن 💎، حدود التجربة، ترند وخريطة بلقطات حية ================= */
+const LIMITS_ENFORCED=!TRIAL;          // تُفعَّل عند الإطلاق الرسمي فقط (TRIAL=false)
+const limOn=()=>LIMITS_ENFORCED;
+function dsheet(html){const d=wsheet(html);d.classList.add('drawer');return d}
+{const _li=limInfo;limInfo=function(){const I=_li.apply(this,arguments);return limOn()?I:{...I,maxNow:1e9}}}
+{const _lc=limCheck;limCheck=function(usd){if(!limOn()&&!me.supBlocked)return{ok:true};return _lc.apply(this,arguments)}}
+{const _ll=limLine;limLine=function(){return limOn()?_ll.apply(this,arguments):''}}
+/* ---------- شاشة الدعم المالي 💲 (نقاط) ---------- */
+function cashPanel(){
+ const s=W.s,pts=me.pts||0,showPk=pts<1||SUPV.packs,I=limInfo();
+ return `<div class="row" style="justify-content:space-between"><h2>💲 ${L2('الدعم المالي','Financial support')} · <bdi>${esc(s.name)}</bdi></h2><button class="x" data-a="wclose">✕</button></div>
+ <div class="balbig">${L2('رصيد النقاط','Points balance')}: <b id="wbal">${fN(pts)}</b> ${L2('نقطة','points')}</div>
+ ${showPk?`<h3>${L2('اشحن نقاطك','Top up your points')}</h3><div class="packs">${PTPK.map(([p,sar],i)=>`<button class="btn sm pk" data-a="ptbuy" data-i="${i}"><b>${p} ${L2('نقطة','pts')}</b><span>${sarOnly(sar)}</span></button>`).join('')}</div>`
+ :`<div class="row" style="flex-wrap:wrap;gap:8px">${PTBTN.map(p=>{const bad=p>pts||p>I.maxNow+1e-9;return `<button class="btn sm ${bad?'sec dis':''}" data-a="ptgift" data-p="${p}" ${bad?'aria-disabled="true"':''}>${p} ${L2('نقطة','pts')}</button>`}).join('')}<button class="btn sm sec" data-a="packtog">＋ ${L2('شحن','Top up')}</button></div>`}
+ ${limLine()}${limOn()&&I.dLeft<=0?`<div class="warn">${limCheck(.01).msg||''}</div>`:''}
+ <label class="toggle" style="margin-top:10px"><span>🕶 ${L2('دعم مجهول (الاسم الظاهر هو الأصل)','Anonymous support (your shown name is the default)')}</span><input type="checkbox" id="supan" ${me.anon?'checked':''} data-a="anontog"></label>
+ <input id="supmsg" maxlength="80" placeholder="${L2('رسالة مع الدعم (اختياري)','Message with support (optional)')}" style="width:100%;margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;color:var(--txt)">
+ <div class="note">${L2('النقاط رصيد دعم داخل البرنامج ولا تستبدل نقدًا','Points are in-app support credit and cannot be exchanged for cash')}</div>
+ <div class="note" style="margin-top:6px">${L2('الدعم لصاحب البث فقط، ولا يظهر مبلغ دعمك للضيوف.','Support goes to the stream owner only and your amount is not shown to guests.')}</div>`}
+const cashRe=()=>{if($('#ws2')&&$('#ws2').dataset.k==='cash'){const t=($('#supmsg')||{}).value||'';dsheet(cashPanel()).dataset.k='cash';if($('#supmsg'))$('#supmsg').value=t}};
+function gemPanel(){const I=limInfo();
+ return `<div class="row" style="justify-content:space-between"><h2>💎 ${L2('الجواهر','Gems')}</h2><button class="x" data-a="wclose">✕</button></div>
+ <div class="balbig">${L2('رصيدك','Balance')}: 💎 <b id="wbal">${me.gems||0}</b></div>
+ <div class="row" style="flex-wrap:wrap;gap:8px">${GEMB.map(([g,u])=>{const bad=g>(me.gems||0)||U(u)>I.maxNow+1e-9;return `<button class="btn sm ${bad?'sec dis':''}" data-a="gemgift" data-g="${g}" data-u="${u}">💎 ${g}</button>`}).join('')}</div>${limLine()}
+ <h3>${L2('شراء جواهر','Buy gems')}</h3><div class="row" style="flex-wrap:wrap">${PACKS.map(p=>`<button class="btn sm" data-a="buygems" data-p="${p}">${p*100} 💎 · ${sarOnly(p*USDR)}</button>`).join('')}</div>`}
+function openCash(){if(!W||!sendOK())return;dsheet(cashPanel()).dataset.k='cash'}
+function openGems(){if(!W||!sendOK())return;dsheet(gemPanel()).dataset.k='gems'}
+openSupport=openCash;
+Object.assign(A,{
+ wsupport:()=>openGems(),wcash:()=>openCash(),
+ gemscr:()=>openGems(),usdscr:()=>openCash(),supback:()=>{},supbuy2:()=>{SUPV.packs=true;if(W&&W.s)cashRe();else toast(L2('اشحن النقاط من محفظتك','Top up from your wallet'))},
+ packtog:()=>{SUPV.packs=!SUPV.packs;cashRe()},
+ ptbuy:async d=>{const [p,sar]=PTPK[+d.i];if(!(await askC(L2(`دفع تجريبي (محاكاة): ${sarOnly(sar)} ← ${p} نقطة`,`Simulated payment: ${sarOnly(sar)} → ${p} points`))))return;me.pts=r2((me.pts||0)+p);recordTx({kind:'buy',amount:sar});saveMe();SUPV.packs=false;if($('#ws2'))cashRe();else render()},
+ ptgift:async d=>{if(!sendOK())return;const p=+d.p,usd=r2(p*PT_USD),pts=me.pts||0;if(p>pts)return toast(L2('رصيدك غير كافٍ — اشحن نقاطاً','Not enough points — top up'));
+  const ck=limCheck(usd);if(!ck.ok)return toast(ck.msg);const o=supOpts();
+  if(await doSupportUSD(usd,'pt',p,'',ptTxt(pts-p),false,o)){me.pts=r2(pts-p);saveMe();wclose()}},
+ gemgift:async d=>{const g=+d.g,usd=r2(g/100);if((me.gems||0)<g)return toast(L2('رصيدك غير كافٍ — اشترِ جواهر','Not enough gems — buy some'));const ck=limCheck(usd);if(!ck.ok)return toast(ck.msg);
+  if(await doSupportUSD(usd,'gem',g,'',`💎 ${(me.gems||0)-g}`,false,{an:false,txt:''})){me.gems-=g;saveMe();wclose()}}
+});
+{const _bg=A.buygems;if(_bg)A.buygems=function(){const r=_bg.apply(this,arguments);Promise.resolve(r).then(()=>{if($('#ws2')&&$('#ws2').dataset.k==='gems')dsheet(gemPanel()).dataset.k='gems'});return r}}
+/* الهدية من بطاقة المستخدم داخل البث: أغلق البطاقة، لوحة سفلية فوق البث */
+A.ugift=d=>{if(!me)return;UG.h=String(d.h||'').replace(/^@/,'');if(lc(UG.h)===lc(me.handle))return toast(L2('لا يمكنك إهداء نفسك','You cannot gift yourself'));
+ if(W||B){try{npopClose()}catch(e){}const u=$('#uov');if(u)u.remove();wclose();dsheet(ugSheet()).dataset.k='ug'}else{sheet='ugift';render()}};
+{const _us=A.ugsend;A.ugsend=async function(){const r=await _us.apply(this,arguments);if(!$('#ws2'))return r;return r}}
+/* ---------- لقطات البث الحية (بدون صوت) ---------- */
+const LTH=LS.get('doc_thumbs',{});
+const thumbFresh=sid=>{const t=LTH[sid];return t&&Date.now()-t.t<20000?t.img:''};
+if(bc)bc.addEventListener('message',e=>{const m=e.data;if(!m||m.t!=='thumb'||!m.sid||typeof m.img!=='string'||m.img.length>40000||!/^data:image\/jpeg;base64,/.test(m.img))return;
+ LTH[m.sid]={img:m.img,t:Date.now()};document.querySelectorAll('img[data-thumb="'+CSS.escape(m.sid)+'"]').forEach(i=>{i.src=m.img})});
+setInterval(()=>{try{const k=Object.keys(LTH).sort((a,b)=>LTH[b].t-LTH[a].t).slice(0,6),o={};k.forEach(x=>o[x]=LTH[x]);LS.set('doc_thumbs',o)}catch(e){}},15000);
+let _tc=null;
+setInterval(()=>{try{if(!B||B.stage!=='live'||B.priv||document.hidden)return;const v=$('#bv');if(!v||!v.videoWidth)return;
+ _tc=_tc||document.createElement('canvas');const w=216,h=384;_tc.width=w;_tc.height=h;const x=_tc.getContext('2d'),vr=v.videoWidth/v.videoHeight,tr=w/h;let sw=v.videoWidth,sh=v.videoHeight,sx=0,sy=0;if(vr>tr){sw=sh*tr;sx=(v.videoWidth-sw)/2}else{sh=sw/tr;sy=(v.videoHeight-sh)/2}
+ x.drawImage(v,sx,sy,sw,sh,0,0,w,h);const img=_tc.toDataURL('image/jpeg',.5);LTH[B.id]={img,t:Date.now()};document.querySelectorAll('img[data-thumb="'+CSS.escape(B.id)+'"]').forEach(i=>{i.src=img});bc&&bc.postMessage({t:'thumb',sid:B.id,img})}catch(e){}},1200);
+/* ---------- صورة مدينة وهمية متحركة للبوتات ---------- */
+const ART={},ARS={};
+function skyUri(seed,layer){const k=seed+'|'+layer;if(ART[k])return ART[k];let h=(hashN(seed)+layer*977)>>>0;const rnd=()=>((h=(Math.imul(h,1664525)+1013904223)>>>0)/4294967296);
+ const Wd=900,Ht=300,base=layer?'#0b0f24':'#1a1f3f',wc=layer?'#ffd479':'#8fb8ff';let x=0,rects='',win='';
+ while(x<Wd){const w=24+rnd()*46,hh=(layer?60:110)+rnd()*(layer?110:150);rects+=`<rect x="${x|0}" y="${(Ht-hh)|0}" width="${w|0}" height="${hh|0}"/>`;for(let wy=Ht-hh+10;wy<Ht-8;wy+=14)for(let wx=x+6;wx<x+w-6;wx+=12)if(rnd()<(layer?.22:.12))win+=`<rect x="${wx|0}" y="${wy|0}" width="4" height="6"/>`;x+=w+rnd()*6}
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${Wd}" height="${Ht}" viewBox="0 0 ${Wd} ${Ht}"><g fill="${base}">${rects}</g><g fill="${wc}" opacity=".85">${win}</g></svg>`;
+ ARS[k]=svg;return ART[k]="url('data:image/svg+xml;utf8,"+encodeURIComponent(svg)+"')"}
+function skyInner(seed,layer){skyUri(seed,layer);const g=ARS[seed+'|'+layer].replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 300" preserveAspectRatio="none" width="1800" height="100%"><g>${g}</g><g transform="translate(900 0)">${g}</g></svg>`}
+function cityArt(seed,hue){return `<div class="cart" style="--h:${hue}"><i class="csun"></i><i class="cl1">${skyInner(seed,0)}</i><i class="cl2">${skyInner(seed,1)}</i></div>`}
+const hueOf=s=>s.hue!=null?s.hue:hashN(String(s.city||s.handle||s.id))%360;
+function frameHTML(s,cls){const img=s.real?(thumbFresh(s.id)||''):'';
+ return img?`<img class="${cls}" data-thumb="${esc(s.id)}" src="${img}" alt="">`:(s.real?`<img class="${cls}" data-thumb="${esc(s.id)}" alt="" style="display:none">`+cityArt(s.city||s.handle,hueOf(s)):cityArt(s.city||s.handle,hueOf(s)))}
+/* المعاينة المصغّرة: لقطة حية أو مدينة متحركة، بلا أيقونة وبلا كلمة LIVE */
+function miniPrev(s){return `<div class="mprev" aria-label="live preview">${frameHTML(s,'thimg')}</div>`}
+/* لقطة حية تصل بعد فتح البطاقة: حدّث كل الصور التي كانت مخفية */
+if(bc)bc.addEventListener('message',e=>{const m=e.data;if(m&&m.t==='thumb'&&m.sid)document.querySelectorAll('img[data-thumb="'+CSS.escape(m.sid)+'"]').forEach(i=>{i.style.display='';const c=i.parentElement&&i.parentElement.querySelector(':scope>.cart');if(c)c.remove()})});
+/* ---------- الترند ---------- */
+function tcard(s){const c=catOf(s),city=cityName(s)||L2('مباشر','Live');
+ return `<button class="tcard" data-a="watch" data-id="${s.id}"><div class="thero">${frameHTML(s,'thimg')}</div><div class="ttop"><div class="tcrow"><div class="tcity" dir="auto">📍 <bdi>${esc(city)}</bdi></div><span class="tview">👁 ${s.viewers||0}</span></div></div>${miniPrev(s)}<div class="tbot"><b dir="auto">${esc(s.title||L2('بث مباشر','Live'))}</b><div class="tchips"><span>${esc(whyTxt(s))}</span><span>${c.l}</span></div></div></button>`}
+A.trf=d=>{TRF=d.f==='near'?'near':'all';render()};
+{const _pl=pageLive;pageLive=function(){if(TRF!=='near')TRF='all';let h=_pl.apply(this,arguments);return h.replace(/<button class="[^"]*" data-a="trf" data-f="(city|nature)">[^<]*<\/button>/g,'')}}
+/* ---------- بطاقة الخريطة: معاينة أكبر مع مساحة فارغة حولها ---------- */
 </script>
 </body>
 </html>
