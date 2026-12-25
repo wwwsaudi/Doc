@@ -378,6 +378,25 @@ html:not([data-theme=light]) #entch .entbox .btn.sec{background:var(--card);colo
 #admmsg small{display:block;font-size:12px;color:#b9a6ff;font-weight:600;margin-bottom:6px}
 #admmsg button{position:absolute;top:6px;inset-inline-start:8px;background:none;border:0;color:#fff;font-size:18px}
 .btn.red.on{box-shadow:0 0 0 2px rgba(255,59,92,.35)}
+
+.zbtns.one button{width:40px;height:40px;background:var(--card)!important;color:var(--txt)!important;border:1.5px solid var(--acc);font-size:20px;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.trh{font-size:30px;font-weight:800;margin:18px 0 8px;line-height:1.15}.trf{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px}.trf button{flex:0 0 auto;padding:9px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--txt);font-weight:600}.trf button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.trgrid{display:flex;flex-direction:column;gap:12px}.tcard{position:relative;display:block;width:100%;aspect-ratio:16/11;border-radius:20px;overflow:hidden;text-align:start;color:#fff;border:0;padding:0}
+.tcard .tbig{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:84px;opacity:.35}.tcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 40%,rgba(0,0,0,.7))}
+.tcard .ttop,.tcard .tbot,.tcard .mprev{z-index:2}.tcard .ttop{position:absolute;top:12px;inset-inline:14px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.tcity{font-size:26px;font-weight:800;line-height:1.15;text-shadow:0 2px 8px #000a;unicode-bidi:plaintext}.tview{background:rgba(0,0,0,.5);padding:5px 10px;border-radius:999px;font-weight:700;font-size:13px;white-space:nowrap}
+.tcard .tbot{position:absolute;bottom:12px;inset-inline:14px}.tcard .tbot b{display:block;font-size:15px;margin-bottom:6px;unicode-bidi:plaintext}.tchips{display:flex;gap:6px;flex-wrap:wrap}.tchips span{background:rgba(255,255,255,.2);backdrop-filter:blur(6px);padding:3px 10px;border-radius:999px;font-size:12px}
+.mprev{position:absolute;inset-inline-end:12px;top:62px;width:62px;height:84px;border-radius:12px;border:2px solid #fff;overflow:hidden;background:linear-gradient(160deg,hsl(var(--h) 70% 50%),hsl(calc(var(--h) + 60) 60% 20%));box-shadow:0 4px 14px #0009;display:flex;align-items:center;justify-content:center}
+.mprev i{position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);background-size:200% 100%;animation:mpv 2.2s linear infinite}.mprev span{position:absolute;top:4px;inset-inline-start:4px;background:#ff3b5c;color:#fff;font-size:8px;font-weight:800;padding:1px 4px;border-radius:4px}.mprev em{font-style:normal;font-size:26px}@keyframes mpv{from{background-position:200% 0}to{background-position:-200% 0}}
+#minfo .mprev{position:relative;inset:auto;margin:8px auto;display:flex}
+.balbig{font-size:18px;margin:8px 0}.packs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pk{display:flex!important;flex-direction:column;gap:2px;align-items:center;padding:10px!important}.pk span{font-size:12px;opacity:.85}.btn.dis{opacity:.4}.supic{font-weight:800}
+.pbar{height:8px;border-radius:6px;background:var(--line);margin:8px 0;overflow:hidden}.pbar i{display:block;height:100%;background:var(--acc)}
+.supb{position:absolute;top:30%;inset-inline:12px;margin:auto;max-width:360px;z-index:30;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:18px;color:#fff;pointer-events:none;animation:supin .5s ease both}.supb b{font-size:16px;unicode-bidi:plaintext}.supb small{opacity:.85}
+.supb.l1{background:rgba(124,92,255,.9)}.supb.l2{background:linear-gradient(90deg,#7c5cff,#e056fd);box-shadow:0 0 30px #e056fd99;font-size:17px;padding:14px 18px}.supb.l3{background:linear-gradient(90deg,#f6c94a,#ff7ab6,#7c5cff);box-shadow:0 0 60px #f6c94acc;font-size:20px;padding:20px 22px;top:24%;border:2px solid #fff;animation:supin .5s ease both,supglow 1s ease-in-out infinite alternate;color:#2a1b00}.supb.l3 b{font-size:22px}.sbi{font-size:24px}
+@keyframes supin{from{transform:translateY(20px) scale(.8);opacity:0}to{transform:none;opacity:1}}@keyframes supglow{to{filter:brightness(1.25)}}
+#honor{pointer-events:none;position:absolute;top:96px;inset-inline-start:10px;z-index:12;background:rgba(0,0,0,.5);color:#fff;border-radius:12px;padding:6px 10px;font-size:12px;display:flex;flex-direction:column;gap:2px;max-width:55%}
+#hshare{position:absolute;top:34%;inset-inline:0;text-align:center;z-index:31;pointer-events:none;animation:supin .4s ease both}.hs1{font-size:30px;font-weight:800;color:#fff;text-shadow:0 3px 14px #000}.hs2{font-size:15px;color:#fff;opacity:.9;text-shadow:0 2px 8px #000}
+#hnet{background:rgba(0,0,0,.5);color:#fff;border-radius:999px;padding:3px 9px;font-size:12px}.idb{display:inline-block;color:#fff;background:#2ecc8f;border-radius:50%;width:17px;height:17px;line-height:17px;text-align:center;font-size:11px;vertical-align:middle}.ptb{display:inline-block;background:#7c5cff;color:#fff;border-radius:999px;padding:1px 8px;font-size:11px;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -1079,24 +1098,24 @@ function allUsers(){
  return[...m.values()];
 }
 function starOf(u){return!!(u.star||(u.likes||0)>=5000||(u.gems||0)>0||(u.support||0)>0||(u.att||0)>=300)}
-function bdToday(u){return u.bd&&u.bd.d===TODAY.getDate()&&u.bd.m===TODAY.getMonth()+1}
+function bdToday(u){const n=new Date();return !!(u.bd&&u.bd.d===n.getDate()&&u.bd.m===n.getMonth()+1)}
 /* يعيد وصف العلامة أو null */
 function markerOf(u,viewerIsAdmin){
  if(u.main)return null;                      // حساب الإدارة الرئيسي لا يظهر
  if(u.guest)return null;                     // ضيف داخل بث
  const ov=MC()[u.handle.toLowerCase()];
- let kind=u.live?(u.priv?'blue':'green'):(u.saved?'red':null);
+ let kind=u.live?(u.priv?'blue':'green'):null;
  if(!kind)return null;
- if(kind==='blue'&&!viewerIsAdmin&&!u.own)return null;
+ if(kind==='blue'&&!viewerIsAdmin)return null;
  if(u.lat==null)return null;
  let color={green:'#2ecc8f',red:'#ff3b5c',blue:'#3a8dff'}[kind],star=false;
  if(kind==='green'){
   star=starOf(u)||u.alias;
-  if(bdToday(u)||u.alias)color='#ffffff';
+  if(u.alias)color='#ffffff';
  }
  if(ov&&(!ov.temp||u.live))color=ov.c;
  const [dy,dx]=fuzz(u.handle);
- return{kind,color,star,lat:u.lat+dy,lng:u.lng+dx};
+ return{kind,color,star,vstar:!!(u.verified||(u.acct&&u.acct.idv))&&!u.alias,bday:kind==='green'&&bdToday(u),lat:u.lat,lng:u.lng};
 }
 function mapMarkers(){const adm=isAdmin();return allUsers().map(u=>({u,m:markerOf(u,adm)})).filter(x=>x.m)}
 
@@ -1183,7 +1202,7 @@ function drawGlobe(){
   if(pulse&&live&&pulses<10){pulses++;for(let k=0;k<2;k++){const ph=((t*.6+k*.5+hashN(u.handle)*.01)%1);ctx.strokeStyle=m.color;ctx.globalAlpha=.55*(1-ph);ctx.lineWidth=1.3;ctx.beginPath();ctx.arc(p.x,p.y,(6+ph*20)*ms,0,7);ctx.stroke()}ctx.globalAlpha=1}
   ctx.fillStyle=m.color;ctx.globalAlpha=.28*(1-pulse*.5);ctx.beginPath();ctx.arc(p.x,p.y,(8+pulse*6)*ms,0,7);ctx.fill();ctx.globalAlpha=1;
   ctx.strokeStyle='#000';ctx.lineWidth=1.3;
-  if(m.star){star(ctx,p.x,p.y,10*ms,4.4*ms);ctx.fill();ctx.stroke()}else{ctx.beginPath();ctx.arc(p.x,p.y,5*ms,0,7);ctx.fill();ctx.stroke()}
+  if(m.bday){ctx.font=(16*ms)+'px system-ui,"Apple Color Emoji","Segoe UI Emoji"';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#000';ctx.fillText('🎂',p.x,p.y+1)}else if(m.star||m.vstar){if(m.vstar)ctx.fillStyle='#ffffff';star(ctx,p.x,p.y,10*ms,4.4*ms);ctx.fill();ctx.stroke()}else{ctx.beginPath();ctx.arc(p.x,p.y,5*ms,0,7);ctx.fill();ctx.stroke()}
   if(G.hl&&G.hl===u.handle.toLowerCase()){ctx.strokeStyle='#8B5CFF';ctx.lineWidth=2;ctx.beginPath();ctx.arc(p.x,p.y,(15+pulse*4)*ms,0,7);ctx.stroke()}
   G.hits.push({x:p.x,y:p.y,u,m});
  });
@@ -1295,10 +1314,10 @@ function markerTap(u,m){
  G.hl=u.handle.toLowerCase();
  const dirs={center:L2('وسط المدينة','city centre'),north:L2('شمال المدينة','north of city'),south:L2('جنوب المدينة','south of city'),east:L2('شرق المدينة','east of city'),west:L2('غرب المدينة','west of city')};
  const kindTxt={green:L2('مباشر الآن','Live now'),red:L2('خارج التطبيق — لديه بث محفوظ عام','Offline — has a public saved stream'),blue:L2('بث خاص (للإدارة فقط)','Private stream (admin only)')}[m.kind];
- const sid0=u.sid||u.id,ls0=u.live?liveList().find(x=>x.id===sid0):null,radar=ls0?`<div class="radar">🎧 <b>${esc(ls0.title||L2('بث مباشر','Live'))}</b>${ls0.lastMsg?`<br><small>“${esc(String(ls0.lastMsg).slice(0,80))}”</small>`:''}<br><small>${ls0.viewers||0} ${L2('مشاهد','watching')}</small></div>`:'';
+ const sid0=u.sid||u.id,ls0=u.live?liveList().find(x=>x.id===sid0):null,radar=ls0?`${miniPrev(ls0)}<div class="radar">🎧 <b>${esc(ls0.title||L2('بث مباشر','Live'))}</b>${ls0.lastMsg?`<br><small>“${esc(String(ls0.lastMsg).slice(0,80))}”</small>`:''}<br><small>${ls0.viewers||0} ${L2('مشاهد','watching')}</small></div>`:'';
  const act=u.live&&(u.sid||u.id)?`${radar}<button class="btn" style="width:100%;margin-top:8px" data-a="zoomlive" data-id="${u.sid||u.id}" data-lat="${m.lat}" data-lng="${m.lng}">▶ ${L2('مشاهدة البث','Watch stream')}</button>`:u.saved?`<button class="btn" style="width:100%" data-a="tab" data-t="replays">▶ ${L2('مشاهدة البث','Watch stream')}</button>`:'';
  const html=`<div class="sheet" style="z-index:15;top:auto;bottom:0;height:auto;max-height:70%;border-radius:20px 20px 0 0;box-shadow:0 -10px 40px #000a"><div class="row" style="justify-content:space-between"><button class="row" data-a="userview" data-h="${esc(u.handle)}" style="text-align:start">${av(u.name,u.color,44)}<div><b>${esc(u.name)} ${u.verified?CROWN:''}</b><small style="display:block;color:var(--mut)" dir="ltr">@${esc(u.handle)}</small></div></button><button class="x" data-a="closeinfo">✕</button></div>
- <div class="tl">${kindTxt}${m.star?' · ⭐':''}<br><small style="color:var(--mut)">📍 ${dirs[dirName(u.handle)]}${u.city?' · '+esc(u.city):''}</small></div>
+ <div class="tl">${kindTxt}${m.star?' · ⭐':''}<br><small style="color:var(--mut)">📍 ${u.city?esc(u.city):''}</small></div>
  <div style="margin-top:10px">${act}</div></div>`;
  const old=$('#minfo');if(old)old.remove();const d=document.createElement('div');d.id='minfo';d.innerHTML=html;$('#app').appendChild(d.firstElementChild);d.remove();
  const sh=$('#app>.sheet:last-child');if(sh)sh.id='minfo';
@@ -1320,12 +1339,12 @@ function showSearch(){
 }
 function pageMap(){
  const items=mapMarkers();
- const leg=[['#2ecc8f',L2('مباشر الآن','Live now')],['#ff3b5c',L2('خارج التطبيق مع بث عام محفوظ','Offline, public saved stream')],['#ffffff',L2('عيد ميلاد اليوم','Birthday today')],['⭐',L2('تفاعل كبير','High engagement')]];
+ const leg=[['#2ecc8f',L2('مباشر الآن','Live now')],['🎂',L2('عيد ميلاد اليوم','Birthday today')],['⭐',L2('تفاعل كبير','High engagement')],['☆',L2('حساب موثّق','Verified')]];
  if(isAdmin())leg.push(['#3a8dff',L2('بث خاص (للإدارة فقط)','Private stream (admin only)')]);
  return `<div class="row" style="margin:4px 0 10px"><input id="msearch" placeholder="${L2('ابحث بالاسم أو اليوزر…','Search by name or username…')}" dir="ltr" style="flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;outline:none;color:var(--txt)" autocapitalize="none"><button class="btn sm" data-a="msearch">🔍</button></div>
  <div id="sres"></div>
  <div style="position:relative"><canvas id="globe" width="880" height="880" style="width:100%;max-width:400px;display:block;margin:0 auto;touch-action:none;cursor:grab"></canvas>
- <div class="zbtns"><button data-a="zin">＋</button><button data-a="zout">－</button><button data-a="zreset">⟲</button></div>
+ <div class="zbtns one"><button data-a="zreset" aria-label="reset">⟲</button></div>
  <button class="imgbtn" style="inset-inline-start:4px;bottom:4px;inset-inline-end:auto" data-a="gnight">${G.night?'🌙':'☀️'} ${L2('ليل/نهار','Day/Night')}</button></div>
  <div id="corr" class="corr">${corridorHTML()}</div>
  <div class="tl" style="font-size:12.5px">${leg.map(([c,l])=>`<div class="row" style="gap:8px;margin:3px 0"><span style="display:inline-block;min-width:14px;text-align:center;${c[0]!=='#'?'':'width:12px;height:12px;border-radius:50%;background:'+c}">${c[0]!=='#'?c:''}</span>${l}</div>`).join('')}<div style="color:var(--mut);margin-top:6px">${L2('المواقع تقريبية دائماً (لا نعرض الموقع الدقيق).','Locations are always approximate (never exact).')}</div></div>
@@ -1956,17 +1975,17 @@ function endBroadcast(why){
   const sum={dur,viewers:B.maxV,hearts:B.hearts,title:B.title,peaks:peaksOf(),countries:Math.max(B.countries.size,B.maxV>0?1:0),startHour:new Date(B.start).getHours(),city:B.cityName||'',gems:B.gemsTotal,support:B.supportTotal};
   B.sum=sum;B.blob=blob;B.stage='done';
   ov.innerHTML=`<div class="sheet"><h2>${L2('انتهى البث 👏','Stream ended 👏')}</h2>${typeof why==='string'?`<div class="warn">${esc(why)}</div>`:''}
-  <div class="stats"><div><b>${fmt(dur)}</b><small>${L2('المدة','Duration')}</small></div><div><b>${sum.viewers}</b><small>${L2('أقصى مشاهدين','Peak viewers')}</small></div><div><b>${sum.hearts}</b><small>${L2('قلوب','Hearts')}</small></div></div>
+  <div class="stats"><div><b>$${fN(B.net||0)}</b><small>${L2('الصافي المكتسب','Net earned')}</small></div><div><b>${B.sset?B.sset.size:0}</b><small>${L2('الداعمون','Supporters')}</small></div><div><b>${Math.max(0,followersOf(me.handle).length-(B.f0||0))}</b><small>${L2('متابعون جدد','New followers')}</small></div></div><div class="stats"><div><b>${fmt(dur)}</b><small>${L2('المدة','Duration')}</small></div><div><b>${sum.viewers}</b><small>${L2('أقصى مشاهدين','Peak viewers')}</small></div><div><b>${sum.hearts}</b><small>${L2('قلوب','Hearts')}</small></div></div>
   ${B.supportTotal||B.gemsTotal?`<div class="tl">💎 ${B.gemsTotal} ${L2('جوهرة','gems')} · 💰 ${money(B.supportTotal)}<br>${Object.entries(B.supporters).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([n,v],i)=>`${i+1}. ${esc(n)} — ${money(v)}`).join('<br>')}</div>`:''}
   ${sum.peaks.length?`<div class="tl">⚡ ${L2('أبرز اللحظات','Highlights')}: ${sum.peaks.map(p=>fmt(p)).join(' · ')}</div>`:''}
-  ${blob?`<label class="toggle"><span>🌐 ${L2('إعادة عامة (وإلا مخفية)','Public replay (otherwise hidden)')}</span><input type="checkbox" id="rvis" checked></label><label class="toggle"><span>💬 ${L2('فتح التعليقات على الإعادة','Allow comments on the replay')}</span><input type="checkbox" id="rcom" checked></label><button class="btn" data-a="savebc" style="width:100%;margin-bottom:10px">💾 ${L2('حفظ كإعادة','Save as replay')}</button>`:''}
+  ${blob?`${B.priv?`<div class="hint">🔒 ${L2('إعادة البث الخاص لا تُنشر عامة أبداً','Private-stream replays are never published')}</div>`:`<label class="toggle"><span>🌐 ${L2('إعادة عامة (وإلا مخفية) — تُحذف بعد 30 يوماً دون تجديد','Public replay (otherwise hidden) — removed after 30 days unless renewed')}</span><input type="checkbox" id="rvis"></label>`}<label class="toggle"${B.priv?' style="display:none"':''}><span>💬 ${L2('فتح التعليقات على الإعادة','Allow comments on the replay')}</span><input type="checkbox" id="rcom"></label><label class="toggle"><span>📌 ${L2('تثبيت الإعادة (وإلا تُحذف بعد 24 ساعة)','Pin replay (otherwise deleted after 24h)')}</span><input type="checkbox" id="rkeep" checked></label><button class="btn" data-a="savebc" style="width:100%;margin-bottom:10px">💾 ${L2('حفظ كإعادة','Save as replay')}</button>`:''}
   <button class="btn sec" data-a="pcard" style="width:100%;margin-bottom:10px">🗺️ ${L2('بطاقة المكان','Place card')}</button><button class="btn sec" data-a="discbc" style="width:100%">${L2('تجاهل','Discard')}</button></div>`;
  };
  if(B.rec&&B.rec.state!=='inactive'){B.rec.onstop=done;B.rec.stop()}else done();
 }
 async function saveReplay(){
  if(!B||!B.blob)return;const s=B.sum;
- const ok=await idbPut({id:'rp'+Date.now(),title:s.title,date:Date.now(),dur:s.dur,viewers:s.viewers,hearts:s.hearts,blob:B.blob,owner:me.handle,vis:$('#rvis').checked?'public':'hidden',commentsOpen:$('#rcom').checked,viewOK:true,comments:[],peaks:s.peaks,city:s.city});
+ const ok=await idbPut({id:'rp'+Date.now(),title:s.title,date:Date.now(),dur:s.dur,viewers:s.viewers,hearts:s.hearts,blob:B.blob,owner:me.handle,vis:(!B.priv&&$('#rvis')&&$('#rvis').checked)?'public':'hidden',commentsOpen:!!($('#rcom')&&$('#rcom').checked),keep:!!($('#rkeep')&&$('#rkeep').checked),renew:Date.now(),viewOK:true,comments:[],peaks:s.peaks,city:s.city});
  toast(ok?L2('تم حفظ الإعادة ✓','Replay saved ✓'):L2('تعذّر الحفظ','Could not save'));B=null;await loadReplays();tab='replays';closeOv();
 }
 function closeBc(force){
@@ -2038,11 +2057,11 @@ function makePlaceCard(sum,handle,isVer){
  x.fillStyle='rgba(255,255,255,.35)';CONT.forEach(p=>{x.beginPath();p.forEach(([lo,la],i)=>{const px=300+(lo-lng0)*k,py=300-(la-lat0)*k;i?x.lineTo(px,py):x.moveTo(px,py)});x.closePath();x.fill()});
  x.fillStyle='rgba(255,255,255,.6)';x.beginPath();x.arc(300,300,34,0,7);x.fill();x.filter='none';x.restore();
  x.fillStyle='#fff';x.beginPath();x.arc(300,300,9,0,7);x.fill();
- x.textAlign='center';x.fillStyle='#fff';x.font='bold 44px system-ui,sans-serif';x.fillText('Doc',300,80);x.font='22px system-ui,sans-serif';x.fillText(th[2]+' '+th[3]+(sum.city?' · '+sum.city.split(' / ')[lang==='ar'?0:1]:''),300,118);
+ x.textAlign='center';x.fillStyle='#fff';x.font='bold 52px system-ui,sans-serif';x.fillText('Doc',300,84);x.fillStyle='#B497E8';x.beginPath();x.arc(396,70,8,0,7);x.fill();x.fillStyle='#fff';x.font='22px system-ui,sans-serif';x.fillText(th[2]+(sum.city?' '+sum.city.split(' / ')[lang==='ar'?0:1]:''),300,118);
  x.font='bold 34px system-ui,sans-serif';x.fillText(sum.title.slice(0,26),300,500);
  x.font='26px system-ui,sans-serif';const peak=sum.peaks&&sum.peaks.length?'⚡ '+fmt(sum.peaks[0]):'';
  x.fillText(`⏱ ${fmt(sum.dur)}   ♥ ${sum.hearts}   🌍 ${sum.countries}   ${peak}`,300,548);
- const cap=sum.hearts>200?L2('لحظة حماس شاركها العالم','A moment the world shared'):sum.dur>1800?L2('بث طويل ولحظات جميلة','A long stream of good moments'):L2('لحظة صغيرة من مكاني','A small moment from my place');
+ const cap=sum.hearts>200?L2('لحظة حماس شاركها العالم','A moment the world shared'):sum.dur>1800?L2('بث طويل ولحظات جميلة','A long stream of good moments'):'';
  x.font='italic 24px system-ui,sans-serif';x.fillStyle='rgba(255,255,255,.9)';x.fillText(cap,300,590);
  x.fillStyle='rgba(0,0,0,.35)';x.beginPath();x.roundRect?x.roundRect(40,640,330,100,20):x.rect(40,640,330,100);x.fill();
  x.fillStyle='#fff';x.textAlign='start';x.font='bold 30px system-ui,sans-serif';x.fillText('@'+handle+(isVer?' 👑':''),60,694);x.font='18px system-ui,sans-serif';x.fillStyle='rgba(255,255,255,.75)';x.fillText(L2('امسح للدخول إلى حسابي','Scan to open my profile'),60,722);
@@ -2607,7 +2626,7 @@ function supPin(m){
 function supFx(m){fallFx(m.kind);supPin(m)}
 showSup=function(){};
 {const _sg=sendGift;sendGift=function(kind,amount){_sg(kind,amount);supFx({kind,name:me.name})};
- const _hg=hostGift;hostGift=function(m){_hg(m);supFx(m);if(!m.ex&&B&&B.stage==='live'){const e=me.earn=me.earn||{gems:0,cash:0,list:[]};if(m.kind==='gem')e.gems+=m.amount;else e.cash+=m.amount;e.list.unshift({t:Date.now(),kind:m.kind,amount:m.amount,name:m.name});e.list=e.list.slice(0,100);saveMe()}}}
+ const _hg=hostGift;hostGift=function(m0){_hg(m0);const m=m0.kind==='gem'?m0:{...m0,kind:'cash',amount:m0.usd!=null?m0.usd:m0.amount};supFx(m);if(!m.ex&&B&&B.stage==='live'){const e=me.earn=me.earn||{gems:0,cash:0,list:[]};if(m.kind==='gem')e.gems+=m.amount;else e.cash+=m.amount;e.list.unshift({t:Date.now(),kind:m.kind,amount:m.amount,name:m.an?L2('داعم مجهول','Anonymous'):m.name});e.list=e.list.slice(0,100);saveMe()}}}
 /* --- 9/14: تأكيد الدعم مع صافي 30% والعودة للبث --- */
 Object.assign(A,{
  gift:async d=>{const g=+d.g;if((me.gems||0)<g)return toast(L2('رصيدك غير كافٍ — اشترِ جواهر','Not enough gems — buy some'));const usd=g/100;
@@ -2623,7 +2642,7 @@ function earnSheet(){
  return `<div class="sheet"><div class="row" style="justify-content:space-between"><h2>💰 ${L2('دعمي من بثوثي','My stream earnings')}</h2><button class="x" data-a="sheetclose">✕</button></div>
  <div class="note" style="margin-top:0">${L2('القيم تجريبية. يصلك 30% من إجمالي الدعم.','Demo values. You receive 30% of total support.')}</div>
  <div class="stats" style="grid-template-columns:1fr 1fr"><div><b>💎 ${e.gems}</b><small>${L2('جواهر','Gems')} · ${money(gg)}</small></div><div><b>💵 ${money(e.cash)}</b><small>${L2('دعم مالي مباشر','Direct support')}</small></div></div>
- <div class="tl">${L2('الإجمالي','Total')}: <b>${money(tot)}</b><br>${L2('صافي ما يصلك (30%)','Your net (30%)')}: <b style="color:var(--acc)">${money(tot*.3)}</b></div>
+ <div class="tl">${L2('الإجمالي','Total')}: <b>${money(tot)}</b><br>${L2('صافي ما يصلك (70%)','Your net (70%)')}: <b style="color:var(--acc)">${money(tot*.7)}</b></div>
  <h3>${L2('طريقة التحصيل','Payout method')}</h3>
  <div class="row" style="flex-wrap:wrap;gap:8px"><select id="pom" style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px;color:var(--txt)">${[['bank',L2('تحويل بنكي (IBAN)','Bank transfer (IBAN)')],['stc','STC Pay'],['paypal','PayPal'],['apple','Apple Pay']].map(([k,l])=>`<option value="${k}" ${po.m===k?'selected':''}>${l}</option>`).join('')}</select><input id="pod" maxlength="60" dir="ltr" value="${esc(po.d||'')}" placeholder="${L2('رقم الحساب / الجوال','Account / phone')}" style="flex:1;min-width:140px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px;color:var(--txt)"><button class="btn sm" data-a="earnsave">${L2('حفظ','Save')}</button></div>
  <h3>${L2('آخر عمليات الدعم','Recent support')}</h3>${(e.list||[]).slice(0,30).map(x=>`<div class="nrow">${supEmoji(x.kind)} <b>${esc(x.name)}</b> <span>${x.kind==='gem'?x.amount+' 💎 ('+money(x.amount/100)+')':money(x.amount)}</span><small style="margin-inline-start:auto;color:var(--mut)">${fmtT(x.t)}</small></div>`).join('')||'<div class="empty">—</div>'}</div>`}
@@ -2649,7 +2668,7 @@ function sgCheck(h){h=String(h||'').trim();if(!h)return{ok:false,empty:true};con
 async function sgCheckA(h){h=String(h||'').trim().replace(/^@+/,'');let r=sgCheck(h);if(!r.ok&&!r.empty&&window.DOC_SERVER&&!findAcct(h)){try{const j=await(await fetch('/api/dir',{cache:'no-store'})).json();RDIR=(j.list||[]).map(x=>({...x,status:'active'}));LS.set('doc_dir',RDIR)}catch(e){}r=sgCheck(h)}return r}
 var sgT=null;
 
-var BUILD='r29';
+var BUILD='r31';
 try{if(sessionStorage.getItem('doc_upd')||localStorage.getItem('doc_upd')){sessionStorage.removeItem('doc_upd');localStorage.removeItem('doc_upd');setTimeout(()=>toast('✅ '+L2('تم التحديث','Updated')+' · '+BUILD),1000)}}catch(e){}
 var USEC={ban:0,susp:0,del:0,act:1};
 const DIRF=()=>db.get('dirflags',{});
@@ -3227,7 +3246,7 @@ function earnSheet(){
  const gi=(me.sgIn||[]).filter(x=>!x.claimed),giG=gi.reduce((s,x)=>s+(x.cash?0:x.g),0),giC=gi.reduce((s,x)=>s+(x.cash||0),0);
  return `<div class="sheet"><div class="row" style="justify-content:space-between"><h2>💰 ${L2('دعم البثوث + الهدايا','Stream support + gifts')}</h2><button class="x" data-a="sheetclose">✕</button></div>
  <h3>1 · ${L2('دعم البثوث','Stream support')}</h3>
- <div class="tl">${L2('الإجمالي','Total')}: <b>${money(tot)}</b><br>${L2('صافي ما يصلك (30%)','Your net (30%)')}: <b style="color:var(--acc)">${money(tot*.3)}</b></div>
+ <div class="tl">${L2('الإجمالي','Total')}: <b>${money(tot)}</b><br>${L2('صافي ما يصلك (70%)','Your net (70%)')}: <b style="color:var(--acc)">${money(tot*.7)}</b></div>
  <h3>2 · ${L2('الجواهر','Gems')}</h3>
  <button class="card" data-a="collect" data-k="gems" style="width:100%"><div class="meta"><b>💎 ${e.gems}</b><small>${money(gg)} · ${L2('اضغط للتحصيل','Tap to collect')}</small></div></button>
  <h3>3 · ${L2('الدعم المالي','Direct support')}</h3>
@@ -3301,6 +3320,407 @@ Object.assign(A,{
 if(bc)bc.addEventListener('message',e=>{const m=e.data;if(!m||m.t!=='gcam'||!W||W.id!==m.sid||lc(m.h)!==lc(me.handle)||!W.gm)return;if(window.DOC_SERVER&&lc(m.vby||'')!==lc(W.s.handle||''))return;W.camLocked=!!m.off;try{W.gm.stream.getVideoTracks().forEach(t=>t.enabled=!m.off)}catch(_){}toast(m.off?'📷 '+L2('أقفلت الإدارة كاميرتك','An admin locked your camera'):'🎥 '+L2('أُعيد فتح كاميرتك','Your camera was unlocked'))});
 {const _gm=A.gmode;A.gmode=function(){if(W&&W.camLocked)return toast('📷 '+L2('الكاميرا مقفلة من الإدارة','Camera locked by admin'));return _gm.apply(this,arguments)}}
 
+
+/* ================= r30: الترند، الخريطة، الاقتصاد (محاكاة)، الإشعارات، الجدولة ================= */
+const USDR=3.75,PT_SAR=6,PT_USD=PT_SAR/USDR,SHARE=.7;
+const PTPK=[[25,149.99],[50,299.99],[100,599.99],[200,1199.99],[350,2099.99],[500,2999.99]];
+const GEMB=[[100,1],[500,5],[1000,10],[5000,50],[10000,100]];
+const PTBTN=[1,5,10,25,50,100];
+const r2=x=>Math.round(x*100)/100;
+const fN=n=>{n=r2(n);return Number.isInteger(n)?String(n):n.toFixed(2)};
+const isSA=()=>!!me&&(me.cc==='+966'||(!me.cc&&CUR.c==='SAR'));
+const dual=usd=>{const sar=Math.round(usd*USDR-1e-9);return isSA()?L2(`${sar} ريال (${fN(usd)} دولار)`,`SAR ${sar} ($${fN(usd)})`):L2(`${fN(usd)} دولار (${sar} ريال)`,`$${fN(usd)} (SAR ${sar})`)};
+const sarOnly=s=>L2(fN(s)+' ريال','SAR '+fN(s));
+const hhmm=t=>new Date(t).toLocaleTimeString(lang==='ar'?'ar-SA':'en',{hour:'numeric',minute:'2-digit'});
+const sumU=a=>r2(a.reduce((s,x)=>s+x.usd,0));
+const lvOf=u=>u<10?1:u<100?2:3;
+/* ---------- حدود الداعم ---------- */
+function tierOf(){
+ const base=Math.max(me.createdAt||0,me.tierReset||0),days=(Date.now()-base)/864e5;
+ const T=[{i:0,tx:25,d:50,m:150,until:7},{i:1,tx:100,d:250,m:750,until:30},{i:2,tx:250,d:750,m:2500,until:90},{i:3,tx:499,d:2000,m:10000,until:1e9}];
+ let k=days<7?0:days<30?1:days<90?2:3;
+ if(k===3&&!me.idv)k=2;
+ const cur=T[k],nx=T[k+1];
+ const idvWait=k===2&&days>=90&&!me.idv;
+ return{...cur,nx:nx?nx.tx:0,left:Math.max(0,Math.ceil(cur.until-days)),idvWait,days};
+}
+function limInfo(){
+ const T=tierOf(),now=Date.now(),L=(me.supLog||[]).filter(x=>now-x.t<2592e6);
+ const ud=sumU(L.filter(x=>now-x.t<864e5)),um=sumU(L);
+ const dLeft=Math.max(0,r2(T.d-ud)),mLeft=Math.max(0,r2(T.m-um));
+ return{T,ud,um,dLeft,mLeft,maxNow:Math.max(0,r2(Math.min(T.tx,dLeft,mLeft)))};
+}
+function nextFree(){const now=Date.now(),L=(me.supLog||[]).filter(x=>now-x.t<864e5).sort((a,b)=>a.t-b.t);return L[0]?{at:L[0].t+864e5,usd:L[0].usd}:null}
+function limCheck(usd){
+ if(me.supBlocked)return{ok:false,msg:L2('تم إيقاف الدعم على حسابك بعد تكرار الاسترجاع. تواصل مع الإدارة.','Support is paused on your account after repeated refunds. Contact support.')};
+ const I=limInfo();
+ if(usd>I.T.tx+1e-9)return{ok:false,msg:L2(`سقف العملية الواحدة لحسابك ${fN(I.T.tx)} دولار`,`Your per-transaction cap is $${fN(I.T.tx)}`)};
+ if(usd>I.dLeft+1e-9){const f=nextFree();return{ok:false,msg:L2(`تجاوزت حدك اليومي، جرب ${fN(I.dLeft)} دولار أو أقل`,`You passed your daily limit, try $${fN(I.dLeft)} or less`)+(f?' — '+L2(`يتحرر لك ${fN(f.usd)} دولار الساعة ${hhmm(f.at)}`,`$${fN(f.usd)} frees up at ${hhmm(f.at)}`):'')}}
+ if(usd>I.mLeft+1e-9)return{ok:false,msg:L2(`تجاوزت حدك الشهري، المتبقي ${fN(I.mLeft)} دولار`,`Monthly limit reached, $${fN(I.mLeft)} left`)};
+ return{ok:true};
+}
+function limLine(){const I=limInfo(),f=nextFree();
+ return `<div class="hint" id="limline">${L2('باقي من حدك اليومي','Left of your daily limit')}: <b>${fN(I.dLeft)} ${L2('دولار','USD')}</b>${I.dLeft<=0&&f?` — ${L2(`يتحرر لك ${fN(f.usd)} دولار الساعة ${hhmm(f.at)}`,`$${fN(f.usd)} frees up at ${hhmm(f.at)}`)}`:''}</div>`}
+function logSpend(usd,kind,to){me.supLog=[{t:Date.now(),usd:r2(usd),k:kind,to},...(me.supLog||[])].filter(x=>Date.now()-x.t<2592e6).slice(0,400);me.supN=(me.supN||0)+1;saveMe()}
+function needConfirm(usd,direct){return !!direct||(me.supN||0)===0||usd>=25}
+async function confirmSend(usd,toName,afterTxt){return askC(L2(`إرسال هدية ${dual(usd)} إلى ${toName}؟\nتصل هديتك الآن. رصيدك بعد الإرسال: ${afterTxt}`,`Send a gift of ${dual(usd)} to ${toName}?\nYour gift arrives now. Balance after sending: ${afterTxt}`))}
+const ptTxt=p=>L2(fN(p)+' نقطة',fN(p)+' pts');
+function wordFilter(s){s=String(s||'').slice(0,80);return s.replace(/https?:\/\/\S+|www\.\S+/gi,'***').replace(/\+?\d[\d\s-]{7,}\d/g,'***').replace(/(غبي|حقير|كلب|حمار|stupid|idiot|shit|fuck)/gi,'***')}
+/* ---------- دفتر المستلم (70%) ---------- */
+function incAdd(o){me.inc=[{t:Date.now(),rel:Date.now()+7*864e5,...o},...(me.inc||[])].slice(0,300);saveMe()}
+function incSums(){const n=Date.now(),L=me.inc||[];const av=r2(L.filter(x=>x.rel<=n&&!x.wd).reduce((s,x)=>s+x.share,0)),pe=r2(L.filter(x=>x.rel>n).reduce((s,x)=>s+x.share,0));const nr=L.filter(x=>x.rel>n).sort((a,b)=>a.rel-b.rel)[0];return{av,pe,next:nr?nr.rel:0,wd:r2(L.filter(x=>x.wd).reduce((s,x)=>s+x.share,0))}}
+function nextPayout(from,extra){const d=new Date(from),out=[];for(let i=0;i<40&&out.length<=extra;i++){const c=new Date(d);c.setDate(d.getDate()+i);c.setHours(20,0,0,0);if(c.getDay()!==0&&c.getDay()!==3)continue;if(i===0&&d.getHours()>=12)continue;out.push(c)}return out[extra]}
+const fDT=t=>new Date(t).toLocaleString(lang==='ar'?'ar-SA':'en',{weekday:'long',hour:'numeric',minute:'2-digit',day:'numeric',month:'short'});
+/* ---------- لافتات الدعم (3 درجات، بدون مبلغ) ---------- */
+function supBanner(name,lv,an){
+ if(!ov)return;const o=document.createElement('div');o.className='supb l'+lv;o.innerHTML=`<span class="sbi">${lv===3?'👑💎👑':lv===2?'💎✨':'💎'}</span><b dir="auto">${esc(an?L2('داعم مجهول','Anonymous'):name)}</b><small>${L2('دعم البث','supported the stream')}</small>`;
+ ov.appendChild(o);setTimeout(()=>o.remove(),lv===3?4200:lv===2?3400:2600);
+}
+function showSup(name){/* لا مبالغ للضيوف: اللافتة تُدار من supBanner */}
+function topSup(){return ''}
+function renderHonor(list,on){let h=$('#honor');if(!on||!list||!list.length){if(h)h.remove();return}
+ if(!h){h=document.createElement('div');h.id='honor';ov.appendChild(h)}
+ h.innerHTML='🏆 '+list.map(([n,k],i)=>`<span dir="auto">${i+1}. ${esc(n)} ${'💎'.repeat(k)}</span>`).join('')}
+function honorPush(){if(!B||B.stage!=='live')return;const on=B.honorOn!==false&&!B.priv,list=Object.entries(B.supporters||{}).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([n],i)=>[n,3-i]);
+ renderHonor(list,on);bc&&bc.postMessage({t:'honor',sid:B.id,on,list})}
+function hostShare(share,gross){let d=$('#hshare');if(d)d.remove();d=document.createElement('div');d.id='hshare';d.innerHTML=`<div class="hs1">${L2('نصيبك','Your share')} ${fN(share)} ${L2('دولار','USD')}</div><div class="hs2">${L2('من دعم بقيمة','from support worth')} ${fN(gross)} ${L2('دولار','USD')}</div>`;ov.appendChild(d);setTimeout(()=>d.remove(),4200)}
+function hostGift(m){
+ if(!B||!B.allowSupport)return;
+ const usd=r2(m.usd!=null?m.usd:m.kind==='gem'?m.amount/100:m.kind==='pt'?m.amount*PT_USD:m.amount),share=r2(usd*SHARE);
+ if(!m.ex){
+  if(m.kind==='gem')B.gemsTotal+=m.amount;else B.supportTotal+=usd;
+  B.net=r2((B.net||0)+share);B.gross=r2((B.gross||0)+usd);B.sset=B.sset||new Set();B.sset.add(m.an?'an'+B.sset.size+Math.random():(m.h||m.name));
+  if(!m.an)B.supporters[m.name]=(B.supporters[m.name]||0)+usd;
+  incAdd({src:'stream',usd,share,from:m.an?'':m.name,sid:B.id});
+ }
+ const txt=m.txt?wordFilter(m.txt):'';
+ chatLine(m.an?L2('داعم مجهول','Anonymous'):m.name,m.color,'💎 '+L2('دعم','supported')+(txt?' — '+txt:'')+(m.ex?' ('+L2('لا يُحتسب – تجربة','not counted – trial')+')':''),'#chat',{sup:true,h:m.h});
+ bc.postMessage({t:'chat',sid:B.id,name:m.an?L2('داعم مجهول','Anonymous'):m.name,color:m.color,text:'💎 '+L2('دعم','supported')+(txt?' — '+txt:''),sup:1,h:m.h,v:false});
+ const lv=lvOf(usd);bc.postMessage({t:'suplv',sid:B.id,name:m.name,lv,an:m.an?1:0});supBanner(m.name,lv,m.an);
+ if(!m.ex)hostShare(share,usd);honorPush();
+}
+if(bc)bc.addEventListener('message',e=>{const m=e.data;if(!m)return;
+ if(m.t==='suplv'&&W&&W.s&&W.s.id===m.sid)supBanner(m.name,m.lv,m.an);
+ if(m.t==='honor'&&W&&W.s&&W.s.id===m.sid)renderHonor(m.list,m.on)});
+/* ---------- إرسال الدعم ---------- */
+function sendSupport(kind,amount,usd,o){o=o||{};const s=W.s,ex=!countable(me);
+ if(s.real&&bc)bc.postMessage({t:'gift',sid:s.id,name:o.an?L2('داعم مجهول','Anonymous'):me.name,color:o.an?'#8a8fa8':me.color,kind,amount,usd:r2(usd),ex,h:o.an?'':me.handle,an:o.an?1:0,txt:o.txt||''});
+ else if(!ex){const d=DEMO.find(x=>x.id===s.id);if(d){d.gems=(d.gems||0)+(kind==='gem'?amount:0);d.support=(d.support||0)+(kind!=='gem'?usd:0)}}
+ chatLine(o.an?L2('داعم مجهول','Anonymous'):me.name,me.color,'💎 '+L2('دعم','supported'),'#chat',{sup:true,h:o.an?'':me.handle});
+ supBanner(me.name,lvOf(usd),o.an);logSpend(usd,kind,s.handle);recordTx({kind,amount:kind==='gem'?amount:usd,to:s.handle});toast('💎 '+L2('تم الدعم','Sent'));
+}
+function sendOK(){const s=W&&W.s;if(!s)return false;if(s.real&&s.allowSupport===false){toast(L2('صاحب البث أوقف الدعم والجواهر','The owner turned off support & gems'));return false}if(s.handle===me.handle){toast(L2('لا يمكنك دعم نفسك','You cannot support yourself'));return false}return true}
+let SUPV={packs:false};
+function supPanel(){
+ const s=W.s,pts=me.pts||0,showPk=pts<1||SUPV.packs,I=limInfo();
+ return `<div class="row" style="justify-content:space-between"><h2>💎 ${L2('دعم ','Support ')}<bdi>${esc(s.name)}</bdi></h2><div class="row" style="gap:6px"><button class="x supic" data-a="gemscr" title="${L2('الجواهر','Gems')}">💎</button><button class="x supic" data-a="usdscr" title="${L2('الدعم المالي','Financial support')}">$</button><button class="x" data-a="wclose">✕</button></div></div>
+ ${showPk?'':`<div class="balbig">${L2('رصيدك','Your balance')}: <b id="wbal">${fN(pts)}</b> ${L2('نقطة','points')}</div>`}
+ ${showPk?`<h3>${L2('اشحن نقاطك','Top up your points')}</h3>${pts>0?`<div class="hint">${L2('رصيدك','Your balance')}: ${fN(pts)} ${L2('نقطة','points')}</div>`:''}<div class="packs">${PTPK.map(([p,sar],i)=>`<button class="btn sm pk" data-a="ptbuy" data-i="${i}"><b>${p} ${L2('نقطة','pts')}</b><span>${sarOnly(sar)}</span></button>`).join('')}</div>`
+ :`<div class="row" style="flex-wrap:wrap;gap:8px">${PTBTN.map(p=>{const usd=r2(p*PT_USD),bad=p>pts||usd>I.maxNow+1e-9;return `<button class="btn sm ${bad?'sec dis':''}" data-a="ptgift" data-p="${p}" ${bad?'aria-disabled="true"':''}>${p} ${L2('نقطة','pts')}</button>`}).join('')}<button class="btn sm sec" data-a="packtog">＋ ${L2('شحن','Top up')}</button></div>`}
+ ${limLine()}${I.dLeft<=0?`<div class="warn">${limCheck(.01).msg||''}</div>`:''}
+ <label class="toggle" style="margin-top:10px"><span>🕶 ${L2('دعم مجهول (الاسم الظاهر هو الأصل)','Anonymous support (your shown name is the default)')}</span><input type="checkbox" id="supan" ${me.anon?'checked':''} data-a="anontog"></label>
+ <input id="supmsg" maxlength="80" placeholder="${L2('رسالة مع الدعم (اختياري)','Message with support (optional)')}" style="width:100%;margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;color:var(--txt)">
+ <div class="note">${L2('النقاط رصيد دعم داخل البرنامج ولا تستبدل نقدًا','Points are in-app support credit and cannot be exchanged for cash')}</div>
+ <div class="note" style="margin-top:6px">${L2('الدفع في هذا النموذج محاكاة. الدعم لصاحب البث فقط، ولا يظهر مبلغ دعمك للضيوف.','Payment here is simulated. Support goes to the stream owner only and your amount is not shown to guests.')}</div>`;
+}
+function openSupport(){if(!W||!sendOK())return;wsheet(supPanel())}
+const supRe=()=>{if($('#ws2'))wsheet(supPanel())};
+const supOpts=()=>({an:!!me.anon,txt:wordFilter(($('#supmsg')||{}).value||'')});
+async function doSupportUSD(usd,kind,amount,payTxt,after,direct,o){
+ const ck=limCheck(usd);if(!ck.ok){toast(ck.msg);return false}
+ if(needConfirm(usd,direct)&&!(await confirmSend(usd,W.s.name,after)))return false;
+ const c2=limCheck(usd);if(!c2.ok){toast(c2.msg);return false}
+ sendSupport(kind,amount,usd,o);return true}
+Object.assign(A,{
+ packtog:()=>{SUPV.packs=!SUPV.packs;supRe()},
+ anontog:()=>{me.anon=!me.anon;saveMe()},
+ ptbuy:async d=>{const [p,sar]=PTPK[+d.i];if(!(await askC(L2(`دفع تجريبي (محاكاة): ${sarOnly(sar)} ← ${p} نقطة`,`Simulated payment: ${sarOnly(sar)} → ${p} points`))))return;me.pts=r2((me.pts||0)+p);recordTx({kind:'buy',amount:sar});saveMe();SUPV.packs=false;if($('#ws2'))supRe();else render()},
+ ptgift:async d=>{if(!sendOK())return;const p=+d.p,usd=r2(p*PT_USD),pts=me.pts||0;if(p>pts)return toast(L2('رصيدك غير كافٍ — اشحن نقاطاً','Not enough points — top up'));
+  const ck=limCheck(usd);if(!ck.ok)return toast(ck.msg);const o=supOpts();
+  if(await doSupportUSD(usd,'pt',p,'',ptTxt(pts-p),false,o)){me.pts=r2(pts-p);saveMe();supRe()}},
+ gemscr:()=>{if(!W||!sendOK())return;const I=limInfo();wsheet(`<div class="row" style="justify-content:space-between"><h2>💎 ${L2('الجواهر','Gems')}</h2><div class="row"><button class="x" data-a="supback">←</button><button class="x" data-a="wclose">✕</button></div></div>
+  <div class="balbig">${L2('رصيدك','Balance')}: 💎 <b id="wbal">${me.gems||0}</b></div>
+  <div class="row" style="flex-wrap:wrap;gap:8px">${GEMB.map(([g,u])=>{const bad=g>(me.gems||0)||u>I.maxNow+1e-9;return `<button class="btn sm ${bad?'sec dis':''}" data-a="gemgift" data-g="${g}" data-u="${u}">💎 ${g} · $${u}</button>`}).join('')}</div>${limLine()}
+  <h3>${L2('شراء جواهر','Buy gems')} (100 💎 = ${money(1)})</h3><div class="row" style="flex-wrap:wrap">${PACKS.map(p=>`<button class="btn sm" data-a="buygems" data-p="${p}">${p*100} 💎 · ${money(p)}</button>`).join('')}</div>`)},
+ supback:()=>supRe(),
+ gemgift:async d=>{const g=+d.g,usd=r2(g/100);if((me.gems||0)<g)return toast(L2('رصيدك غير كافٍ — اشترِ جواهر','Not enough gems — buy some'));const ck=limCheck(usd);if(!ck.ok)return toast(ck.msg);
+  if(await doSupportUSD(usd,'gem',g,'',`💎 ${(me.gems||0)-g}`,false,supOpts())){me.gems-=g;saveMe();A.gemscr()}},
+ usdscr:()=>{if(!W||!sendOK())return;const I=limInfo(),pts=me.pts||0,pre=isSA()?[10,20,50,100]:[5,10,25,50,100];
+  wsheet(`<div class="row" style="justify-content:space-between"><h2>$ ${L2('الدعم المالي المباشر','Direct financial support')}</h2><div class="row"><button class="x" data-a="supback">←</button><button class="x" data-a="wclose">✕</button></div></div>
+  <div class="balbig">${L2('رصيدك','Balance')}: <b>${fN(pts)}</b> ${L2('نقطة','points')} <small>(≈ ${dual(r2(pts*PT_USD))})</small></div>
+  <div class="row" style="flex-wrap:wrap;gap:8px">${pre.map(v=>{const usd=isSA()?r2(v/USDR):v,bad=usd>I.maxNow+1e-9||usd>pts*PT_USD+1e-9;return `<button class="btn sm ${bad?'sec dis':''}" data-a="usdgift" data-v="${v}">${isSA()?sarOnly(v)+' <small>≈ $'+fN(usd)+'</small>':'$'+v+' <small>≈ '+Math.round(v*USDR)+' SAR</small>'}</button>`}).join('')}</div>
+  <div class="row" style="margin-top:8px"><input type="number" id="usdamt" min="1" max="499" placeholder="${isSA()?L2('بالريال','In SAR'):L2('بالدولار','In USD')}" style="flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--txt)"><button class="btn" data-a="usdgift" data-v="">${L2('دعم','Support')}</button></div>
+  <div class="hint">${L2('سعر الصرف الثابت','Fixed rate')}: 1$ = ${USDR} ${L2('ريال','SAR')} · ${L2('أقل من 25$ بضغطة واحدة، 25$ فأكثر يطلب تأكيداً','Under $25 sends in one tap; $25+ asks to confirm')}</div>${limLine()}
+  <label class="toggle"><span>🕶 ${L2('دعم مجهول','Anonymous')}</span><input type="checkbox" ${me.anon?'checked':''} data-a="anontog"></label>`)},
+ usdgift:async d=>{let v=d.v!==''&&d.v!=null?+d.v:+($('#usdamt')||{}).value;if(!(v>0))return toast(L2('أدخل مبلغاً','Enter an amount'));const usd=r2(isSA()?v/USDR:v),pts=me.pts||0,need=r2(usd/PT_USD);
+  if(usd<1)return toast(L2('الحد الأدنى دولار واحد','Minimum is $1'));if(need>pts+1e-9)return toast(L2('رصيدك غير كافٍ — اشحن نقاطاً','Not enough points — top up'));const ck=limCheck(usd);if(!ck.ok)return toast(ck.msg);
+  if(await doSupportUSD(usd,'cash',usd,'',`${fN(pts-need)} ${L2('نقطة','pts')} (≈ ${dual(r2((pts-need)*PT_USD))})`,false,supOpts())){me.pts=r2(pts-need);saveMe();A.usdscr()}}
+});
+/* ---------- هدية مباشرة لمستخدم ---------- */
+let UG={h:''};
+function ugSheet(){const I=limInfo(),pts=me.pts||0,n24=(me.supLog||[]).filter(x=>x.k==='gift'&&Date.now()-x.t<864e5).length;
+ return `<div class="row" style="justify-content:space-between"><h2>🎁 ${L2('هدية','Gift')}</h2><button class="x" data-a="wclose">✕</button></div>
+ <div class="tl">${L2('إلى','To')}: <b dir="ltr">@${esc(UG.h)}</b></div>
+ <input id="ugu" dir="ltr" value="${esc(UG.h)}" placeholder="${L2('أو اكتب يوزراً آخر','Or type another username')}" style="width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;color:var(--txt)" autocapitalize="none">
+ <div class="balbig" style="margin-top:8px">${L2('رصيدك','Balance')}: <b>${fN(pts)}</b> ${L2('نقطة','points')}</div>
+ <div class="row" style="flex-wrap:wrap;gap:8px">${[5,10,25,50].map(p=>{const bad=p>pts||r2(p*PT_USD)>I.maxNow;return `<button class="btn sm ${bad?'sec dis':''}" data-a="ugsend" data-p="${p}">${p} ${L2('نقطة','pts')}</button>`}).join('')}<button class="btn sm sec" data-a="supbuy2">＋ ${L2('شحن','Top up')}</button></div>
+ <div class="hint">${L2('الحد: هديتان باليوم للمُهدي · عدد غير محدود للمستلم','Limit: 2 gifts a day for the giver · unlimited for the receiver')} (${n24}/2)</div>${limLine()}
+ <label class="toggle"><span>🕶 ${L2('هدية مجهولة','Anonymous')}</span><input type="checkbox" id="ugan" ${me.anon?'checked':''}></label>`}
+A.ugift=d=>{if(!me)return;UG.h=String(d.h||'').replace(/^@/,'');if(lc(UG.h)===lc(me.handle))return toast(L2('لا يمكنك إهداء نفسك','You cannot gift yourself'));
+ const host=(W&&$('#ov.show'))?wsheet:null;if(W||B){wsheet(ugSheet())}else{sheet='ugift';render()}};
+A.supbuy2=()=>{SUPV.packs=true;if(W&&W.s){supRe()}else{toast(L2('اشحن النقاط من محفظتك','Top up from your wallet'))}};
+A.ugsend=async d=>{const p=+d.p,usd=r2(p*PT_USD),pts=me.pts||0,to=String(($('#ugu')||{}).value||UG.h).replace(/^@/,'').trim();
+ if(!to)return toast(L2('اكتب اليوزر','Type a username'));if(lc(to)===lc(me.handle))return toast(L2('لا يمكنك إهداء نفسك','You cannot gift yourself'));
+ const a=findAcct(to),dm=DEMO.find(x=>lc(x.handle)===lc(to));if(!a&&!dm)return toast(L2('الحساب غير موجود','Account not found'));
+ const n24=(me.supLog||[]).filter(x=>x.k==='gift'&&Date.now()-x.t<864e5).length;if(n24>=2)return toast(L2('وصلت حدك: هديتان باليوم','Daily limit: 2 gifts'));
+ if(p>pts)return toast(L2('رصيدك غير كافٍ — اشحن نقاطاً','Not enough points — top up'));const ck=limCheck(usd);if(!ck.ok)return toast(ck.msg);
+ const an=!!($('#ugan')||{}).checked;
+ if(!(await confirmSend(usd,(a||dm).name,ptTxt(pts-p))))return;
+ const x={id:'sg'+Date.now().toString(36)+Math.floor(Math.random()*999),to:(a||dm).handle,g:0,cash:usd,pt:p,anon:an,msg:'',t:Date.now(),from:me.handle,name:me.name};
+ me.pts=r2(pts-p);me.sgSent=[{id:x.id,t:x.t,to:x.to,g:0,cash:usd,anon:an},...(me.sgSent||[])];logSpend(usd,'gift',x.to);recordTx({kind:'gift$',amount:usd,to:x.to});sgStore(x);
+ if(bc)bc.postMessage({t:'sgift',to:x.to,x:{...x,from:an?'':x.from,name:an?'':x.name}});
+ toast('🎁 '+L2('أُرسلت الهدية','Gift sent'));wclose();if(sheet==='ugift'){sheet=null;render()}};
+if(bc)bc.addEventListener('message',e=>{const m=e.data;if(!m||m.t!=='sgift'||!me||lc(m.to)!==lc(me.handle)||!m.x||!m.x.cash)return;
+ const seen=(window.__sgseen=window.__sgseen||{});if(seen[m.x.id])return;seen[m.x.id]=1;incAdd({src:'gift',usd:m.x.cash,share:r2(m.x.cash*SHARE),from:m.x.anon?'':m.x.name})});
+{const o=wclose;}
+const _sheetR=typeof sheetHTML==='function'?sheetHTML:null;
+/* قائمة الاسم في البث + ملف المستخدم: زر هدية */
+{const _vg=A.vgx;A.vgx=function(d){const r=_vg.apply(this,arguments);try{const p=document.querySelector('#vpop');if(p&&d&&d.h&&lc(d.h)!==lc(me.handle)&&!p.querySelector('[data-a=ugift]')){const b=document.createElement('button');b.className='btn sm sec';b.dataset.a='ugift';b.dataset.h=d.h;b.style.cssText='width:100%;margin-top:6px';b.textContent='🎁 '+L2('هدية','Gift');p.appendChild(b)}}catch(e){}return r}}
+{const _br=typeof basicRow==='function'?basicRow:null;if(_br){basicRow=function(h){const r=_br.apply(this,arguments);return h&&lc(h)!==lc(me.handle)&&!isAliasH(h)?r+`<button class="btn sm sec" data-a="ugift" data-h="${esc(h)}" style="width:100%;margin-top:6px">🎁 ${L2('هدية','Gift')}</button>`:r}}}
+/* ---------- الجرس، الإشعارات ---------- */
+const bellSet=()=>new Set(LS.get('doc_bells_'+(me?me.id:'x'),[]));
+const bellOn=h=>bellSet().has(lc(h));
+function bellToggle(h){const s=bellSet();s.has(lc(h))?s.delete(lc(h)):s.add(lc(h));LS.set('doc_bells_'+me.id,[...s])}
+function watchedRecently(h){const w=LS.get('doc_w7_'+(me?me.id:'x'),{});return !!w[lc(h)]&&Date.now()-w[lc(h)]<7*864e5}
+setInterval(()=>{try{if(me&&W&&W.s&&W.s.handle){const k='doc_w7_'+me.id,w=LS.get(k,{});w[lc(W.s.handle)]=Date.now();LS.set(k,w)}}catch(e){}},5000);
+function handleOfSid(sid){const s=liveList().find(x=>x.id===sid);return s?s.handle:''}
+function liveNotifyOK(h){if(!h)return true;if(bellOn(h))return true;if(!watchedRecently(h))return false;
+ const k='doc_ncap_'+me.id,day=new Date().toDateString(),c=LS.get(k,{day,n:0});const cc=c.day===day?c:{day,n:0};if(cc.n>=2)return false;cc.n++;LS.set(k,cc);return true}
+{const _an=addNotif;addNotif=function(text,sid,extra){try{if(me&&notifGrp(text)==='live'&&!liveNotifyOK(handleOfSid(sid)))return}catch(e){}return _an.apply(this,arguments)}}
+async function askBell(h){const k='doc_bellask_'+me.id,a=LS.get(k,{});if(a[lc(h)])return;a[lc(h)]=1;LS.set(k,a);
+ if(await askC(L2('نعلمك إذا بدأ بث؟','Notify you when they go live?')))bellToggle(h)}
+['ufollow','uovfollow','npfol'].forEach(k=>{const o=A[k];if(o)A[k]=function(d){const was=following.has(d.h),r=o.apply(this,arguments);if(!was&&following.has(d.h))setTimeout(()=>askBell(d.h),400);return r}});
+A.belltog=d=>{bellToggle(d.h);toast(bellOn(d.h)?'🔔 '+L2('سنعلمك عند بدء بثه','We will notify you'):'🔕 '+L2('تم إيقاف التنبيه','Alerts off'));render()};
+/* ---------- الجدولة ---------- */
+let SCHEDS=LS.get('doc_scheds',[]);const REM=()=>LS.get('doc_rem_'+(me?me.id:'x'),{});
+function schedOK(){me.sq=(me.sq||[]).filter(x=>x.at+9e5>Date.now());return{n:me.sq.length,ban:me.schedBan>Date.now()}}
+{const _s=A.schedule;A.schedule=function(){if(!me)return;const S=schedOK();
+  if(S.ban)return toast(L2('الجدولة موقوفة حتى ','Scheduling paused until ')+new Date(me.schedBan).toLocaleDateString(lang==='ar'?'ar':'en'));
+  const pv=($('#bpriv')||{}).checked;if(!pv&&S.n>=3)return toast(L2('الحد 3 بثوث قادمة','Max 3 upcoming streams'));
+  const before=me.sched;_s.apply(this,arguments);
+  if(me.sched&&me.sched!==before){const x={id:'sc'+Date.now().toString(36),h:me.handle,name:me.name,title:me.sched.title,at:me.sched.at,priv:!!pv};if(!pv){me.sq.push(x);saveMe();bc&&bc.postMessage({t:'sched',x})}me.sched.sid=x.id}}}
+if(bc)bc.addEventListener('message',e=>{const m=e.data;if(!m||m.t!=='sched'||!m.x||(me&&lc(m.x.h)===lc(me.handle)))return;if(!SCHEDS.some(s=>s.id===m.x.id)){SCHEDS.push(m.x);LS.set('doc_scheds',SCHEDS.slice(-60))}});
+A.remind=d=>{const r=REM();r[d.id]=!r[d.id];LS.set('doc_rem_'+me.id,r);toast(r[d.id]?'⏰ '+L2('سنذكّرك قبل 15 دقيقة وعند البدء','We will remind you 15 min before and at start'):L2('أُلغي التذكير','Reminder off'));render()};
+setInterval(()=>{try{if(!me)return;const now=Date.now();SCHEDS=SCHEDS.filter(s=>s.at+9e5>now);const r=REM(),fired=LS.get('doc_remf_'+me.id,{});
+ SCHEDS.forEach(s=>{if(!r[s.id])return;if(s.at-now<=9e5&&s.at-now>0&&!fired[s.id+'a']){fired[s.id+'a']=1;addNotif('⏰ '+s.name+L2(' سيبدأ بثه بعد 15 دقيقة: ',' goes live in 15 min: ')+s.title)}if(s.at<=now&&!fired[s.id+'b']){fired[s.id+'b']=1;addNotif('▶ '+s.name+L2(' حان موعد بثه: ',' is starting: ')+s.title)}});LS.set('doc_remf_'+me.id,fired);
+ if(me.sq&&me.sq.length){let ch=false;me.sq.forEach(x=>{if(x.done||x.miss)return;const live=B&&B.stage==='live'&&B.start>=x.at-6e5&&B.start<=x.at+9e5;if(live){x.done=1;ch=true;return}
+   if(now>x.at+9e5){x.miss=1;ch=true;me.missN=(me.missN||0)+1;if(me.missN>=2){me.schedBan=now+7*864e5;me.missN=0;addNotif('⚠️ '+L2('تخلفت عن بثين مجدولين: أُوقفت الجدولة أسبوعاً','You missed two scheduled streams: scheduling paused for a week'))}else addNotif('⚠️ '+L2('فاتك بث مجدول. التخلف مرتين يوقف الجدولة أسبوعاً','You missed a scheduled stream. Missing two pauses scheduling for a week'))}});
+  if(ch){me.sq=me.sq.filter(x=>!(x.done||x.miss)||x.at+9e5>now);saveMe()}}}catch(e){}},15000);
+/* ---------- حدود الخاص ---------- */
+{const _hj=hostJoin;hostJoin=async function(m){if(B&&B.priv&&B.viewers&&B.viewers.size>=30&&!B.viewers.has(m.vid)){toast(L2('اكتمل الحد: 30 مشاهداً في البث الخاص','Private stream is full (30 viewers)'));bc&&bc.postMessage({t:'deny',sid:B.id,vid:m.vid,why:'full'});return}return _hj.apply(this,arguments)}}
+/* ---------- الترند ---------- */
+let TRF='all';const TRH={},FS={},CHN={};
+if(bc)bc.addEventListener('message',e=>{const m=e.data;if(m&&m.t==='chat'&&m.sid)CHN[m.sid]=(CHN[m.sid]||0)+1});
+const kmBetween=(a,b,c,d)=>{const R=6371,p=x=>x*Math.PI/180,dl=p(d-b),dp=p(c-a),h=Math.sin(dp/2)**2+Math.cos(p(a))*Math.cos(p(c))*Math.sin(dl/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+function myLoc(){if(me&&me.lat!=null&&me.lng!=null)return{lat:me.lat,lng:me.lng};const c=CITIES.find(x=>me&&me.city&&x[0]===me.city);return c?{lat:c[1],lng:c[2]}:(isSA()?{lat:24.71,lng:46.68}:null)}
+const cityName=s=>{const c=String(s.city||'');return c.split(' / ')[lang==='ar'?0:1]||c.split(' / ')[0]||''};
+function catOf(s){const x=(String(s.title||'')+' '+(s.emoji||'')).toLowerCase();
+ if(/☕|🍽|🍔|🍕|🍜|قهوة|أكل|مطعم|طبخ|food|coffee|cook|eat/.test(x))return{k:'food',l:L2('أكل','Food'),f:'city'};
+ if(/🏃|⚽|🏀|🏋|🚴|رياضة|جري|كرة|run|sport|gym|fitness/.test(x))return{k:'sport',l:L2('رياضة','Sport'),f:'city'};
+ if(/🌅|🌄|🏔|🌳|🏖|🌲|غروب|طبيعة|جبل|بحر|كورنيش|nature|sunset|beach|park|hike/.test(x))return{k:'nature',l:L2('طبيعة','Nature'),f:'nature'};
+ if(/✈|🕌|🌃|🌙|🗼|جولة|سفر|أسواق|trip|travel|tour|street|neon|night/.test(x))return{k:'travel',l:L2('سفر','Travel'),f:'city'};
+ return{k:'city',l:L2('مدينة','City'),f:'city'}}
+function trendSample(){const now=Date.now();liveList().forEach(s=>{if(!FS[s.id])FS[s.id]=now;const a=TRH[s.id]=TRH[s.id]||[];a.push({t:now,v:s.viewers||0});while(a.length&&now-a[0].t>6e5)a.shift()});
+ if(!NOBOTS())DEMO.forEach(d=>{if(d.live)d.viewers=Math.max(1,(d.viewers||1)+Math.round((Math.random()-.42)*5))})}
+setInterval(()=>{try{trendSample()}catch(e){}},20000);
+function trendScore(s){const a=TRH[s.id]||[],now=Date.now(),v=s.viewers||0;let base=a.find(x=>now-x.t<=300000&&now-x.t>=60000)||a[0]||{t:now,v},mins=Math.max(1,(now-base.t)/60000);
+ const growth=(v-base.v)/Math.max(10,base.v)/mins;
+ const likes=s.likes||s.hearts||0,eng=(likes*.05+(s.gems||0)/50+(s.support||0)/1.6+(CHN[s.id]||0)*.3)/Math.max(1,v);
+ let loc=0;const L=myLoc();if(L&&s.lat!=null){const km=kmBetween(L.lat,L.lng,s.lat,s.lng);loc=km<400?.3:km<1500?.15:0}
+ if(/[\u0600-\u06FF]/.test(String(s.title||'')+String(s.name||''))===(lang==='ar'))loc+=.1;
+ return growth*60+Math.min(2,eng)*1.5+loc+(Math.random()*.02)}
+function trendOrder(list){const now=Date.now(),sc=new Map(list.map(s=>[s.id,trendScore(s)]));const org=[...list].sort((a,b)=>sc.get(b.id)-sc.get(a.id)),nw=org.filter(s=>FS[s.id]&&now-FS[s.id]<9e5).slice(0,4),rest=org.filter(s=>!nw.includes(s)),out=[];
+ for(let i=0;out.length<list.length;i++){if(i%3===1&&nw.length)out.push(nw.shift());else out.push(rest.length?rest.shift():nw.shift())}return out}
+function miniPrev(s){const hue=s.hue!=null?s.hue:hashN(s.handle||s.id)%360;return `<div class="mprev" style="--h:${hue}" aria-label="live preview"><i></i><span>LIVE</span><em>${esc(s.emoji||'📷')}</em></div>`}
+function whyTxt(s){const L=myLoc();if(L&&s.lat!=null){const km=Math.round(kmBetween(L.lat,L.lng,s.lat,s.lng));return km<30?L2('بالقرب منك','Near you'):L2(`على بعد ${km} كم`,`${km} km away`)}return L2('رائج الآن','Trending now')}
+function tcard(s){const _av=(findAcct(s.handle)||{}).avatar,hue=s.hue!=null?s.hue:hashN(s.handle||s.id)%360,c=catOf(s),city=cityName(s)||L2('مباشر','Live');
+ const bg=_av?`url('${_av}') center/cover`:s.real?`linear-gradient(135deg,${s.color},#111)`:`linear-gradient(155deg,hsl(${hue} 66% 44%),hsl(${(hue+55)%360} 60% 16%))`;
+ return `<button class="tcard" data-a="watch" data-id="${s.id}" style="background:${bg}"><span class="tbig">${_av?'':esc(s.emoji||'📷')}</span><div class="ttop"><div class="tcity" dir="auto">📍 <bdi>${esc(city)}</bdi></div><span class="tview">👁 ${s.viewers||0}</span></div>${miniPrev(s)}<div class="tbot"><b dir="auto">${esc(s.title||L2('بث مباشر','Live'))}</b><div class="tchips"><span>${esc(whyTxt(s))}</span><span>${c.l}</span></div></div></button>`}
+function pageLive(){
+ const all=liveList().filter(s=>!s.priv),fol=liveList().filter(s=>following.has(s.handle)),offline=DEMO.filter(d=>!d.live&&following.has(d.handle));let h='';
+ if(me.sched&&me.sched.at>Date.now())h+=`<div class="tl">⏰ ${L2('بثك المجدول','Your scheduled stream')}: <b>${esc(me.sched.title)}</b><br><span style="color:var(--mut)">${L2('يبدأ بعد','Starts in')} <b id="schcd">${leftTxt(me.sched.at-Date.now())}</b></span> <button class="btn sm" data-a="bcast">${L2('ابدأ الآن','Start now')}</button></div>`;
+ if(fol.length)h+=`<h3>${L2('من تتابعهم الآن','Following — live')}</h3>`+fol.map(card).join('');
+ if(offline.length)h+=`<h3>${L2('غير متصلين','Offline')}</h3>`+offline.map(d=>`<div class="card">${av(d.name,d.color,46)}<div class="meta"><b>${esc(d.name)}</b><small>${L2('سيصلك إشعار عند بدء بثه','You will be notified when live')}</small></div></div>`).join('');
+ const up=SCHEDS.filter(s=>s.at+9e5>Date.now()&&s.at>Date.now()-9e5).sort((a,b)=>a.at-b.at).slice(0,4),rm=REM();
+ if(up.length)h+=`<h3>${L2('بثوث قادمة','Upcoming')}</h3>`+up.map(s=>`<div class="card"><div class="meta"><b dir="auto">${esc(s.title)}</b><small dir="auto">${esc(s.name)} · ${fDT(s.at)}</small></div><button class="btn sm ${rm[s.id]?'':'sec'}" data-a="remind" data-id="${s.id}">${rm[s.id]?'✓ ':'⏰ '}${L2('ذكّرني','Remind me')}</button></div>`).join('');
+ const L=myLoc(),F={all:()=>true,near:s=>L&&s.lat!=null?kmBetween(L.lat,L.lng,s.lat,s.lng)<1500:false,city:s=>catOf(s).f==='city',nature:s=>catOf(s).f==='nature'};
+ const rest=trendOrder(all.filter(s=>!following.has(s.handle)&&F[TRF](s)));
+ h+=`<h1 class="trh">${L2('الأكثر مشاهدة','Most watched')}</h1><div class="trf">${[['all',L2('الكل','All')],['near',L2('قريب مني','Near me')],['city',L2('مدن','Cities')],['nature',L2('طبيعة','Nature')]].map(([k,l])=>`<button class="${TRF===k?'on':''}" data-a="trf" data-f="${k}">${l}</button>`).join('')}</div>`;
+ h+=rest.length?`<div class="trgrid">${rest.map(tcard).join('')}</div>`:`<div class="empty">${L2('لا توجد بثوث الآن','No streams right now')}</div>`;
+ return h}
+A.trf=d=>{TRF=d.f;render()};
+/* ---------- المحفظة: الحدود، الدخل، السحب، التوثيق ---------- */
+function r30WalletExtra(){const I=limInfo(),T=I.T,S=incSums(),prog=T.i>=3?1:Math.min(1,T.days/T.until),wdOK=S.av>=20;
+ return `<h3>🪙 ${L2('نقاط الدعم','Support points')}</h3><div class="tl"><b>${fN(me.pts||0)}</b> ${L2('نقطة','points')}<div class="packs" style="margin-top:8px">${PTPK.map(([p,sar],i)=>`<button class="btn sm pk" data-a="ptbuy" data-i="${i}"><b>${p} ${L2('نقطة','pts')}</b><span>${sarOnly(sar)}</span></button>`).join('')}</div><div class="note" style="margin-top:6px">${L2('النقاط رصيد دعم داخل البرنامج ولا تستبدل نقدًا','Points are in-app support credit and cannot be exchanged for cash')}</div></div>
+ <h3>📈 ${L2('حدود الدعم','Support limits')}</h3><div class="tl">${L2('سقف العملية','Per transaction')}: <b>$${fN(T.tx)}</b> · ${L2('اليوم','Day')}: <b>$${fN(T.d)}</b> · ${L2('الشهر','Month')}: <b>$${fN(T.m)}</b>
+ <div class="pbar"><i style="width:${Math.round(prog*100)}%"></i></div>
+ <small>${T.i<3?(T.left>0?L2(`باقي ${T.left} يوم ويرتفع حدك إلى ${T.nx} دولار`,`${T.left} days left until your limit rises to $${T.nx}`):T.idvWait?L2('وثّق هويتك لترتفع حدودك إلى 499$ للعملية','Verify your identity to raise your cap to $499'):''):L2('أعلى شريحة','Top tier')}</small>
+ <div class="hint">${L2('باقي من حدك اليومي','Daily limit left')}: <b>$${fN(I.dLeft)}</b> · ${L2('الشهري','Monthly')}: <b>$${fN(I.mLeft)}</b> · ${L2('حد متحرك 24 ساعة','Rolling 24h window')}</div></div>
+ <h3>💵 ${L2('دخلك من الدعم (نصيبك 70%)','Your earnings (70% share)')}</h3><div class="tl">${L2('متاح للسحب','Available')}: <b>$${fN(S.av)}</b> · ${L2('معلّق 7 أيام','Held 7 days')}: <b>$${fN(S.pe)}</b>${S.next?`<br><small>${L2('أقرب تحويل','Next release')}: ${fDT(S.next)}</small>`:''}
+ <div class="pbar"><i style="width:${Math.round(Math.min(1,S.av/20)*100)}%"></i></div><small>${wdOK?L2('يمكنك السحب الآن','You can withdraw now'):L2(`باقي لك ${fN(20-S.av)} دولار وتقدر تسحب`,`$${fN(20-S.av)} more and you can withdraw`)}</small>
+ ${(me.inc||[]).slice(0,6).map(x=>`<div class="nrow"><span>${x.src==='gift'?'🎁':'💎'}</span><span>${x.src==='gift'?L2('هدية','Gift'):L2('دعم بث','Stream support')} · ${L2('نصيبك','share')} $${fN(x.share)}</span><small style="margin-inline-start:auto;color:var(--mut)">${x.rel>Date.now()?L2('يتحول ','releases ')+new Date(x.rel).toLocaleDateString(lang==='ar'?'ar':'en'):L2('متاح','available')}</small></div>`).join('')}
+ <button class="btn ${wdOK?'':'sec dis'}" data-a="wdreq" style="width:100%;margin-top:8px">${L2('طلب سحب','Request withdrawal')}</button>
+ <div class="note">${L2('الحد الأدنى 20 دولار · الرسوم علينا (0 عليك) · دفعتان أسبوعياً (الأحد والأربعاء): الطلب قبل 12 ظهراً يصل مساء اليوم نفسه إن كان يوم دفعة، وإلا يدخل الدفعة التالية · أول سحب يتأخر دفعة إضافية للتحقق من الهوية والحساب البنكي · رصيدك لا ينتهي ولا يتصفر.','Min $20 · No fees for you · Two payouts a week (Sun & Wed): request before 12:00 on a payout day lands that evening, otherwise the next batch · Your first withdrawal takes one extra batch for ID and bank checks · Your balance never expires.')}</div></div>
+ <h3>✔ ${L2('التوثيق','Verification')}</h3><div class="tl">${me.idv?'✔ '+L2('موثّق الهوية','Identity verified'):`${L2('«موثق الهوية» علامة صح مجانية بعد التحقق، وتلزم قبل أول سحب.','"Identity verified" is a free check mark after verification and is required before your first withdrawal.')}<button class="btn sm" data-a="idvreq" style="margin-top:6px">${me.idvReq?L2('تم إرسال الطلب ✓','Request sent ✓'):L2('طلب التوثيق','Request verification')}</button>`}${me.partner?`<div style="margin-top:6px">🤝 ${L2('شريك','Partner')}</div>`:''}</div>
+ <h3>↩ ${L2('سياسة الاسترجاع','Refund policy')}</h3><div class="note" style="margin-top:0">${L2('لا استرجاع بعد الإرسال إلا في 3 حالات: خطأ تقني (كالخصم مرتين)، احتيال مثبت من البنك، أو هدية لم تصل بسبب عطل. الندم لا يُقبل. أموال الدعم والهدايا تُعلّق 7 أيام قبل وصولها لصاحب البث. أي استرجاع يُرجع حسابك لأول شريحة فوراً، وتكراره يوقف الدعم.','No refunds after sending except 3 cases: a technical error (e.g. double charge), bank-proven fraud, or a gift that failed to arrive due to an outage. Regret is not accepted. Support and gift funds are held 7 days before reaching the streamer. Any refund moves your account back to the first tier immediately, and repeats pause support.')}<br><button class="btn sm sec" data-a="refreq" style="margin-top:6px">${L2('تقديم طلب استرجاع','Submit a refund request')}</button></div>`}
+{const _w=walletSheet;walletSheet=function(){const h=_w();const i=h.lastIndexOf('</div>');return h.slice(0,i)+r30WalletExtra()+h.slice(i)}}
+A.wdreq=async()=>{const S=incSums();if(S.av<20)return toast(L2(`باقي لك ${fN(20-S.av)} دولار وتقدر تسحب`,`$${fN(20-S.av)} more to withdraw`));
+ if(!me.idv)return toast(L2('وثّق هويتك أولاً (موثق الهوية) قبل أول سحب','Verify your identity before your first withdrawal'));
+ const first=!(me.wdq&&me.wdq.length),eta=nextPayout(Date.now(),first?1:0);
+ if(!(await askC(L2(`سحب $${fN(S.av)} — الرسوم علينا.\nالوصول المتوقع: ${fDT(eta)}${first?'\n(أول سحب: دفعة إضافية للتحقق)':''}`,`Withdraw $${fN(S.av)} — no fees.\nExpected: ${fDT(eta)}${first?'\n(First withdrawal: one extra batch for checks)':''}`))))return;
+ (me.inc||[]).forEach(x=>{if(x.rel<=Date.now()&&!x.wd)x.wd=1});me.wdq=[{t:Date.now(),usd:S.av,eta},...(me.wdq||[])];saveMe();toast('✓ '+L2('تم تسجيل طلب السحب (محاكاة)','Withdrawal request recorded (simulated)'));render()};
+A.idvreq=()=>{me.idvReq=Date.now();saveMe();toast('✔ '+L2('أُرسل طلب التوثيق للإدارة','Verification request sent'));render()};
+A.refreq=async()=>{const t=(await askP(L2('اكتب سبب الطلب (خطأ تقني / احتيال مثبت / هدية لم تصل). الندم لا يُقبل.','Reason (technical error / proven fraud / gift not delivered). Regret is not accepted.'),''));if(!t)return;
+ const l=db.get('refreq',[]);l.unshift({h:me.handle,t:Date.now(),txt:String(t).slice(0,300)});db.set('refreq',l.slice(0,100));toast('✓ '+L2('وصل طلبك للإدارة','Your request reached admin'))};
+/* ---------- الإدارة: توثيق/شريك/استرجاع ---------- */
+{const _us=userSheet;userSheet=function(h){let s=_us.apply(this,arguments);try{
+  if(lc(h)!==lc(me.handle)){s=s.replace('<div class="ubar">',`<div class="ubar"><button class="x" data-a="ugift" data-h="${esc(h)}" title="${L2('هدية','Gift')}">🎁</button><button class="x" data-a="belltog" data-h="${esc(h)}" title="${L2('تنبيه البث','Live alert')}">${bellOn(h)?'🔔':'🔕'}</button>`)}
+  const a=findAcct(h);
+  if(a){const bd=(a.idv?` <span class="idb" title="${L2('موثّق الهوية','ID verified')}">✔</span>`:'')+(a.partner?` <span class="ptb">🤝 ${L2('شريك','Partner')}</span>`:'');if(bd)s=s.replace('</div><div class="phandle"',bd+'</div><div class="phandle"');
+   if(isAdmin()&&a.id!==me.id)s=s.replace(/<\/div>\s*$/,`<h3>🛡 ${L2('إدارة (توثيق / استرجاع)','Admin (verify / refunds)')}</h3><div class="row" style="flex-wrap:wrap;gap:8px"><button class="btn sm ${a.idv?'':'sec'}" data-a="admbadge" data-id="${a.id}" data-k="idv">✔ ${L2('موثق الهوية','ID verified')}${a.idvReq&&!a.idv?' •':''}</button><button class="btn sm ${a.partner?'':'sec'}" data-a="admbadge" data-id="${a.id}" data-k="partner">🤝 ${L2('شريك','Partner')}</button><button class="btn sm red" data-a="admrefund" data-id="${a.id}">↩ ${L2('تسجيل استرجاع دفع','Record a refund')}</button></div></div>`)}
+ }catch(e){}return s}}
+A.admbadge=d=>{if(!isAdmin())return;modAcct(d.id,x=>{x[d.k]=!x[d.k]});try{schedPush()}catch(e){}render()};
+A.admrefund=async d=>{if(!isAdmin())return;if(!(await askC(L2('تسجيل استرجاع دفع لهذا الحساب؟ يعود لأول شريحة فوراً، وتكراره يوقف الدعم.','Record a payment refund? The account returns to the first tier now; repeats pause support.'))))return;
+ modAcct(d.id,x=>{x.refunds=(x.refunds||0)+1;x.tierReset=Date.now();if(x.refunds>=2)x.supBlocked=true});try{schedPush()}catch(e){}toast('✓');render()};
+/* ---------- الهوية والبيانات ---------- */
+{const _pm=pageMe;pageMe=function(){let s=_pm.apply(this,arguments);try{const bd=(me.idv?` <span class="idb">✔</span>`:'')+(me.partner?` <span class="ptb">🤝 ${L2('شريك','Partner')}</span>`:'');if(bd)s=s.replace('</div><div class="phandle"',bd+'</div><div class="phandle"')}catch(e){}return s}}
+/* ---------- تسجيل البث: ملخص + احتفاظ ---------- */
+function pruneReplays(){try{const now=Date.now();(replays||[]).forEach(r=>{if(!r.keep&&r.vis!=='public'&&now-r.date>864e5){idbDel(r.id)}else if(r.vis==='public'&&!r.keep&&now-(r.renew||r.date)>30*864e5){idbDel(r.id)}});}catch(e){}}
+setInterval(()=>{try{pruneReplays();if(typeof loadReplays==='function')loadReplays()}catch(e){}},3600000);setTimeout(()=>{try{pruneReplays()}catch(e){}},4000);
+{const _g=A.savebc;if(_g)A.savebc=async function(){const pub=($('#rvis')||{}).checked;if(pub&&!B.priv){if(!(await askC(L2('نشر الإعادة علناً؟ سيُبلَّغ الضيوف المشاركون.','Publish this replay publicly? Participating guests will be notified.'))))return;(B.gseen||[]).forEach(h=>bc&&bc.postMessage({t:'gnote',to:lc(h),from:me.name,txt:L2('نُشرت إعادة بث شاركت فيه علناً','A replay you took part in was published publicly')}))}return _g.apply(this,arguments)}}
+if(bc)bc.addEventListener('message',e=>{const m=e.data;if(m&&m.t==='gnote'&&me&&lc(m.to)===lc(me.handle))addNotif('🎞 '+m.from+': '+m.txt)});
+A.rprenew=()=>{replays.filter(r=>r.vis==='public').forEach(r=>{r.renew=Date.now();idbPut(r)});toast('✓ '+L2('جُدّدت الإعادات العامة 30 يوماً','Public replays renewed for 30 days'))};
+{const _pr=pageReplays;pageReplays=function(){const h=_pr.apply(this,arguments);const pub=(replays||[]).filter(r=>r.vis==='public').length;return `<div class="note" style="margin-top:0">${L2('غير المثبّت يُحذف بعد 24 ساعة · الإعادة العامة بعد 30 يوماً دون تجديد · تعليقات الإعادة مقفلة افتراضياً','Unpinned replays are deleted after 24h · Public replays after 30 days without renewal · Replay comments are locked by default')}${pub?` <button class="btn sm" data-a="rprenew">${L2('تجديد العامة','Renew public')}</button>`:''}</div>`+h}}
+/* مراقبة المضيف: ضيوف، متابعون جدد، زر الصافي */
+setInterval(()=>{try{if(!B||B.stage!=='live')return;if(B.f0==null)B.f0=followersOf(me.handle).length;B.gseen=B.gseen||[];(B.guests||[]).forEach(g=>{if(g.vh&&!B.gseen.includes(g.vh))B.gseen.push(g.vh)});
+ const t=ov.querySelector('.top');if(t&&!t.querySelector('#hnet')){const b=document.createElement('button');b.id='hnet';b.type='button';b.className='hbtn pill';b.dataset.a='hnet';t.appendChild(b)}
+ const b=$('#hnet');if(b)b.innerHTML=B.netHide?'💰 ••• <span class="eye">🙈</span>':`💰 ${fN(B.net||0)} ${L2('دولار','USD')} <span class="eye">👁</span>`}catch(e){}},900);
+setInterval(()=>{try{if(B&&B.stage==='live')honorPush()}catch(e){}},10000);
+A.hnet=()=>{if(!B)return;const S=incSums();wsheet(`<div class="row" style="justify-content:space-between"><h2>💰 ${L2('أرباح البث','Stream earnings')}</h2><div class="row"><button class="x" data-a="hneteye">${B.netHide?'🙈':'👁'}</button><button class="x" data-a="wclose">✕</button></div></div>
+ <div class="tl">${L2('نصيبك (70%)','Your share (70%)')}: <b>$${fN(B.net||0)}</b><br>${L2('إجمالي الدعم','Total support')}: <b>$${fN(B.gross||0)}</b><br>${L2('عدد الداعمين','Supporters')}: <b>${B.sset?B.sset.size:0}</b><br>${L2('المعلّق (7 أيام)','Held (7 days)')}: <b>$${fN(S.pe)}</b>${S.next?`<br><small>${L2('موعد التحويل','Release')}: ${fDT(S.next)}</small>`:''}</div>
+ <label class="toggle"><span>🏆 ${L2('لوحة الشرف (أكبر 3 داعمين)','Honor board (top 3)')}</span><input type="checkbox" ${B.honorOn!==false?'checked':''} data-a="honortog"></label>${B.priv?`<div class="hint">${L2('لوحة الشرف معطّلة في البث الخاص','Honor board is off in private streams')}</div>`:''}`)};
+A.hneteye=()=>{B.netHide=!B.netHide;A.hnet()};A.honortog=()=>{B.honorOn=B.honorOn===false;honorPush()};
+/* حسابات تاريخ الميلاد: تجميد بعد التسجيل */
+{const _ra=A.reapply;A.reapply=function(){const r=_ra.apply(this,arguments);setTimeout(()=>{try{if(editAcct&&editAcct.birth&&!editAcct.birthUnlock){document.querySelectorAll('#r_d,#r_m,#r_y').forEach(x=>x.disabled=true);const p=$('#r_d');if(p&&!$('#bdlock')){const n=document.createElement('div');n.id='bdlock';n.className='hint';n.textContent=L2('تاريخ الميلاد ثابت بعد التسجيل. التغيير مرة واحدة في السنة بطلب من الإدارة.','Birth date is fixed after registration. One change a year, by admin request.');p.closest('.field').appendChild(n)}}}catch(e){}},50);return r}}
+
+/* ================= r31: النقاط فقط للداعم + توثيق المضيف عبر نفاذ ================= */
+const U=usd=>r2(usd/PT_USD);                       // قيمة مالية داخلية -> نقاط
+function tierOf(){
+ const base=Math.max(me.createdAt||0,me.tierReset||0),days=(Date.now()-base)/864e5;
+ const T=[{i:0,tx:25,d:50,m:150,until:7},{i:1,tx:100,d:250,m:750,until:30},{i:2,tx:250,d:750,m:2500,until:90},{i:3,tx:499,d:2000,m:10000,until:1e9}];
+ let k=days<7?0:days<30?1:days<90?2:3;if(k===3&&!me.idv)k=2;
+ const cur=T[k],nx=T[k+1];return{...cur,nx:nx?nx.tx:0,left:Math.max(0,Math.ceil(cur.until-days)),idvWait:k===2&&days>=90&&!me.idv,days};
+}
+function limInfo(){const T=tierOf(),now=Date.now(),L=(me.supLog||[]).filter(x=>now-x.t<2592e6);
+ const ud=U(sumU(L.filter(x=>now-x.t<864e5))),um=U(sumU(L));const dLeft=Math.max(0,r2(T.d-ud)),mLeft=Math.max(0,r2(T.m-um));
+ return{T,ud,um,dLeft,mLeft,maxNow:Math.max(0,r2(Math.min(T.tx,dLeft,mLeft)))}}
+function nextFree(){const now=Date.now(),L=(me.supLog||[]).filter(x=>now-x.t<864e5).sort((a,b)=>a.t-b.t);return L[0]?{at:L[0].t+864e5,pt:U(L[0].usd)}:null}
+function limCheck(usd){const p=U(usd);
+ if(me.noPayout&&false)return{ok:true};
+ if(me.supBlocked)return{ok:false,msg:L2('تم إيقاف الدعم على حسابك بعد تكرار الاسترجاع. تواصل مع الإدارة.','Support is paused on your account after repeated refunds. Contact support.')};
+ const I=limInfo();
+ if(p>I.T.tx+1e-9)return{ok:false,msg:L2(`سقف العملية الواحدة لحسابك ${fN(I.T.tx)} نقطة`,`Your per-transaction cap is ${fN(I.T.tx)} points`)};
+ if(p>I.dLeft+1e-9){const f=nextFree();return{ok:false,msg:L2(`تجاوزت حدك اليومي، جرب ${fN(I.dLeft)} نقطة أو أقل`,`You passed your daily limit, try ${fN(I.dLeft)} points or less`)+(f?' — '+L2(`يتحرر لك ${fN(f.pt)} نقطة الساعة ${hhmm(f.at)}`,`${fN(f.pt)} points free up at ${hhmm(f.at)}`):'')}}
+ if(p>I.mLeft+1e-9)return{ok:false,msg:L2(`تجاوزت حدك الشهري، المتبقي ${fN(I.mLeft)} نقطة`,`Monthly limit reached, ${fN(I.mLeft)} points left`)};
+ return{ok:true}}
+function limLine(){const I=limInfo(),f=nextFree();
+ return `<div class="hint" id="limline">${L2('باقي من حدك اليومي','Left of your daily limit')}: <b>${fN(I.dLeft)} ${L2('نقطة','points')}</b>${I.dLeft<=0&&f?` — ${L2(`يتحرر لك ${fN(f.pt)} نقطة الساعة ${hhmm(f.at)}`,`${fN(f.pt)} points free up at ${hhmm(f.at)}`)}`:''}</div>`}
+function needConfirm(usd,direct){return !!direct||(me.supN||0)===0||U(usd)>=25}
+async function confirmSend(usd,toName,afterTxt,unit){return askC(L2(`إرسال هدية ${unit||fN(U(usd))+' نقطة'} إلى ${toName}؟\nتصل هديتك الآن. رصيدك بعد الإرسال: ${afterTxt}`,`Send a gift of ${unit||fN(U(usd))+' points'} to ${toName}?\nYour gift arrives now. Balance after sending: ${afterTxt}`))}
+async function doSupportUSD(usd,kind,amount,payTxt,after,direct,o){
+ const ck=limCheck(usd);if(!ck.ok){toast(ck.msg);return false}
+ if(needConfirm(usd,direct)&&!(await confirmSend(usd,W.s.name,after,kind==='gem'?amount+' 💎':null)))return false;
+ const c2=limCheck(usd);if(!c2.ok){toast(c2.msg);return false}
+ sendSupport(kind,amount,usd,o);return true}
+function sendSupport(kind,amount,usd,o){o=o||{};const s=W.s,ex=!countable(me);
+ if(s.real&&bc)bc.postMessage({t:'gift',sid:s.id,name:o.an?L2('داعم مجهول','Anonymous'):me.name,color:o.an?'#8a8fa8':me.color,kind,amount,usd:r2(usd),ex,h:o.an?'':me.handle,an:o.an?1:0,txt:o.txt||''});
+ else if(!ex){const d=DEMO.find(x=>x.id===s.id);if(d){d.gems=(d.gems||0)+(kind==='gem'?amount:0);d.support=(d.support||0)+(kind!=='gem'?usd:0)}}
+ chatLine(o.an?L2('داعم مجهول','Anonymous'):me.name,me.color,'💎 '+L2('دعم','supported'),'#chat',{sup:true,h:o.an?'':me.handle});
+ supBanner(me.name,lvOf(usd),o.an);logSpend(usd,kind,s.handle);recordTx({kind:kind==='gem'?'gem':'pt',amount:kind==='gem'?amount:U(usd),to:s.handle});toast('💎 '+L2('تم الدعم','Sent'))}
+function supPanel(){
+ const s=W.s,pts=me.pts||0,showPk=pts<1||SUPV.packs,I=limInfo();
+ return `<div class="row" style="justify-content:space-between"><h2>💎 ${L2('دعم ','Support ')}<bdi>${esc(s.name)}</bdi></h2><div class="row" style="gap:6px"><button class="x supic" data-a="gemscr" title="${L2('الجواهر','Gems')}">💎</button><button class="x supic" data-a="packtog" title="${L2('النقاط','Points')}">🪙</button><button class="x" data-a="wclose">✕</button></div></div>
+ ${showPk?'':`<div class="balbig">${L2('رصيدك','Your balance')}: <b id="wbal">${fN(pts)}</b> ${L2('نقطة','points')}</div>`}
+ ${showPk?`<h3>${L2('اشحن نقاطك','Top up your points')}</h3>${pts>0?`<div class="hint">${L2('رصيدك','Your balance')}: ${fN(pts)} ${L2('نقطة','points')}</div>`:''}<div class="packs">${PTPK.map(([p,sar],i)=>`<button class="btn sm pk" data-a="ptbuy" data-i="${i}"><b>${p} ${L2('نقطة','pts')}</b><span>${sarOnly(sar)}</span></button>`).join('')}</div>`
+ :`<div class="row" style="flex-wrap:wrap;gap:8px">${PTBTN.map(p=>{const bad=p>pts||p>I.maxNow+1e-9;return `<button class="btn sm ${bad?'sec dis':''}" data-a="ptgift" data-p="${p}" ${bad?'aria-disabled="true"':''}>${p} ${L2('نقطة','pts')}</button>`}).join('')}<button class="btn sm sec" data-a="packtog">＋ ${L2('شحن','Top up')}</button></div>`}
+ ${limLine()}${I.dLeft<=0?`<div class="warn">${limCheck(U(.01)*0+.01).msg||''}</div>`:''}
+ <label class="toggle" style="margin-top:10px"><span>🕶 ${L2('دعم مجهول (الاسم الظاهر هو الأصل)','Anonymous support (your shown name is the default)')}</span><input type="checkbox" id="supan" ${me.anon?'checked':''} data-a="anontog"></label>
+ <input id="supmsg" maxlength="80" placeholder="${L2('رسالة مع الدعم (اختياري)','Message with support (optional)')}" style="width:100%;margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;color:var(--txt)">
+ <div class="note">${L2('النقاط رصيد دعم داخل البرنامج ولا تستبدل نقدًا','Points are in-app support credit and cannot be exchanged for cash')}</div>
+ <div class="note" style="margin-top:6px">${L2('الدعم لصاحب البث فقط، ولا يظهر مبلغ دعمك للضيوف.','Support goes to the stream owner only and your amount is not shown to guests.')}</div>`}
+Object.assign(A,{
+ gemscr:()=>{if(!W||!sendOK())return;const I=limInfo();wsheet(`<div class="row" style="justify-content:space-between"><h2>💎 ${L2('الجواهر','Gems')}</h2><div class="row"><button class="x" data-a="supback">←</button><button class="x" data-a="wclose">✕</button></div></div>
+  <div class="balbig">${L2('رصيدك','Balance')}: 💎 <b id="wbal">${me.gems||0}</b></div>
+  <div class="row" style="flex-wrap:wrap;gap:8px">${GEMB.map(([g,u])=>{const bad=g>(me.gems||0)||U(u)>I.maxNow+1e-9;return `<button class="btn sm ${bad?'sec dis':''}" data-a="gemgift" data-g="${g}" data-u="${u}">💎 ${g}</button>`}).join('')}</div>${limLine()}
+  <h3>${L2('شراء جواهر','Buy gems')}</h3><div class="row" style="flex-wrap:wrap">${PACKS.map(p=>`<button class="btn sm" data-a="buygems" data-p="${p}">${p*100} 💎 · ${sarOnly(p*USDR)}</button>`).join('')}</div>`)},
+ usdscr:()=>A.packtog(),usdgift:()=>{}
+});
+function ugSheet(){const I=limInfo(),pts=me.pts||0,n24=(me.supLog||[]).filter(x=>x.k==='gift'&&Date.now()-x.t<864e5).length;
+ return `<div class="row" style="justify-content:space-between"><h2>🎁 ${L2('هدية','Gift')}</h2><button class="x" data-a="wclose">✕</button></div>
+ <div class="tl">${L2('إلى','To')}: <b dir="ltr">@${esc(UG.h)}</b></div>
+ <input id="ugu" dir="ltr" value="${esc(UG.h)}" placeholder="${L2('أو اكتب يوزراً آخر','Or type another username')}" style="width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;color:var(--txt)" autocapitalize="none">
+ <div class="balbig" style="margin-top:8px">${L2('رصيدك','Balance')}: <b>${fN(pts)}</b> ${L2('نقطة','points')}</div>
+ <div class="row" style="flex-wrap:wrap;gap:8px">${[5,10,25,50].map(p=>{const bad=p>pts||p>I.maxNow;return `<button class="btn sm ${bad?'sec dis':''}" data-a="ugsend" data-p="${p}">${p} ${L2('نقطة','pts')}</button>`}).join('')}<button class="btn sm sec" data-a="supbuy2">＋ ${L2('شحن','Top up')}</button></div>
+ <div class="hint">${L2('الحد: هديتان باليوم للمُهدي · عدد غير محدود للمستلم','Limit: 2 gifts a day for the giver · unlimited for the receiver')} (${n24}/2)</div>${limLine()}
+ <label class="toggle"><span>🕶 ${L2('هدية مجهولة','Anonymous')}</span><input type="checkbox" id="ugan" ${me.anon?'checked':''}></label>`}
+{const _ug=A.ugsend;A.ugsend=async function(d){const b=me.supLog?me.supLog.length:0,t0=(me.tx||[]).length;const r=await _ug.apply(this,arguments);if((me.tx||[]).length>t0&&me.tx[0].kind==='gift$'){me.tx[0].kind='gift';me.tx[0].amount=+d.p;saveMe()}return r}}
+/* ---------- المحفظة: حدود بالنقاط + التوثيق عبر نفاذ ---------- */
+let KYC={mode:'',busy:false,err:'',loaded:false};
+const ibanOkC=v=>{if(!/^SA\d{22}$/.test(v))return false;const r=v.slice(4)+v.slice(0,4);let t='';for(const ch of r)t+=/[A-Z]/.test(ch)?String(ch.charCodeAt(0)-55):ch;let m=0;for(const d of t)m=(m*10+ +d)%97;return m===1};
+const nidOkC=v=>{if(!/^[12]\d{9}$/.test(v))return false;let s=0;for(let i=0;i<10;i++){let d=+v[i];if(i%2===0){d*=2;if(d>9)d-=9}s+=d}return s%10===0};
+async function kycSync(){try{const h=sendAuth();if(!h['x-auth'])return;const r=await authCall('kycstatus',{},h['x-auth'],h['x-aid']);if(r&&r.ok){KYC.mode=r.mode;KYC.loaded=true;const was=!!me.idv;me.idv=!!r.verified;me.noPayout=!!r.minor;if(was!==me.idv||r.minor){saveMe()}}}catch(e){}}
+setTimeout(()=>{if(me)kycSync()},3000);
+A.kyc=async()=>{if(KYC.busy)return;const iban=String(($('#kiban')||{}).value||'').replace(/\s/g,'').toUpperCase(),nid=String(($('#knid')||{}).value||'').replace(/\s/g,'');
+ const bad=!ibanOkC(iban)?L2('رقم الآيبان غير صحيح (SA + 22 رقماً)','Invalid IBAN (SA + 22 digits)'):!nidOkC(nid)?L2('رقم الهوية غير صحيح','Invalid national ID'):'';
+ if(bad){KYC.err=bad;return render()}
+ const h=sendAuth();if(!h['x-auth']){KYC.err=L2('سجّل الدخول بحساب مسجّل على الخادم أولاً','Sign in with a server account first');return render()}
+ KYC.busy=true;KYC.err='';render();let r;try{r=await authCall('nafath',{iban,nid},h['x-auth'],h['x-aid'])}catch(e){r={ok:false,reason:L2('تعذّر الاتصال بالخادم','Server unreachable')}}KYC.busy=false;
+ if(r&&r.ok){me.idv=true;me.noPayout=false;KYC.err='';saveMe();toast('✔ '+L2('تم التوثيق عبر نفاذ','Verified via Nafath'))}
+ else{KYC.err=(r&&r.reason)||L2('رُفض التوثيق','Verification rejected');if(r&&r.code==='minor'){me.noPayout=true;me.idv=false;saveMe()}}render()};
+A.idvreq=()=>{};
+function kycBox(){
+ if(me.noPayout)return `<div class="warn">⛔ ${L2('رُفض التوثيق: صاحب الهوية أقل من 18 سنة، ويُمنع استلام الأموال.','Verification rejected: the ID holder is under 18; receiving money is not allowed.')}</div>`;
+ if(me.idv)return `<div class="tl">✔ ${L2('موثّق عبر نفاذ — السحب مفتوح','Verified via Nafath — withdrawals enabled')}</div>`;
+ return `<div class="tl">${L2('وثّق هويتك قبل أول سحب. يُسترجع من نفاذ الاسم وتاريخ الميلاد فقط، ولا يُصوَّر أي مستند ولا يُخزَّن.','Verify before your first withdrawal. Only name and birth date are retrieved from Nafath; no document is photographed or stored.')}
+ ${KYC.mode==='sim'?`<div class="hint">🧪 ${L2('وضع تجريبي: الخادم لا يتصل بنفاذ الحقيقي بعد (يحاكي النتيجة).','Test mode: the server is not connected to the real Nafath yet (result is simulated).')}</div>`:''}
+ <input id="kiban" dir="ltr" autocapitalize="characters" maxlength="29" placeholder="IBAN  SA00 0000 0000 0000 0000 0000" style="width:100%;margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;color:var(--txt)">
+ <input id="knid" dir="ltr" inputmode="numeric" maxlength="10" placeholder="${L2('رقم الهوية المرتبطة بالحساب البنكي','ID number linked to the bank account')}" style="width:100%;margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;color:var(--txt)">
+ ${KYC.err?`<div class="warn" id="kycerr">✖ ${esc(KYC.err)}</div>`:''}
+ <button class="btn ${KYC.busy?'sec dis':''}" data-a="kyc" style="width:100%;margin-top:8px">${KYC.busy?L2('جارٍ التحقق عبر نفاذ…','Verifying via Nafath…'):L2('التوثيق عبر نفاذ','Verify via Nafath')}</button></div>`}
+function r30WalletExtra(){const I=limInfo(),T=I.T,S=incSums(),prog=T.i>=3?1:Math.min(1,T.days/T.until),wdOK=S.av>=20&&me.idv&&!me.noPayout;if(!KYC.loaded)kycSync();
+ return `<h3>🪙 ${L2('نقاط الدعم','Support points')}</h3><div class="tl"><b>${fN(me.pts||0)}</b> ${L2('نقطة','points')}<div class="packs" style="margin-top:8px">${PTPK.map(([p,sar],i)=>`<button class="btn sm pk" data-a="ptbuy" data-i="${i}"><b>${p} ${L2('نقطة','pts')}</b><span>${sarOnly(sar)}</span></button>`).join('')}</div><div class="note" style="margin-top:6px">${L2('النقاط رصيد دعم داخل البرنامج ولا تستبدل نقدًا','Points are in-app support credit and cannot be exchanged for cash')}</div></div>
+ <h3>📈 ${L2('حدود الدعم','Support limits')}</h3><div class="tl">${L2('سقف العملية','Per transaction')}: <b>${fN(T.tx)}</b> · ${L2('اليوم','Day')}: <b>${fN(T.d)}</b> · ${L2('الشهر','Month')}: <b>${fN(T.m)}</b> ${L2('نقطة','pts')}
+ <div class="pbar"><i style="width:${Math.round(prog*100)}%"></i></div>
+ <small>${T.i<3?(T.left>0?L2(`باقي ${T.left} يوم ويرتفع حدك إلى ${T.nx} نقطة`,`${T.left} days left until your limit rises to ${T.nx} points`):T.idvWait?L2('وثّق هويتك لترتفع حدودك إلى 499 نقطة للعملية','Verify your identity to raise your cap to 499 points'):''):L2('أعلى شريحة','Top tier')}</small>
+ <div class="hint">${L2('باقي من حدك اليومي','Daily limit left')}: <b>${fN(I.dLeft)}</b> · ${L2('الشهري','Monthly')}: <b>${fN(I.mLeft)}</b> ${L2('نقطة','pts')} · ${L2('حد متحرك 24 ساعة','Rolling 24h window')}</div></div>
+ <h3>💵 ${L2('دخلك كمضيف (نصيبك 70%)','Your host earnings (70% share)')}</h3><div class="tl">${L2('متاح للسحب','Available')}: <b>$${fN(S.av)}</b> · ${L2('معلّق 7 أيام','Held 7 days')}: <b>$${fN(S.pe)}</b>${S.next?`<br><small>${L2('أقرب تحويل','Next release')}: ${fDT(S.next)}</small>`:''}
+ <div class="pbar"><i style="width:${Math.round(Math.min(1,S.av/20)*100)}%"></i></div><small>${S.av>=20?L2('بلغت الحد الأدنى للسحب','Minimum reached'):L2(`باقي لك ${fN(20-S.av)} دولار وتقدر تسحب`,`$${fN(20-S.av)} more and you can withdraw`)}</small>
+ ${(me.inc||[]).slice(0,6).map(x=>`<div class="nrow"><span>${x.src==='gift'?'🎁':'💎'}</span><span>${x.src==='gift'?L2('هدية','Gift'):L2('دعم بث','Stream support')} · ${L2('نصيبك','share')} $${fN(x.share)}</span><small style="margin-inline-start:auto;color:var(--mut)">${x.rel>Date.now()?L2('يتحول ','releases ')+new Date(x.rel).toLocaleDateString(lang==='ar'?'ar':'en'):L2('متاح','available')}</small></div>`).join('')}
+ <button class="btn ${wdOK?'':'sec dis'}" data-a="wdreq" style="width:100%;margin-top:8px">${L2('طلب سحب','Request withdrawal')}</button>
+ <div class="note">${L2('الحد الأدنى 20 دولار · الرسوم علينا (0 عليك) · دفعتان أسبوعياً (الأحد والأربعاء): الطلب قبل 12 ظهراً يصل مساء اليوم نفسه إن كان يوم دفعة، وإلا يدخل الدفعة التالية · أول سحب يتأخر دفعة إضافية للتحقق من الهوية والحساب البنكي · رصيدك لا ينتهي ولا يتصفر.','Min $20 · No fees for you · Two payouts a week (Sun & Wed): request before 12:00 on a payout day lands that evening, otherwise the next batch · Your first withdrawal takes one extra batch for ID and bank checks · Your balance never expires.')}</div></div>
+ <h3>✔ ${L2('توثيق المضيف عبر نفاذ','Host verification via Nafath')}</h3>${kycBox()}${me.partner?`<div class="tl">🤝 ${L2('شريك','Partner')}</div>`:''}
+ <h3>↩ ${L2('سياسة الاسترجاع','Refund policy')}</h3><div class="note" style="margin-top:0">${L2('لا استرجاع بعد الإرسال إلا في 3 حالات: خطأ تقني (كالخصم مرتين)، احتيال مثبت من البنك، أو هدية لم تصل بسبب عطل. الندم لا يُقبل. أموال الدعم والهدايا تُعلّق 7 أيام قبل وصولها لصاحب البث. أي استرجاع يُرجع حسابك لأول شريحة فوراً، وتكراره يوقف الدعم.','No refunds after sending except 3 cases: a technical error (e.g. double charge), bank-proven fraud, or a gift that failed to arrive due to an outage. Regret is not accepted. Support and gift funds are held 7 days before reaching the streamer. Any refund moves your account back to the first tier immediately, and repeats pause support.')}<br><button class="btn sm sec" data-a="refreq" style="margin-top:6px">${L2('تقديم طلب استرجاع','Submit a refund request')}</button></div>`}
+A.wdreq=async()=>{const S=incSums();if(me.noPayout)return toast(L2('يُمنع استلام الأموال: صاحب الهوية قاصر','Payouts are blocked: the ID holder is a minor'));
+ if(S.av<20)return toast(L2(`باقي لك ${fN(20-S.av)} دولار وتقدر تسحب`,`$${fN(20-S.av)} more to withdraw`));
+ if(!me.idv)return toast(L2('وثّق هويتك عبر نفاذ أولاً قبل السحب','Verify via Nafath before withdrawing'));
+ const first=!(me.wdq&&me.wdq.length),eta=nextPayout(Date.now(),first?1:0);
+ if(!(await askC(L2(`سحب $${fN(S.av)} — الرسوم علينا.\nالوصول المتوقع: ${fDT(eta)}${first?'\n(أول سحب: دفعة إضافية للتحقق)':''}`,`Withdraw $${fN(S.av)} — no fees.\nExpected: ${fDT(eta)}${first?'\n(First withdrawal: one extra batch for checks)':''}`))))return;
+ (me.inc||[]).forEach(x=>{if(x.rel<=Date.now()&&!x.wd)x.wd=1});me.wdq=[{t:Date.now(),usd:S.av,eta},...(me.wdq||[])];saveMe();toast('✓ '+L2('تم تسجيل طلب السحب (محاكاة)','Withdrawal request recorded (simulated)'));render()};
+/* المضيف القاصر/غير الموثّق: لا يُسجَّل له دخل قابل للسحب لقاصر */
+{const _ia=incAdd;incAdd=function(o){if(me&&me.noPayout)return;return _ia.apply(this,arguments)}}
+/* لا توثيق يدوي للهوية من الأدمن (نفاذ فقط) */
+{const _ab=A.admbadge;A.admbadge=function(d){if(d&&d.k==='idv')return toast(L2('التوثيق عبر نفاذ فقط','Verification is via Nafath only'));return _ab.apply(this,arguments)}}
+{const _us2=userSheet;userSheet=function(){let s=_us2.apply(this,arguments);return s.replace(/<button class="btn sm (?:sec)?" data-a="admbadge" data-id="[^"]*" data-k="idv">[^]*?<\/button>/,'')}}
 </script>
 </body>
 </html>
