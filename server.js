@@ -137,6 +137,20 @@ setInterval(() => { for (const [, cl] of clients) cl.n = 0; }, 60000);   // per-
 setInterval(() => { const now = Date.now(); for (const [k, a] of tries) if (now - a.t > 600000) tries.delete(k); }, 300000);
 const cleanPhone = v => str(v, 24).replace(/[^0-9+]/g, '');
 const mailOk = v => /^[^\s@]{1,64}@[^\s@]{1,100}$/.test(v);
+
+// ---- KYC (Nafath + IBAN owner match). No documents are ever stored; only a boolean outcome + a salted hash of the ID.
+const KYC_MODE = (process.env.NAFATH_API_URL && process.env.NAFATH_API_KEY) ? 'live' : (process.env.DOC_KYC_SIM === '0' ? 'off' : 'sim');
+const ibanOk = v => { if (!/^SA\d{22}$/.test(v)) return false; const r = v.slice(4) + v.slice(0, 4); let t = ''; for (const ch of r) t += /[A-Z]/.test(ch) ? String(ch.charCodeAt(0) - 55) : ch; let m = 0; for (const d of t) m = (m * 10 + +d) % 97; return m === 1; };
+const nidOk = v => { if (!/^[12]\d{9}$/.test(v)) return false; let s = 0; for (let i = 0; i < 10; i++) { let d = +v[i]; if (i % 2 === 0) { d *= 2; if (d > 9) d -= 9; } s += d; } return s % 10 === 0; };
+const normAr = v => String(v || '').replace(/[\u064B-\u065F\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/[^\u0621-\u064Aa-zA-Z ]/g, ' ').toLowerCase().split(/\s+/).filter(Boolean);
+const nameMatch = (a, b) => { const x = normAr(a), y = normAr(b); if (x.length < 2 || y.length < 2) return false; if (x[0] !== y[0] || x[x.length - 1] !== y[y.length - 1]) return false; return x.filter(t => y.includes(t)).length >= Math.min(3, x.length, y.length); };
+const ageOf = b => { if (!b || !b.y) return null; const n = new Date(); let a = n.getFullYear() - b.y; if (n.getMonth() + 1 < b.m || (n.getMonth() + 1 === b.m && n.getDate() < b.d)) a--; return a; };
+async function kycLookup(acc, nid, iban) {   // returns what Nafath + the IBAN-owner service would return: name + birth only
+  if (KYC_MODE === 'live') { const e = new Error('adapter'); e.code = 'adapter'; throw e; }   // real Nafath/bank adapters need government/bank onboarding; see README
+  let blob = {}; try { blob = JSON.parse(acc.blob || '{}'); } catch {}
+  const name = str(blob.name, 80), birth = blob.birth && typeof blob.birth === 'object' ? { y: +blob.birth.y, m: +blob.birth.m, d: +blob.birth.d } : null;
+  return { nafathNid: nid.endsWith('0') ? '0000000000' : nid, nafathName: name, birth, ibanOwner: iban.endsWith('0000') ? 'محمد الاختبار' : name };
+}
 const SEC = {
   'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer',
   'permissions-policy': 'camera=(self), microphone=(self), geolocation=(self)',
@@ -185,6 +199,14 @@ const server = http.createServer(async (req, res) => {
       const raw = await body(req);
       let m; try { m = JSON.parse(raw); } catch { return json(res, 400, { error: 'json' }); }
       if (!m || typeof m !== 'object' || typeof m.t !== 'string' || m.t.length > 24) return json(res, 400, { error: 'msg' });
+      if (m.t === 'adm' || m.t === 'gact' || m.t === 'gcam') {   // authority claims are re-stamped here from the verified session, never taken from the client
+        const who = authOf(req); delete m.va; delete m.vs; delete m.vby;
+        if (who) { m.vby = who.handle.toLowerCase(); m.vs = (who.admin || who.mod) ? 1 : 0; m.va = who.admin ? 1 : 0; }
+      }
+      if (m.t === 'gift' && m.an) {   // anonymous support: the real identity is kept for admins only (audit log), never relayed to the host
+        const who = authOf(req); m.h = ''; delete m.vby;
+        auditLog({ a: 'anon-support', by: who ? who.handle : '(unauthenticated)', sid: str(m.sid, 40), usd: +m.usd || 0 });
+      }
       if (m.t === 'srv-id') {
         { const hh = str(m.h, 16).toLowerCase(), owner = Object.values(accts).find(x => x.handle.toLowerCase() === hh), who = authOf(req);
           // a handle that belongs to a server account can only be claimed by that account (or the admin acting as the alias @A)
@@ -346,6 +368,30 @@ const server = http.createServer(async (req, res) => {
         const np = str(b.pw, 200); if (np.length < 6) return json(res, 400, { error: 'short' });
         acc.salt = crypto.randomBytes(16).toString('hex'); acc.hash = await scryptP(np, acc.salt); acc.must = false; acc.seed = false; acc.toks = [sha(tok)]; acc.sess = (acc.sess || []).filter(x => x.h === sha(tok)); persistAcc();
         return json(res, 200, { ok: true });
+      }
+
+      if (u.pathname === '/api/auth/kycstatus' || u.pathname === '/api/auth/nafath') {
+        const acc = authOf(req); if (!acc) return json(res, 401, { error: 'auth' });
+        const k = acc.kyc || {};
+        if (u.pathname === '/api/auth/kycstatus') return json(res, 200, { ok: true, mode: KYC_MODE, verified: !!k.ok, minor: !!k.minor, at: k.at || 0 });
+        if (req.method !== 'POST') return json(res, 405, { error: 'method' });
+        const fail = (code, reason) => { auditLog({ by: acc.handle, ev: 'kyc-fail', code }); return json(res, 200, { ok: false, code, reason }); };
+        if (KYC_MODE === 'off') return fail('off', 'التوثيق غير مفعّل حالياً');
+        if (k.minor) return fail('minor', 'رُفض التوثيق: صاحب الهوية أقل من 18 سنة، ويُمنع استلام الأموال.');
+        if (k.ok) return json(res, 200, { ok: true, already: true, mode: KYC_MODE });
+        if (!throttle('kyc:' + acc.handle, 5)) return fail('rate', 'محاولات كثيرة. حاول بعد قليل.');
+        const iban = str(b.iban, 40).replace(/\s/g, '').toUpperCase(), nid = str(b.nid, 20).replace(/\s/g, '');
+        if (!ibanOk(iban)) return fail('bad-iban', 'رقم الآيبان غير صحيح (SA + 22 رقماً).');
+        if (!nidOk(nid)) return fail('bad-id', 'رقم الهوية غير صحيح.');
+        let r; try { r = await kycLookup(acc, nid, iban); } catch (e) { return fail('adapter', 'خدمة نفاذ الحقيقية غير موصولة بعد في هذا الخادم.'); }
+        if (r.nafathNid !== nid) return fail('id-mismatch', 'رقم الهوية المدخل لا يطابق هوية نفاذ.');
+        if (!nameMatch(r.nafathName, r.ibanOwner)) return fail('name-mismatch', 'اسم صاحب الآيبان لا يطابق الاسم في نفاذ. أوقفنا التوثيق.');
+        const age = ageOf(r.birth);
+        if (age == null) return fail('no-birth', 'تعذّر التحقق من تاريخ الميلاد في نفاذ.');
+        if (age < 18) { acc.kyc = { ok: false, minor: true, at: Date.now(), mode: KYC_MODE }; persistAcc(); auditLog({ by: acc.handle, ev: 'kyc-minor' }); return json(res, 200, { ok: false, code: 'minor', reason: 'رُفض التوثيق: صاحب الهوية أقل من 18 سنة، ويُمنع استلام الأموال.' }); }
+        acc.kyc = { ok: true, adult: true, at: Date.now(), mode: KYC_MODE, idh: sha(nid + ':' + acc.id), ib: iban.slice(-4) }; persistAcc();
+        auditLog({ by: acc.handle, ev: 'kyc-ok', mode: KYC_MODE });
+        return json(res, 200, { ok: true, mode: KYC_MODE });
       }
       if (['/api/auth/sessions', '/api/auth/logout-others', '/api/auth/logout', '/api/auth/ping'].includes(u.pathname)) {
         const acc = authOf(req); if (!acc) return json(res, 401, { error: 'auth' });
