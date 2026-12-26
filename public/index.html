@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1024 1024%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23000%22/%3E%3Cg transform=%22translate%28159.6 388.1%29 scale%282.5815%29%22%3E%3Cg opacity=%221%22%3E%3Ccircle cx=%2228%22 cy=%2248%22 r=%2210.5%22 fill=%22%23FF3B30%22/%3E%3Cpath d=%22M64 16 H104 C133 16 151 32 151 54 C151 74 134 80 105 80 H64 Z M85 33 V64 H103 C119 64 129 59 129 49 C129 38 119 33 103 33 Z%22 fill=%22%23FFFFFF%22/%3E%3Cg transform=%22translate%280 -3%29%22%3E%3Cpath d=%22M180 42 C196 42 207 52 207 65 C207 77 196 83 180 83 C164 83 153 77 153 65 C153 52 164 42 180 42 Z M180 55 C173 55 169 59 169 65 C169 70 173 73 180 73 C187 73 191 70 191 65 C191 59 187 55 180 55 Z%22 fill=%22%23FFFFFF%22/%3E%3Cpath d=%22M236 42 C245 42 252 46 255 52 L242 58 C240 55 237 54 234 54 C228 54 224 58 224 64 C224 70 228 73 235 73 C239 73 242 71 245 68 L256 76 C251 81 244 83 234 83 C218 83 208 75 208 63 C208 50 219 42 236 42 Z%22 fill=%22%23FFFFFF%22/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0e0f14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -433,12 +438,16 @@ html:not([data-theme=light]) #entch .entbox .btn.sec{background:var(--card);colo
 @keyframes sqin{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
 #boom{position:absolute;left:0;bottom:0;width:42%;height:70%;overflow:hidden;pointer-events:none;z-index:6}#boom span{position:absolute;bottom:8px;opacity:0}#boom i{position:absolute;left:-30px;bottom:-30px;width:150px;height:150px;border-radius:50%;animation:boomg 1.2s ease-out forwards}
 @keyframes boomup{0%{opacity:0;transform:translate(0,0) scale(.4)}12%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.1) rotate(var(--r))}}@keyframes boomg{from{opacity:.9;transform:scale(.3)}to{opacity:0;transform:scale(2)}}
+.logo{direction:ltr;unicode-bidi:isolate}.logo .lgs{height:1.15em;width:auto;display:block;overflow:visible}header .logo{gap:0}
 </style>
 </head>
-<body>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="dl"><circle cx="28" cy="48" r="17.9" fill="#FF3B30" opacity=".22"><animate attributeName="opacity" values=".26;.08;.26" dur="1.6s" repeatCount="indefinite"/></circle><circle cx="28" cy="48" r="10.5" fill="#FF3B30"/><path d="M64 16 H104 C133 16 151 32 151 54 C151 74 134 80 105 80 H64 Z M85 33 V64 H103 C119 64 129 59 129 49 C129 38 119 33 103 33 Z" fill="#FFFFFF"/><g transform="translate(0 -3)"><path d="M180 42 C196 42 207 52 207 65 C207 77 196 83 180 83 C164 83 153 77 153 65 C153 52 164 42 180 42 Z M180 55 C173 55 169 59 169 65 C169 70 173 73 180 73 C187 73 191 70 191 65 C191 59 187 55 180 55 Z" fill="#FFFFFF"/><path d="M236 42 C245 42 252 46 255 52 L242 58 C240 55 237 54 234 54 C228 54 224 58 224 64 C224 70 228 73 235 73 C239 73 242 71 245 68 L256 76 C251 81 244 83 234 83 C218 83 208 75 208 63 C208 50 219 42 236 42 Z" fill="#FFFFFF"/></g></g></defs></svg>
 <div id="app"></div>
 <div id="ov"></div>
 <script>
+var LOGO_P=["M64 16 H104 C133 16 151 32 151 54 C151 74 134 80 105 80 H64 Z M85 33 V64 H103 C119 64 129 59 129 49 C129 38 119 33 103 33 Z","M180 42 C196 42 207 52 207 65 C207 77 196 83 180 83 C164 83 153 77 153 65 C153 52 164 42 180 42 Z M180 55 C173 55 169 59 169 65 C169 70 173 73 180 73 C187 73 191 70 191 65 C191 59 187 55 180 55 Z","M236 42 C245 42 252 46 255 52 L242 58 C240 55 237 54 234 54 C228 54 224 58 224 64 C224 70 228 73 235 73 C239 73 242 71 245 68 L256 76 C251 81 244 83 234 83 C218 83 208 75 208 63 C208 50 219 42 236 42 Z"],LOGO_W=260,LOGO_H=84;
+function drawLogo(x,cx,cy,h,alpha,shadow){const k=h/LOGO_H,w=LOGO_W*k;x.save();x.globalAlpha=alpha==null?1:alpha;x.translate(cx-w/2,cy-h/2);x.scale(k,k);if(shadow){x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=6/k}x.fillStyle='rgba(255,59,48,.25)';x.beginPath();x.arc(28,48,17.9,0,7);x.fill();x.fillStyle='#FF3B30';x.beginPath();x.arc(28,48,10.5,0,7);x.fill();x.fillStyle='#fff';try{x.fill(new Path2D(LOGO_P[0]));x.translate(0,-3);x.fill(new Path2D(LOGO_P[1]));x.fill(new Path2D(LOGO_P[2]))}catch(e){}x.restore()}
+
 'use strict';
 /* ============ أدوات ============ */
 const $=(s,e=document)=>e.querySelector(s);
@@ -637,7 +646,7 @@ function onboard(){
  if(me&&me.status!=='active')return statusScreen();
  applyLang();authView==='reg'?regScreen():loginScreen();
 }
-function authShell(inner){return `<div class="sheet auth">${langBar()}<div class="brand"><div class="logo">Doc<i></i></div><p>${t('tag')}</p></div>${inner}</div>`}
+function authShell(inner){return `<div class="sheet auth">${langBar()}<div class="brand"><div class="logo" dir="ltr"><svg class="lgs" viewBox="0 0 260 84" role="img" aria-label="Doc"><use href="#dl"/></svg></div><p>${t('tag')}</p></div>${inner}</div>`}
 function loginScreen(){
  app.innerHTML=authShell(`<div class="acard"><label class="field"><span>${t('idlbl')}</span><input type="text" id="lg_id" dir="ltr" autocapitalize="none" style="text-align:start"></label>
  <label class="field"><span>${t('pass')}</span><input type="password" id="lg_pw" dir="ltr" style="text-align:start"></label>
@@ -723,7 +732,7 @@ function statusScreen(){
  const tools=`<details class="tt"><summary>${t('tt')}</summary><div style="margin-top:10px;display:flex;flex-direction:column;gap:8px">
   ${st==='pending'||st==='review'?`<button class="btn sm" data-a="t_approve">${t('tt_ok')}</button><select id="t_r" style="background:var(--card);color:var(--txt);padding:9px;border-radius:10px;border:0">${REASONS().map(r=>`<option>${r}</option>`).join('')}</select><button class="btn sm sec" data-a="t_reject">${t('tt_rej')}</button>`:''}
   ${st==='rejected'?`<button class="btn sm sec" data-a="t_skip">${t('tt_skip')}</button>`:''}</div></details>`;
- app.innerHTML=`<div class="sheet auth" style="position:relative;height:100%">${langBar()}<div class="brand"><div class="logo">Doc<i></i></div></div>
+ app.innerHTML=`<div class="sheet auth" style="position:relative;height:100%">${langBar()}<div class="brand"><div class="logo" dir="ltr"><svg class="lgs" viewBox="0 0 260 84" role="img" aria-label="Doc"><use href="#dl"/></svg></div></div>
  <div class="row" style="margin:16px 0">${av(me.name,me.color,48)}<div><b>${esc(me.name)}</b><small style="display:block;color:var(--mut)" dir="ltr">@${esc(me.handle)}</small></div></div>${body}${tools}
  <button class="btn sec" data-a="logout" style="width:100%;margin-top:22px">${t('logout')}</button></div>`;
  tick();
@@ -798,7 +807,7 @@ function pageMe(){
  ${rs?`<div class="warn">${t('restricted')} <b id="rcd">${leftTxt(me.restrictedUntil-Date.now())}</b></div>`:''}
  <div class="icons"><button data-a="tab" data-t="replays"><span>🎞️</span>${t('saved_streams')} (${replays.filter(r=>r.owner===me.handle||!r.owner).length})</button></div>`;
 }
-function welcomeSheet(){return `<div class="sheet" style="z-index:30"><div class="logo" style="margin:40px 0 10px;font-size:40px">Doc<i></i></div><div class="msgbox">${t('msg_activated')}</div><div class="msgbox">${t('msg_welcome')}</div><button class="btn" style="width:100%" data-a="welcomed">${t('start')}</button></div>`}
+function welcomeSheet(){return `<div class="sheet" style="z-index:30"><div class="logo" dir="ltr" style="margin:40px 0 10px;font-size:40px"><svg class="lgs" viewBox="0 0 260 84" role="img" aria-label="Doc"><use href="#dl"/></svg></div><div class="msgbox">${t('msg_activated')}</div><div class="msgbox">${t('msg_welcome')}</div><button class="btn" style="width:100%" data-a="welcomed">${t('start')}</button></div>`}
 function pickImage(kind){
  const i=document.createElement('input');i.type='file';i.accept='image/*';
  i.onchange=()=>{const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{
@@ -816,7 +825,7 @@ function render(){
  const tabs=[['me','👤',t('nav_me')],['fl','👥',L2('المتابَعون','Following')],['go','',t('nav_go')],['map','🌍',t('nav_map')],['live','🔥',t('nav_live')]];
  const sc=$('#main')?$('#main').scrollTop:0;
  let page=tab==='live'?pageLive():tab==='map'?pageMap():tab==='replays'?pageReplays():pageMe();
- app.innerHTML=`<header><div class="logo">Doc<i></i></div><button class="bell" data-a="bell">${ic('bell')}${unread?`<span class="badge">${unread}</span>`:''}</button></header>
+ app.innerHTML=`<header><div class="logo" dir="ltr"><svg class="lgs" viewBox="0 0 260 84" role="img" aria-label="Doc"><use href="#dl"/></svg></div><button class="bell" data-a="bell">${ic('bell')}${unread?`<span class="badge">${unread}</span>`:''}</button></header>
  ${inviteBanner()}<main id="main">${page}</main>
  <nav>${tabs.map(([k,i,l])=>k==='go'?`<button class="go" data-a="bcast">${t('nav_go')}</button>`:`<button class="${tab===k?'on':''}" data-a="tab" data-t="${k}"><span>${i}</span>${l}</button>`).join('')}</nav>
  ${showNotifs?notifSheet():''}${me.welcomed===false?welcomeSheet():''}`;
@@ -2415,7 +2424,7 @@ function pageMeExtra(){
 const sanc=()=>{const s=me&&me.sanction;if(!s)return null;if(s.type==='ban')return s;if(s.until>Date.now())return s;modAcct(me.id,a=>{delete a.sanction});return null};
 function sanctionScreen(s){
  applyLang();const ap=db.get('appeals',[]).find(p=>p.id===me.id&&p.status==='open');
- app.innerHTML=`<div class="sheet auth" style="height:100%">${langBar()}<div class="brand"><div class="logo">Doc<i></i></div></div>
+ app.innerHTML=`<div class="sheet auth" style="height:100%">${langBar()}<div class="brand"><div class="logo" dir="ltr"><svg class="lgs" viewBox="0 0 260 84" role="img" aria-label="Doc"><use href="#dl"/></svg></div></div>
  <div class="msgbox" style="border:1px solid #ff6b81"><b>${s.type==='ban'?L2('تم حظر حسابك نهائياً','Your account is permanently banned'):L2('تم إيقاف حسابك مؤقتاً','Your account is suspended')}</b><br>${L2('السبب','Reason')}: ${esc(s.reason)}${s.type==='susp'||s.type==='suspend'?`<br>${L2('المدة','Duration')}: ${s.days} ${L2('يوم','day(s)')} — ${L2('ينتهي','ends')} ${fmtT(s.until)}`:''}</div>
  ${ap?`<div class="tl">${L2('استئنافك قيد المراجعة.','Your appeal is under review.')}</div>`:`<button class="btn" data-a="appeal" style="width:100%">${L2('تقديم استئناف','Submit an appeal')}</button>`}
  <button class="btn sec" data-a="logout" style="width:100%;margin-top:12px">${t('logout')}</button></div>`;
@@ -2475,7 +2484,7 @@ function render(){
  const sc=$('#main')?$('#main').scrollTop:0,keep=$('#msearch')?$('#msearch').value:'';
  const page=tab==='live'?pageLive():tab==='fl'?pageFol():tab==='map'?pageMap():tab==='replays'?pageReplays():pageMe()+pageMeExtra();
  app.className='';
- app.innerHTML=`<header><div class="logo" data-a="appref" style="cursor:pointer" title="${L2('اضغط لتحديث التطبيق','Tap to update the app')}">Doc<i></i></div><div class="row" style="gap:0"><button class="bell" data-a="giftbtn" title="${L2('الهدايا','Gifts')}">${ic('gift')}${(()=>{const g=giftUnread();return g?`<span class="badge">${g}</span>`:''})()}</button><button class="bell" data-a="dmbtn" title="${t('msgs_l')}">${ic('mail')}${dmu?`<span class="badge">${dmu}</span>`:''}</button><button class="bell" data-a="visbtn" title="${L2('من زار حسابي','Who visited me')}">${ic('eye')}</button>${tab==='me'?`<button class="bell" data-a="earnbtn" title="${L2('دعمي من بثوثي','My stream earnings')}">${ic('coin')}</button>`:''}<button class="bell" data-a="setbtn" title="${t('set_title')}">${ic('gear')}</button>${staff()?`<button class="bell" data-a="admbtn" aria-label="admin"><svg width="24" height="24" viewBox="0 0 24 24" style="display:block;pointer-events:none"><path d="M12 2.2 4.2 5.3v5.9c0 4.9 3.3 9.2 7.8 10.6 4.5-1.4 7.8-5.7 7.8-10.6V5.3L12 2.2z" fill="#B497E8" stroke="#9B7BE0" stroke-width="1.2" stroke-linejoin="round"/><path d="M12 6.4 8 8v3.3c0 2.8 1.7 5.2 4 6.3 2.3-1.1 4-3.5 4-6.3V8l-4-1.6z" fill="#B497E8" stroke="#D3C2F4" stroke-width="1"/></svg></button>`:''}<button class="bell" data-a="bell">${ic('bell')}${unread?`<span class="badge">${unread}</span>`:''}</button></div></header>
+ app.innerHTML=`<header><div class="logo" dir="ltr" data-a="appref" style="cursor:pointer" title="${L2('اضغط لتحديث التطبيق','Tap to update the app')}"><svg class="lgs" viewBox="0 0 260 84" role="img" aria-label="Doc"><use href="#dl"/></svg></div><div class="row" style="gap:0"><button class="bell" data-a="giftbtn" title="${L2('الهدايا','Gifts')}">${ic('gift')}${(()=>{const g=giftUnread();return g?`<span class="badge">${g}</span>`:''})()}</button><button class="bell" data-a="dmbtn" title="${t('msgs_l')}">${ic('mail')}${dmu?`<span class="badge">${dmu}</span>`:''}</button><button class="bell" data-a="visbtn" title="${L2('من زار حسابي','Who visited me')}">${ic('eye')}</button>${tab==='me'?`<button class="bell" data-a="earnbtn" title="${L2('دعمي من بثوثي','My stream earnings')}">${ic('coin')}</button>`:''}<button class="bell" data-a="setbtn" title="${t('set_title')}">${ic('gear')}</button>${staff()?`<button class="bell" data-a="admbtn" aria-label="admin"><svg width="24" height="24" viewBox="0 0 24 24" style="display:block;pointer-events:none"><path d="M12 2.2 4.2 5.3v5.9c0 4.9 3.3 9.2 7.8 10.6 4.5-1.4 7.8-5.7 7.8-10.6V5.3L12 2.2z" fill="#B497E8" stroke="#9B7BE0" stroke-width="1.2" stroke-linejoin="round"/><path d="M12 6.4 8 8v3.3c0 2.8 1.7 5.2 4 6.3 2.3-1.1 4-3.5 4-6.3V8l-4-1.6z" fill="#B497E8" stroke="#D3C2F4" stroke-width="1"/></svg></button>`:''}<button class="bell" data-a="bell">${ic('bell')}${unread?`<span class="badge">${unread}</span>`:''}</button></div></header>
  ${inviteBanner()}<main id="main">${page}</main>
  <nav>${tabs.map(([k,i,l])=>k==='go'?`<button class="go" data-a="bcast">${t('nav_go')}</button>`:`<button class="${tab===k?'on':''}" data-a="tab" data-t="${k}"><span>${i}</span>${l}</button>`).join('')}</nav>
  ${tab==='me'&&!sheet?'<button class="fab" data-a="addpost" title="'+L2('إضافة صورة أو فيديو','Add photo or video')+'">＋</button>':''}
@@ -2875,8 +2884,7 @@ function geoStart(){
  if(GEO.on||!me||me.status!=='active'||!navigator.geolocation)return;GEO.on=true;
  try{navigator.geolocation.watchPosition(p=>{const c=countryAt(p.coords.latitude,p.coords.longitude);if(!c||!me)return;if(!me.country||me.country.en!==c.en){me.country={ar:c.ar,en:c.en,gps:1,t:Date.now()};saveMe();try{schedPush()}catch(e){}if(!ov.classList.contains('show')&&!sheet)render()}},()=>{},{maximumAge:30000,timeout:30000})}catch(e){}}
 /* --- 2/3: حفظ الصور والفيديو بشعار Doc، وسجل الحفظ والكابتشر --- */
-function wmLogo(x,W_,H_){const s=Math.max(14,Math.min(W_,H_)*.075);x.save();x.globalAlpha=.4;x.font=`800 ${s}px system-ui,-apple-system,Segoe UI,sans-serif`;x.textAlign='left';x.textBaseline='middle';x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=s*.1;
- const tw=x.measureText('Doc').width,r=s*.16,gap=s*.28,tot=r*2+gap+tw,x0=W_/2-tot/2,cy=H_/2;x.fillStyle='#ff4d6d';x.beginPath();x.arc(x0+r,cy,r,0,7);x.fill();x.fillStyle='#fff';x.fillText('Doc',x0+r*2+gap,cy);x.restore()}
+function wmLogo(x,W_,H_){const s=Math.max(14,Math.min(W_,H_)*.075);drawLogo(x,W_/2,H_/2,s*1.7,.4,true)}
 var isMobileDev=()=>/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform));
 var dlBlob=async(b,n)=>{
  if(isMobileDev()&&navigator.share&&navigator.canShare){
@@ -4022,9 +4030,7 @@ function makePlaceCard(sum,handle,isVer){
  x.fillStyle='rgba(124,92,255,.55)';x.beginPath();x.arc(300,300,34,0,7);x.fill();x.filter='none';x.restore();
  x.fillStyle='#fff';x.beginPath();x.arc(300,300,9,0,7);x.fill();
  /* الشعار مطابق لشعار الصفحة: Doc + نقطة حمراء بتوهّج على يساره مباشرة */
- const fs=52;x.font=`800 ${fs}px system-ui,sans-serif`;x.textAlign='left';const tw=x.measureText('Doc').width,dr=fs*.2,gap=fs*.36,tot=dr*2+gap+tw,x0=300-tot/2;
- x.fillStyle='rgba(255,59,92,.25)';x.beginPath();x.arc(x0+dr,70,dr*1.9,0,7);x.fill();x.fillStyle='#ff3b5c';x.beginPath();x.arc(x0+dr,70,dr,0,7);x.fill();
- x.fillStyle='#fff';x.fillText('Doc',x0+dr*2+gap,88);
+ drawLogo(x,300,72,52,1);
  x.textAlign='center';x.font='22px system-ui,sans-serif';x.fillStyle='#fff';x.fillText(th[3]+(sum.city?' · '+sum.city.split(' / ')[lang==='ar'?0:1]:''),300,128);
  /* العنوان: «بث من» + اليوزر كوحدة واحدة */
  const ttl=lang==='ar'?'بث من \u2066@'+handle+'\u2069':'Live from @'+handle;let tf=34;x.direction=lang==='ar'?'rtl':'ltr';do{x.font=`bold ${tf}px system-ui,sans-serif`;tf-=2}while(x.measureText(ttl).width>520&&tf>16);
