@@ -167,12 +167,19 @@ function page() {
   return h.includes('<head>') ? h.replace('<head>', '<head>' + inj) : inj + h;
 }
 
+const STATIC = {};
+for (const [f, t] of Object.entries({ 'favicon.ico': 'image/x-icon', 'favicon-16.png': 'image/png', 'favicon-32.png': 'image/png', 'favicon-48.png': 'image/png', 'apple-touch-icon.png': 'image/png', 'icon-192.png': 'image/png', 'icon-512.png': 'image/png', 'icon-1024.png': 'image/png', 'icon.svg': 'image/svg+xml', 'icon-maskable.svg': 'image/svg+xml', 'logo.svg': 'image/svg+xml', 'logo-source.svg': 'image/svg+xml', 'logo-dark.svg': 'image/svg+xml', 'logo.png': 'image/png', 'watermark.svg': 'image/svg+xml', 'watermark.png': 'image/png', 'manifest.webmanifest': 'application/manifest+json' })) STATIC['/' + f] = t;
 const server = http.createServer(async (req, res) => {
   const u = new URL(req.url, 'http://x');
   try {
     for (const k in SEC) res.setHeader(k, SEC[k]);
     if (req.method === 'GET' && (u.pathname === '/' || u.pathname === '/index.html')) {
       res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache' }); return res.end(page());
+    }
+    if (req.method === 'GET' && STATIC[u.pathname]) {          // logo / icon files (fixed whitelist, nothing else is served)
+      try { const f = fs.readFileSync(path.join(__dirname, 'public', u.pathname.slice(1)));
+        res.writeHead(200, { 'content-type': STATIC[u.pathname], 'cache-control': 'public, max-age=3600' }); return res.end(f); }
+      catch { res.writeHead(404); return res.end(); }
     }
     if (req.method === 'GET' && u.pathname === '/api/world') {
       if (!world) return json(res, 404, { error: 'world-not-ready' });
