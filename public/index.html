@@ -687,7 +687,7 @@ function regScreen(){
   <label class="toggle"><span style="font-size:12.5px;line-height:1.7;margin-inline-end:10px">${t('terms')}</span><input type="checkbox" id="r_tm"></label>
   <div class="field" style="margin-top:12px"><span>🧪 ${L2('رمز التجربة (إن وُجد)','Test code (if you have one)')}</span><input id="r_tc" dir="ltr" placeholder="DOC-T01" autocapitalize="characters" style="text-transform:uppercase"></div></div>
  <div class="row" style="margin-top:6px"><button class="btn sec" id="r_back" style="display:none">${t('back')}</button><button class="btn" id="r_next" style="flex:1">${t('next')}</button></div></div>
- ${accounts().length&&!editAcct?`<p class="alt">${t('haveacc')} <button style="color:var(--acc);font-weight:700" data-a="authview" data-v="login">${t('login')}</button></p>`:''}`);
+ ${!editAcct?`<p class="alt">${t('haveacc')} <button style="color:var(--acc);font-weight:700" data-a="authview" data-v="login">${L2('نعم، لدي حساب','Yes, I have an account')}</button></p>`:''}`);
  const show=n=>{step=n;document.querySelectorAll('.stp').forEach(x=>x.style.display=+x.dataset.s===n?'block':'none');document.querySelectorAll('#r_dots i').forEach((x,i)=>x.classList.toggle('on',i<n));$('#r_back').style.display=n>1?'':'none';$('#r_next').textContent=n===3?t('submit'):t('next')};
  const uh=$('#r_uh');
  $('#r_user').oninput=()=>{const r=userCheck($('#r_user').value,e.id);uh.textContent=r.msg||t('u_note');uh.className='hint'+(r.msg?(r.ok?' good':' bad'):'')};
@@ -3111,7 +3111,7 @@ Object.assign(A,{
   document.body.appendChild(o);$('#sl_c').onclick=()=>o.remove();const so=$('#sl_o');
   if(so)so.onclick=async()=>{if(!await askC(L2('تسجيل الخروج من بقية الأجهزة؟\nستحتاج كلمة المرور للدخول منها مجدداً.','Sign out other devices?\nThey will need your password again.')))return;const x=await authCall('logout-others',{},tok,me.id);o.remove();toast(x.ok?L2('تم تسجيل الخروج من '+x.closed+' جهاز','Signed out '+x.closed+' device(s)'):L2('تعذّر التنفيذ','Failed'))}}
 });
-function authLost(){try{LS.set('doc_atok_'+me.id,null)}catch(e){}try{SESS.set(null)}catch(e){}me=null;sheet=null;authView='login';render();toast(L2('تم تسجيل الخروج من هذا الجهاز','This device was signed out'))}
+function authLost(){try{LS.set('doc_atok_'+me.id,null)}catch(e){}try{SESS.set(null)}catch(e){}me=null;sheet=null;authView='login';render();toast(L2('تم تسجيل الخروج من هذا الجهاز — قد يكون الحساب فُتح من جهاز آخر','Signed out on this device — the account may have been opened on another device'))}
 /* نبض الثقة: عدّاد حقيقي للدعم المتكرر داخل الغرفة */
 var ROOMSUP={};
 {const _cl=chatLine;chatLine=function(name,color,text,box,meta){const cid=_cl.apply(this,arguments);try{const d=cid&&document.querySelector('#chat [data-cid="'+cid+'"]');if(!d||(box&&box!=='#chat'))return cid;const sid=(B&&B.id)||(W&&W.id)||'';const k=sid+'|'+lc(String((meta&&meta.h)||name));
