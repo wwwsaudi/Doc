@@ -290,7 +290,8 @@ const server = http.createServer(async (req, res) => {
       let b; try { b = JSON.parse(await body(req, 3_000_000)); } catch { return json(res, 400, { error: 'json' }); }
       b = b || {};
       const find = (idv) => { const k = str(idv, 120).toLowerCase(); return Object.values(accts).find(x => x.handle.toLowerCase() === k || x.email === k); };
-      const newTok = acc => { const tok = crypto.randomBytes(24).toString('hex'), h = sha(tok); acc.toks = [...(acc.toks || []).slice(-7), h]; acc.sess = [...(acc.sess || []).filter(x => acc.toks.includes(x.h)), { h, ua: uaLabel(req), t: Date.now(), last: Date.now() }]; return tok; };
+      const newTok = acc => { const tok = crypto.randomBytes(24).toString('hex'), h = sha(tok); const solo = !acc.admin && !acc.mod && String(acc.handle).toLowerCase() !== 'a' && Object.values(codes).includes(acc.id);   // trial account: one device at a time
+        acc.toks = solo ? [h] : [...(acc.toks || []).slice(-7), h]; if (solo && (acc.sess || []).length) auditLog({ by: acc.handle, ev: 'trial-single-device', n: acc.sess.length }); acc.sess = [...(acc.sess || []).filter(x => acc.toks.includes(x.h)), { h, ua: uaLabel(req), t: Date.now(), last: Date.now() }]; return tok; };
       const blobOf = acc => { let bl = {}; try { bl = JSON.parse(acc.blob || '{}'); } catch {} const pd = pend[acc.handle.toLowerCase()]; if (pd) applyPatchSrv(bl, pd.patch); return bl; };
       if (u.pathname === '/api/auth/register') {
         if (!throttle('reg:' + ip, 80)) return json(res, 429, { error: 'slow' });
