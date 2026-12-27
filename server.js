@@ -167,8 +167,115 @@ function page() {
   return h.includes('<head>') ? h.replace('<head>', '<head>' + inj) : inj + h;
 }
 
+/* ---------- r39: presence log, stream counters, web push ---------- */
+const TZ_OFF = 3 * 3600e3;                                   // Saudi Arabia = UTC+3, no DST
+const PRES_FILE = path.join(DATA, 'presence.json');
+let pres = { s: [], v: [] };                                 // s: sessions, v: who opened the log and when
+try { pres = JSON.parse(fs.readFileSync(PRES_FILE, 'utf8')); } catch {}
+if (!pres || !Array.isArray(pres.s)) pres = { s: [], v: [] };
+if (!Array.isArray(pres.v)) pres.v = [];
+let presT = null; const savePres = () => { clearTimeout(presT); presT = setTimeout(() => saveJson(PRES_FILE, pres), 800); };
+const PMODE = () => (process.env.DOC_MODE === 'launch' ? 'launch' : 'trial');
+const isStaffRole = a => !!a && (a.admin === true || a.alias === true);   // decided by the role flag stored on the server account, never by a fixed handle
+const HB_GAP = +process.env.DOC_HB_GAP || 75e3, presOpen = new Map();
+for (const x of pres.s) if (!x.c) presOpen.set(x.a + '|' + x.d, x);
+function presSweep(now) { let ch = 0; for (const [k, x] of presOpen) if (now - x.l > HB_GAP) { x.c = 1; x.e = x.l; presOpen.delete(k); ch = 1; } if (ch) savePres(); }
+setInterval(() => presSweep(Date.now()), Math.min(15000, Math.max(500, HB_GAP / 3)));
+function presAdd(acc, dev, s, l, extra) { const x = { i: crypto.randomBytes(5).toString('hex'), a: acc.id, h: acc.handle, d: dev, s, l, e: 0, c: 0, m: PMODE(), ...extra }; pres.s.push(x); if (pres.s.length > 300000) pres.s.splice(0, pres.s.length - 300000); return x; }
+function presOp(acc, b, now) {
+  const dev = str(b.dev, 24) || 'x', key = acc.id + '|' + dev; presSweep(now);
+  const cur = presOpen.get(key);
+  if (b.op === 'open') {
+    if (cur) { cur.c = 1; cur.e = Math.min(now, cur.l); presOpen.delete(key); }
+    const x = presAdd(acc, dev, now, now); presOpen.set(key, x); savePres(); return { ok: true, now };
+  }
+  if (b.op === 'hb') {
+    if (cur && now - cur.l <= HB_GAP) cur.l = now; else { if (cur) { cur.c = 1; cur.e = cur.l; } const x = presAdd(acc, dev, now, now); presOpen.set(key, x); }
+    savePres(); return { ok: true, now };
+  }
+  if (b.op === 'close') { if (cur) { cur.c = 1; cur.l = now; cur.e = now; presOpen.delete(key); savePres(); } return { ok: true, now }; }
+  if (b.op === 'batch') {          // offline stretches reported later: clamped to server time, bounded, de-duplicated
+    let n = 0;
+    for (const g of (Array.isArray(b.segs) ? b.segs : []).slice(0, 20)) {
+      let s = num(g && g.s), e = num(g && g.e); if (!s || !e) continue;
+      e = Math.min(e, now); s = Math.min(s, e);
+      if (e - s < 1000 || e - s > 12 * 3600e3 || now - s > 14 * 864e5) continue;
+      if (pres.s.some(x => x.a === acc.id && x.d === dev && Math.abs(x.s - s) < 2000)) continue;
+      presAdd(acc, dev, s, e, { e, c: 1, o: 1 }); n++;
+    }
+    if (n) savePres(); return { ok: true, n, now };
+  }
+  return null;
+}
+const dayKey = t => new Date(t + TZ_OFF).toISOString().slice(0, 10);
+const dayStart = t => Math.floor((t + TZ_OFF) / 864e5) * 864e5 - TZ_OFF;
+function unionMs(list, from, to) {        // total time covered by the intervals (overlaps counted once), clipped to [from, to]
+  const iv = list.map(([a, b]) => [Math.max(a, from), Math.min(b, to)]).filter(([a, b]) => b > a).sort((p, q) => p[0] - q[0]);
+  let tot = 0, cs = null, ce = null; for (const [a, b] of iv) { if (cs === null) { cs = a; ce = b; } else if (a <= ce) ce = Math.max(ce, b); else { tot += ce - cs; cs = a; ce = b; } } if (cs !== null) tot += ce - cs; return tot;
+}
+function presReport(target, from, to, now) {
+  presSweep(now);
+  const mine = pres.s.filter(x => x.a === target.id), iv = mine.map(x => [x.s, x.c ? (x.e || x.l) : x.l]);
+  const days = {}; for (const [a, b] of iv) for (let d = dayStart(a); d < b; d += 864e5) days[dayKey(d + 1)] = days[dayKey(d + 1)] || [];
+  const dayList = Object.keys(days).sort().reverse().map(k => { const st = Date.parse(k + 'T00:00:00Z') - TZ_OFF; return { d: k, ms: unionMs(iv, st, st + 864e5), n: mine.filter(x => x.s < st + 864e5 && (x.c ? (x.e || x.l) : x.l) > st).length }; });
+  const wk = dayStart(now) - ((new Date(now + TZ_OFF).getUTCDay()) * 864e5);      // week starts Sunday
+  const open = mine.filter(x => !x.c).sort((a, b) => b.l - a.l)[0], last = mine.reduce((m, x) => Math.max(m, x.l || 0), 0);
+  const rows = mine.filter(x => x.s <= to && (x.c ? (x.e || x.l) : x.l) >= from).sort((a, b) => b.s - a.s).slice(0, 400).map(x => ({ i: x.i, s: x.s, e: x.c ? (x.e || x.l) : 0, l: x.l, ms: Math.max(0, (x.c ? (x.e || x.l) : x.l) - x.s), m: x.m, o: x.o ? 1 : 0, d: x.d.slice(0, 6) }));
+  return { h: target.handle, now, online: !!(open && now - open.l <= HB_GAP), last, mode: PMODE(),
+    totals: { today: unionMs(iv, dayStart(now), now), week: unionMs(iv, wk, now), all: unionMs(iv, 0, now), range: unionMs(iv, from, to) },
+    days: dayList.slice(0, 120), sessions: rows, views: pres.v.filter(v => v.tg === target.id).slice(-10).reverse().map(v => ({ by: v.by, t: v.t })) };
+}
+
+const SX = new Map(), sxHost = new Map();                     // per-stream counters: new adds, waiting cast requests
+const sxSnap = (sid, st, extra) => JSON.stringify({ t: 'sxc', sid, adds: st.adds.size, q: st.q.length, ...extra });
+setInterval(() => { const cut = Date.now() - 12 * 3600e3; for (const [sid, st] of SX) if (st.t < cut) { SX.delete(sid); if (sxHost.get(st.host) === sid) sxHost.delete(st.host); } }, 600000);
+function sxOp(m, h) {
+  const op = str(m.op, 8), sid = str(m.sid, 40);
+  if (op === 'start' && sid && h) { const old = sxHost.get(h); if (old && old !== sid) SX.delete(old); const st = { host: h, adds: new Set(), pre: new Set(), q: [], t: Date.now() }; SX.set(sid, st); sxHost.set(h, sid); broadcast(sxSnap(sid, st), null); return; }
+  if (op === 'end') { const st = SX.get(sid); if (st && st.host === h) { broadcast(sxSnap(sid, { adds: new Set(), q: [] }, { end: 1 }), null); SX.delete(sid); if (sxHost.get(h) === sid) sxHost.delete(h); } return; }
+  if (op === 'view') { const st = SX.get(sid); if (st && h && m.pre && !st.adds.has(h) && st.pre.size < 200000) st.pre.add(h); return; }
+  if (op === 'follow') {
+    const to = str(m.to, 16).toLowerCase(), s2 = sxHost.get(to), st = s2 && SX.get(s2); if (!st || !h || h === to) return;
+    const before = st.adds.size;
+    if (m.on) { if (!st.pre.has(h) && st.adds.size < 200000) st.adds.add(h); } else if (st.adds.has(h)) st.adds.delete(h); else st.pre.add(h);
+    if (st.adds.size !== before) broadcast(sxSnap(s2, st), null); return;
+  }
+  if (op === 'qset') { const st = SX.get(sid); if (!st || st.host !== h) return; const seen = new Set(); st.q = (Array.isArray(m.list) ? m.list : []).slice(0, 60).map(x => ({ h: str(x && x.h, 20).toLowerCase(), n: str(x && x.n, 40) })).filter(x => x.h && !seen.has(x.h) && seen.add(x.h)); broadcast(sxSnap(sid, st), null); }
+}
+
+const VAPID_FILE = path.join(DATA, 'vapid.json'); let vapid = null;
+try { vapid = JSON.parse(fs.readFileSync(VAPID_FILE, 'utf8')); } catch {}
+if (!vapid) { const kp = crypto.generateKeyPairSync('ec', { namedCurve: 'prime256v1' }), jw = kp.publicKey.export({ format: 'jwk' }); vapid = { priv: kp.privateKey.export({ format: 'pem', type: 'pkcs8' }), pub: Buffer.concat([Buffer.from([4]), Buffer.from(jw.x, 'base64url'), Buffer.from(jw.y, 'base64url')]).toString('base64url') }; try { fs.writeFileSync(VAPID_FILE, JSON.stringify(vapid), { mode: 0o600 }); } catch {} }
+const b64u = b => Buffer.from(b).toString('base64url');
+function vapidAuth(endpoint) {
+  const h = b64u(JSON.stringify({ typ: 'JWT', alg: 'ES256' })), p = b64u(JSON.stringify({ aud: new URL(endpoint).origin, exp: Math.floor(Date.now() / 1e3) + 12 * 3600, sub: process.env.VAPID_SUBJECT || 'https://doc-0owy.onrender.com' }));
+  const sig = crypto.sign('sha256', Buffer.from(h + '.' + p), { key: crypto.createPrivateKey(vapid.priv), dsaEncoding: 'ieee-p1363' });
+  return 'vapid t=' + h + '.' + p + '.' + b64u(sig) + ', k=' + vapid.pub;
+}
+function encryptPush(sub, payload) {                                        // RFC 8291 (aes128gcm)
+  const ua = Buffer.from(sub.keys.p256dh, 'base64url'), auth = Buffer.from(sub.keys.auth, 'base64url'), ec = crypto.createECDH('prime256v1'); ec.generateKeys();
+  const asPub = ec.getPublicKey(), ikm = Buffer.from(crypto.hkdfSync('sha256', ec.computeSecret(ua), auth, Buffer.concat([Buffer.from('WebPush: info\0'), ua, asPub]), 32)), salt = crypto.randomBytes(16);
+  const cek = Buffer.from(crypto.hkdfSync('sha256', ikm, salt, Buffer.from('Content-Encoding: aes128gcm\0'), 16)), nonce = Buffer.from(crypto.hkdfSync('sha256', ikm, salt, Buffer.from('Content-Encoding: nonce\0'), 12));
+  const ci = crypto.createCipheriv('aes-128-gcm', cek, nonce), ct = Buffer.concat([ci.update(Buffer.concat([Buffer.from(payload), Buffer.from([2])])), ci.final(), ci.getAuthTag()]);
+  const hd = Buffer.alloc(21); salt.copy(hd, 0); hd.writeUInt32BE(4096, 16); hd[20] = 65; return Buffer.concat([hd, asPub, ct]);
+}
+async function notifyPush(acc, msg) {
+  const subs = acc.push || [], payload = JSON.stringify({ ...msg, badge: acc.unread || 0 });
+  for (const sub of subs.slice()) {
+    try {
+      const r = await fetch(sub.endpoint, { method: 'POST', headers: { 'content-encoding': 'aes128gcm', 'content-type': 'application/octet-stream', ttl: '86400', urgency: 'high', authorization: vapidAuth(sub.endpoint) }, body: encryptPush(sub, payload), signal: AbortSignal.timeout(10000) });
+      if (r.status === 404 || r.status === 410) { acc.push = (acc.push || []).filter(x => x.endpoint !== sub.endpoint); persistAcc(); }
+    } catch {}
+  }
+}
+const PUSH_TXT = { dm: ['✉', 'رسالة جديدة'], dmreq: ['✉', 'طلب مراسلة'], dmacc: ['✉', 'تم قبول طلب المراسلة'], sgift: ['🎁', 'وصلتك هدية'], visit: ['👤', 'زيارة لملفك'], follow: ['➕', 'متابع جديد'] };
+function pushUnread(acc, m) {              // recipient has no open app: count it on the server and push the number to the app icon
+  const tx = PUSH_TXT[m.t]; if (!tx) return;
+  acc.unread = Math.min(9999, (acc.unread || 0) + 1); persistAcc();
+  notifyPush(acc, { title: 'Doc', body: tx[0] + ' ' + tx[1] + (m.t === 'dm' && m.fromName ? ' — ' + str(m.fromName, 30) : ''), tag: 'doc-' + m.t });
+}
 const STATIC = {};
-for (const [f, t] of Object.entries({ 'favicon.ico': 'image/x-icon', 'favicon-16.png': 'image/png', 'favicon-32.png': 'image/png', 'favicon-48.png': 'image/png', 'apple-touch-icon.png': 'image/png', 'icon-192.png': 'image/png', 'icon-512.png': 'image/png', 'icon-1024.png': 'image/png', 'icon.svg': 'image/svg+xml', 'icon-maskable.svg': 'image/svg+xml', 'logo.svg': 'image/svg+xml', 'logo-source.svg': 'image/svg+xml', 'logo-dark.svg': 'image/svg+xml', 'logo.png': 'image/png', 'watermark.svg': 'image/svg+xml', 'watermark.png': 'image/png', 'manifest.webmanifest': 'application/manifest+json' })) STATIC['/' + f] = t;
+for (const [f, t] of Object.entries({ 'favicon.ico': 'image/x-icon', 'favicon-16.png': 'image/png', 'favicon-32.png': 'image/png', 'favicon-48.png': 'image/png', 'apple-touch-icon.png': 'image/png', 'icon-192.png': 'image/png', 'icon-512.png': 'image/png', 'icon-1024.png': 'image/png', 'icon.svg': 'image/svg+xml', 'icon-maskable.svg': 'image/svg+xml', 'logo.svg': 'image/svg+xml', 'logo-source.svg': 'image/svg+xml', 'logo-dark.svg': 'image/svg+xml', 'logo.png': 'image/png', 'watermark.svg': 'image/svg+xml', 'watermark.png': 'image/png', 'manifest.webmanifest': 'application/manifest+json', 'sw.js': 'text/javascript; charset=utf-8' })) STATIC['/' + f] = t;
 const server = http.createServer(async (req, res) => {
   const u = new URL(req.url, 'http://x');
   try {
@@ -178,7 +285,7 @@ const server = http.createServer(async (req, res) => {
     }
     if (req.method === 'GET' && STATIC[u.pathname]) {          // logo / icon files (fixed whitelist, nothing else is served)
       try { const f = fs.readFileSync(path.join(__dirname, 'public', u.pathname.slice(1)));
-        res.writeHead(200, { 'content-type': STATIC[u.pathname], 'cache-control': 'public, max-age=3600' }); return res.end(f); }
+        res.writeHead(200, { 'content-type': STATIC[u.pathname], 'cache-control': u.pathname === '/sw.js' ? 'no-cache' : 'public, max-age=3600', ...(u.pathname === '/sw.js' ? { 'service-worker-allowed': '/' } : {}) }); return res.end(f); }
       catch { res.writeHead(404); return res.end(); }
     }
     if (req.method === 'GET' && u.pathname === '/api/world') {
@@ -215,6 +322,10 @@ const server = http.createServer(async (req, res) => {
         const who = authOf(req); m.h = ''; delete m.vby;
         auditLog({ a: 'anon-support', by: who ? who.handle : '(unauthenticated)', sid: str(m.sid, 40), usd: +m.usd || 0 });
       }
+      if (m.t === 'sxev') {                   // stream counters (new adds / waiting cast requests): identity comes from the verified connection
+        const hh = c.h || str(m.h, 16).toLowerCase(); sxOp(m, hh); res.writeHead(204); return res.end();
+      }
+      if (m.t === 'follow' && m.on && m.to) { const to = str(m.to, 16).toLowerCase(); if (![...clients.values()].some(cl => cl.h === to)) { const ta = Object.values(accts).find(x => x.handle.toLowerCase() === to); if (ta) pushUnread(ta, m); } }
       if (m.t === 'srv-id') {
         { const hh = str(m.h, 16).toLowerCase(), owner = Object.values(accts).find(x => x.handle.toLowerCase() === hh), who = authOf(req);
           // a handle that belongs to a server account can only be claimed by that account (or the admin acting as the alias @A)
@@ -259,6 +370,7 @@ const server = http.createServer(async (req, res) => {
       if (m.t === 'dm' || m.t === 'dmreq' || m.t === 'dmacc' || m.t === 'sgift' || m.t === 'visit') {          // private: only to the addressee (stored when offline)
         const to = str(m.to, 16).toLowerCase(), raw2 = JSON.stringify(m); let got = 0;
         for (const [k, cl] of clients) if (k !== cid && cl.h && cl.h === to) { try { send(cl.res, raw2); got++; } catch { clients.delete(k); } }
+        if (!got && to) { const ta = Object.values(accts).find(x => x.handle.toLowerCase() === to); if (ta) pushUnread(ta, m); }
         if (!got && to && raw2.length < 6000) { const q = (mail[to] = mail[to] || []); q.push({ t: Date.now(), raw: raw2 }); if (q.length > 120) q.splice(0, q.length - 120); saveMail(); }
         res.writeHead(204); return res.end();
       }
@@ -266,6 +378,8 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(204); return res.end();
     }
     if (req.method === 'GET' && u.pathname === '/api/ver') return json(res, 200, { v: appVer() });
+    if (req.method === 'GET' && u.pathname === '/api/push/key') return json(res, 200, { key: vapid.pub });
+    if (req.method === 'GET' && u.pathname === '/api/sx') { const st = SX.get(str(u.searchParams.get('sid'), 40)); return json(res, 200, st ? { adds: st.adds.size, q: st.q.length } : { adds: 0, q: 0 }); }
     if (req.method === 'GET' && u.pathname === '/api/dir') {
       return json(res, 200, { list: Object.values(dir).map(r => ({ ...r.pub })), deleted: Object.values(tomb) });
     }
@@ -402,11 +516,38 @@ const server = http.createServer(async (req, res) => {
         auditLog({ by: acc.handle, ev: 'kyc-ok', mode: KYC_MODE });
         return json(res, 200, { ok: true, mode: KYC_MODE });
       }
+      if (['/api/auth/pres', '/api/auth/presq', '/api/auth/push', '/api/auth/unread'].includes(u.pathname)) {
+        const acc = authOf(req); if (!acc) return json(res, 401, { error: 'auth' });
+        const now = Date.now();
+        if (u.pathname === '/api/auth/pres') {
+          if (!throttle('pres:' + acc.id, 60 * 8)) return json(res, 429, { error: 'slow' });
+          const r = presOp(acc, b || {}, now); return r ? json(res, 200, r) : json(res, 400, { error: 'op' });
+        }
+        if (u.pathname === '/api/auth/presq') {            // only accounts holding the admin/alias role flag; every opening is logged with who and when
+          if (!isStaffRole(acc)) { auditLog({ by: acc.handle, ev: 'pres-denied' }); return json(res, 403, { error: 'forbidden' }); }
+          const hh = str(u.searchParams.get('h'), 16).toLowerCase(), tg = Object.values(accts).find(x => x.handle.toLowerCase() === hh);
+          if (!tg) return json(res, 404, { error: 'nouser' });
+          const from = num(u.searchParams.get('from')) || dayStart(now), to = num(u.searchParams.get('to')) || now;
+          pres.v.push({ by: acc.handle, tg: tg.id, t: now }); if (pres.v.length > 5000) pres.v.splice(0, pres.v.length - 5000); savePres(); auditLog({ by: acc.handle, ev: 'pres-view', to: tg.handle });
+          return json(res, 200, presReport(tg, from, to, now));
+        }
+        if (u.pathname === '/api/auth/push') {
+          if (b && b.off) { acc.push = (acc.push || []).filter(x => x.endpoint !== str(b.endpoint, 600)); persistAcc(); return json(res, 200, { ok: true }); }
+          const sb = b && b.sub, ep = str(sb && sb.endpoint, 600), k = sb && sb.keys;
+          if (!(/^https:\/\//.test(ep) || (process.env.DOC_PUSH_TEST === '1' && /^http:\/\/127\.0\.0\.1:\d+\//.test(ep))) || !k || typeof k.p256dh !== 'string' || typeof k.auth !== 'string' || Buffer.from(k.p256dh, 'base64url').length !== 65) return json(res, 400, { error: 'sub' });
+          acc.push = [...(acc.push || []).filter(x => x.endpoint !== ep), { endpoint: ep, keys: { p256dh: str(k.p256dh, 120), auth: str(k.auth, 40) }, t: now }].slice(-5); persistAcc(); return json(res, 200, { ok: true, unread: acc.unread || 0 });
+        }
+        if (u.pathname === '/api/auth/unread') {
+          const n = Math.max(0, Math.min(9999, Math.floor(num(b && b.n)))); acc.unread = n; persistAcc();
+          const raw = JSON.stringify({ t: 'badge', h: acc.handle.toLowerCase(), n }); for (const [k, cl] of clients) if (cl.h === acc.handle.toLowerCase()) { try { send(cl.res, raw); } catch { clients.delete(k); } }
+          return json(res, 200, { ok: true, n });
+        }
+      }
       if (['/api/auth/sessions', '/api/auth/logout-others', '/api/auth/logout', '/api/auth/ping'].includes(u.pathname)) {
         const acc = authOf(req); if (!acc) return json(res, 401, { error: 'auth' });
         const cur = sha(str(req.headers['x-auth'], 80));
         if (u.pathname === '/api/auth/ping') return json(res, 200, { ok: true });
-        if (u.pathname === '/api/auth/logout') { acc.toks = (acc.toks || []).filter(x => x !== cur); acc.sess = (acc.sess || []).filter(x => x.h !== cur); persistAcc(); auditLog({ by: acc.handle, ev: 'logout' }); return json(res, 200, { ok: true }); }
+        if (u.pathname === '/api/auth/logout') { { const dv = str(req.headers['x-dev'], 24); for (const [kk, x] of presOpen) if (kk === acc.id + '|' + dv) { x.c = 1; x.e = Date.now(); x.l = x.e; presOpen.delete(kk); } savePres(); } acc.toks = (acc.toks || []).filter(x => x !== cur); acc.sess = (acc.sess || []).filter(x => x.h !== cur); persistAcc(); auditLog({ by: acc.handle, ev: 'logout' }); return json(res, 200, { ok: true }); }
         if (u.pathname === '/api/auth/logout-others') { const n = (acc.toks || []).length - 1; acc.toks = [cur]; acc.sess = (acc.sess || []).filter(x => x.h === cur); persistAcc(); auditLog({ by: acc.handle, ev: 'logout-others', n }); return json(res, 200, { ok: true, closed: Math.max(0, n) }); }
         return json(res, 200, { ok: true, sessions: (acc.sess || []).map(x => ({ id: x.h.slice(0, 10), ua: x.ua, t: x.t, last: x.last, current: x.h === cur })).sort((a, b) => b.last - a.last) });
       }
