@@ -497,7 +497,7 @@ html[data-theme=light] .pname .bcb,html[data-theme=light] .meta .bcb{background:
 <div id="app"></div>
 <div id="ov"></div>
 <script>/* boot diagnostics: if the app fails to start, show why instead of a blank screen */
-(function(){var n=0;function show(m){try{if(document.getElementById('bootdiag'))return;if(document.getElementById('app')&&document.getElementById('app').children.length>0)return;var d=document.createElement('pre');d.id='bootdiag';d.style.cssText='position:fixed;inset:0;margin:0;padding:24px 16px;background:#0b0c10;color:#ff8a80;font:12px/1.6 monospace;white-space:pre-wrap;z-index:2147483647;overflow:auto';d.textContent='Doc — startup error\n\n'+m+'\n\nBuild r40b — send a screenshot of this screen';document.body.appendChild(d)}catch(e){}}
+(function(){var n=0;function show(m){try{if(document.getElementById('bootdiag'))return;if(document.getElementById('app')&&document.getElementById('app').children.length>0)return;var d=document.createElement('pre');d.id='bootdiag';d.style.cssText='position:fixed;inset:0;margin:0;padding:24px 16px;background:#0b0c10;color:#ff8a80;font:12px/1.6 monospace;white-space:pre-wrap;z-index:2147483647;overflow:auto';d.textContent='Doc — startup error\n\n'+m+'\n\nBuild r40c — send a screenshot of this screen';document.body.appendChild(d)}catch(e){}}
 window.addEventListener('error',function(e){n++;setTimeout(function(){show((e.message||'error')+'\n'+(e.filename||'').split('/').pop()+':'+(e.lineno||'')+':'+(e.colno||''))},1500)});
 window.addEventListener('unhandledrejection',function(e){setTimeout(function(){show('promise: '+(e.reason&&e.reason.message||e.reason))},1500)})})();</script>
 <script>
@@ -2151,7 +2151,7 @@ function wsheet2(html){let d=$('#ws3');if(!d){d=document.createElement('div');d.
 
 /* ================= بطاقة المكان ================= */
 function pcTheme(h){return h>=5&&h<8?['#ff9a6b','#6a4c93','🌅',L2('فجر','Dawn')]:h>=8&&h<16?['#4aa3ff','#1d3b7a','☀️',L2('نهار','Day')]:h>=16&&h<19?['#ff7b54','#51306b','🌇',L2('غروب','Sunset')]:['#2a2d6e','#0b0d20','🌙',L2('ليل','Night')]}
-const VER_D='M12 2.5 14.6 4l3 .2 1.2 2.7 2.2 2-.9 2.9.9 2.9-2.2 2-1.2 2.7-3 .2L12 21.5 9.4 20l-3-.2-1.2-2.7-2.2-2 .9-2.9-.9-2.9 2.2-2 1.2-2.7 3-.2z',VER_C='m8.6 12.2 2.3 2.3 4.5-4.7';
+var VER_D='M12 2.5 14.6 4l3 .2 1.2 2.7 2.2 2-.9 2.9.9 2.9-2.2 2-1.2 2.7-3 .2L12 21.5 9.4 20l-3-.2-1.2-2.7-2.2-2 .9-2.9-.9-2.9 2.2-2 1.2-2.7 3-.2z',VER_C='m8.6 12.2 2.3 2.3 4.5-4.7';
 function drawVerBadge(x,txt,tx,ty){try{const w=x.measureText(txt).width,sz=34,rtl=x.direction==='rtl'||(x.direction==='inherit'&&getComputedStyle(x.canvas).direction==='rtl'),bx=rtl?tx-w-sz-10:tx+w+10,by=ty-sz+4;x.save();x.translate(bx,by);x.scale(sz/24,sz/24);x.strokeStyle='#B497E8';x.lineWidth=1.7;x.lineCap='round';x.lineJoin='round';x.stroke(new Path2D(VER_D));x.stroke(new Path2D(VER_C));x.restore()}catch(e){}}
 function makePlaceCard(sum,handle,isVer){
  const W0=600,H0=800,c=document.createElement('canvas');c.width=W0;c.height=H0;const x=c.getContext('2d'),th=pcTheme(sum.startHour);
@@ -2774,7 +2774,7 @@ function sgCheck(h){h=String(h||'').trim();if(!h)return{ok:false,empty:true};con
 async function sgCheckA(h){h=String(h||'').trim().replace(/^@+/,'');let r=sgCheck(h);if(!r.ok&&!r.empty&&window.DOC_SERVER&&!findAcct(h)){try{const j=await(await fetch('/api/dir',{cache:'no-store'})).json();RDIR=(j.list||[]).map(x=>({...x,status:'active'}));LS.set('doc_dir',RDIR)}catch(e){}r=sgCheck(h)}return r}
 var sgT=null;
 
-var BUILD='r40b';
+var BUILD='r40c';
 try{if(sessionStorage.getItem('doc_upd')||localStorage.getItem('doc_upd')){sessionStorage.removeItem('doc_upd');localStorage.removeItem('doc_upd');setTimeout(()=>toast('✅ '+L2('تم التحديث','Updated')+' · '+BUILD),1000)}}catch(e){}
 var USEC={ban:0,susp:0,del:0,act:1};
 const DIRF=()=>db.get('dirflags',{});
@@ -4349,12 +4349,12 @@ A.chpwadm=()=>staffPw('admin');A.chpwal=()=>staffPw('alias');
 
 
 /* ===== r40: top bar in two lines, hand with server counter, completed-stream counter, verification badge ===== */
-const VERB=CROWN.replace('width="17" height="17"','width="16" height="16"');
-const BCN={};const BCIC='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg>';
-function bcb(h){h=String(h||'').toLowerCase();const n=BCN[h];return `<button type="button" class="bcb" data-a="bcinfo" data-bh="${esc(h)}" ${n==null?'hidden':''}>${BCIC}<i>${n==null?'':nf(n)}</i></button>`}
+var VERB=CROWN.replace('width="17" height="17"','width="16" height="16"');
+var BCN={};var BCIC='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg>';
+function bcb(h){if(typeof BCIC==='undefined'||!BCN)return '';h=String(h||'').toLowerCase();const n=BCN[h];return `<button type="button" class="bcb" data-a="bcinfo" data-bh="${esc(h)}" ${n==null?'hidden':''}>${BCIC}<i>${n==null?'':nf(n)}</i></button>`}
 function bcSet(h,n){h=String(h||'').toLowerCase();if(!h||typeof n!=='number')return;BCN[h]=n;bcPaint()}
 function bcPaint(){document.querySelectorAll('.bcb[data-bh]').forEach(e=>{const n=BCN[e.dataset.bh];if(n==null){e.hidden=true;return}const i=e.querySelector('i'),t=nf(n);if(i.textContent!==t)i.textContent=t;e.hidden=false})}
-const BCQ={};function bcWant(h){h=String(h||'').toLowerCase();if(!h||!window.DOC_SERVER)return;if(BCQ[h]&&Date.now()-BCQ[h]<20000)return;BCQ[h]=Date.now();fetch('/api/bc?h='+encodeURIComponent(h)).then(r=>r.json()).then(j=>{if(j&&typeof j.n==='number')bcSet(h,j.n)}).catch(()=>{})}
+var BCQ={};function bcWant(h){h=String(h||'').toLowerCase();if(!h||!window.DOC_SERVER)return;if(BCQ[h]&&Date.now()-BCQ[h]<20000)return;BCQ[h]=Date.now();fetch('/api/bc?h='+encodeURIComponent(h)).then(r=>r.json()).then(j=>{if(j&&typeof j.n==='number')bcSet(h,j.n)}).catch(()=>{})}
 A.bcinfo=()=>{let p=$('#bcpop');if(p)p.remove();p=document.createElement('div');p.id='bcpop';p.textContent=L2('عدد البثوث اللي كملت 15 دقيقة','Streams that completed 15 minutes');document.body.appendChild(p);setTimeout(()=>{try{p.remove()}catch(e){}},3200)};
 if(bc)bc.addEventListener('message',e=>{const m=e.data;if(!m)return;
  if(m.t==='bcn'&&m.h)bcSet(m.h,m.n);
@@ -4367,7 +4367,7 @@ function sxMount(){if(!ov||!ov.classList.contains('show'))return;const top=$('.t
  const add=document.createElement('span');add.className='pill sxp';add.id='sxadd';add.title=L2('الإضافات الجديدة أثناء هذا البث','New adds during this stream');
  add.innerHTML='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M19 6.5v7M15.5 10h7"/></svg><i>0</i>';
  top.appendChild(add)}
-const HANDSVG='<svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1V4a1.5 1.5 0 0 1 3 0v6m0-3.5a1.5 1.5 0 0 1 3 0V14c0 4-2.5 7-6 7-2.6 0-4.2-1.4-5.4-3.6L3.6 14a1.6 1.6 0 0 1 2.7-1.6L8 14.5"/></svg>';
+var HANDSVG='<svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1V4a1.5 1.5 0 0 1 3 0v6m0-3.5a1.5 1.5 0 0 1 3 0V14c0 4-2.5 7-6 7-2.6 0-4.2-1.4-5.4-3.6L3.6 14a1.6 1.6 0 0 1 2.7-1.6L8 14.5"/></svg>';
 function handFix(){if(!ov||!ov.classList.contains('show'))return;
  const hb=$('.tbar [data-a=gsheet0]',ov)||$('[data-a=wguestreq]',ov);if(!hb)return;
  if(!hb.querySelector('#sxq')){hb.classList.add('handb');hb.innerHTML=HANDSVG+'<span id="sxq" class="hnd"><i>0</i></span>';hb.title=L2('طلبات الانضمام للقست','Cast join requests')}
