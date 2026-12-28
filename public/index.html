@@ -465,6 +465,32 @@ html:not([data-theme=light]) #entch .entbox .btn.sec{background:var(--card);colo
 @keyframes sxpulse{0%{transform:scale(1)}35%{transform:scale(1.22);box-shadow:0 0 0 4px rgba(255,255,255,.28)}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,255,255,0)}}
 button.sxp{font:inherit;color:inherit;cursor:pointer}
 
+#ov .top.t40{display:flex;flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:6px;padding:calc(10px + env(safe-area-inset-top)) 10px 16px!important}
+#ov .t40r1{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;width:100%}
+#ov .t40r1 .rA{display:flex;align-items:center;gap:6px;justify-self:start;min-width:0}
+#ov .t40r1 .rC{justify-self:center;display:flex}
+#ov .t40r1 .rL{justify-self:end;display:flex}
+#ov .t40sh{position:static!important;width:34px!important;height:34px!important;flex:0 0 34px!important;border-radius:50%;background:rgba(255,255,255,.16)!important;display:flex;align-items:center;justify-content:center;padding:0!important;font-size:0}
+#ov .t40x{position:static!important;width:34px!important;height:34px!important;flex:0 0 34px!important;border-radius:50%;background:rgba(255,255,255,.18)!important;display:flex;align-items:center;justify-content:center;padding:0!important;color:#fff;margin:0}
+#ov .t40end{position:static!important;margin:0!important;height:34px;width:auto!important;padding:0 16px!important;border-radius:17px;background:#ff3b5c!important;color:#fff;font-size:13px;font-weight:700}
+#ov .t40r2{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
+#ov .t40who{flex:1 1 0;min-width:0;display:flex;gap:6px;align-items:center}
+#ov .t40who b{display:flex;align-items:center;gap:4px;font-size:13px;white-space:nowrap;overflow:hidden}
+#ov .t40who small{display:none}
+#ov .t40cap{display:inline-flex;align-items:center;gap:12px;background:rgba(0,0,0,.45);border-radius:999px;padding:5px 12px;flex:0 0 auto}
+#ov .t40cap .pill{background:none!important;padding:0!important;border:0;font-size:12.5px;display:inline-flex;gap:4px;align-items:center}
+#ov .t40r3{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#ov .t40r3 .pill,#ov .t40r3 #hnet,#ov .t40nm{background:rgba(0,0,0,.45)!important;border-radius:999px;padding:3px 9px!important;font-size:12px;height:auto!important;width:auto!important;flex:0 0 auto!important;display:inline-flex;align-items:center;gap:5px}
+#ov .t40nm b{font-size:12.5px}
+.vbd{display:inline-flex;vertical-align:middle}.vbd svg{width:16px;height:16px}
+.bcb{display:inline-flex;align-items:center;gap:3px;background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:1px 7px;font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums}.bcb[hidden]{display:none}.bcb i{font-style:normal}
+html[data-theme=light] .pname .bcb,html[data-theme=light] .meta .bcb{background:rgba(0,0,0,.08);color:#1C1C1E}
+#bcpop{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom));background:rgba(20,20,24,.94);color:#fff;padding:9px 14px;border-radius:12px;font-size:13px;z-index:99999;box-shadow:0 6px 24px #0008}
+.handb{position:relative}
+.hnd{position:absolute;bottom:-3px;inset-inline-end:-3px;min-width:19px;height:19px;border-radius:10px;background:rgba(20,20,24,.92);border:1.5px solid rgba(255,255,255,.55);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 4px;font-variant-numeric:tabular-nums;line-height:1}
+.hnd i{font-style:normal}.hnd.hot{background:#ff3b5c;border-color:#fff}
+.hnd.pulse{animation:sxpulse .6s ease}
+#ov .t40r1 .rC{gap:6px;align-items:center}#ov .t40mini{position:static!important;width:30px!important;height:30px!important;flex:0 0 30px!important;border-radius:50%;background:rgba(255,255,255,.16)!important;display:flex;align-items:center;justify-content:center;padding:0!important}
 </style>
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="dgl"><stop offset="0" stop-color="#FF3B30" stop-opacity=".95"/><stop offset=".55" stop-color="#FF3B30" stop-opacity=".45"/><stop offset="1" stop-color="#FF3B30" stop-opacity="0"/></radialGradient><g id="dl"><path fill="currentColor" fill-rule="evenodd" d="M263.0 272.0L173.0 272.0L164.0 269.1L159.8 266.0L156.0 261.8L152.6 255.0L151.6 248.0L151.5 127.0L152.6 120.0L156.0 115.4L161.0 112.9L182.0 112.5L188.0 112.7L191.0 113.7L195.0 116.5L197.2 120.0L198.2 125.0L198.2 222.0L198.9 229.0L262.0 229.4L272.0 228.5L282.0 226.2L291.0 223.0L300.0 218.6L308.0 213.1L315.0 207.0L321.2 200.0L327.3 191.0L331.3 183.0L335.1 172.0L337.2 162.0L338.2 153.0L338.2 143.0L337.1 134.0L334.2 122.0L331.2 114.0L323.1 100.0L312.0 87.6L300.0 78.9L284.0 71.7L272.0 68.9L262.0 67.9L181.0 67.8L174.0 66.5L169.0 64.4L164.0 61.3L159.4 57.0L155.8 52.0L152.9 45.0L151.7 39.0L151.8 32.0L153.8 28.0L157.0 25.7L166.0 25.2L265.0 25.3L285.0 27.6L302.0 32.0L314.0 36.7L326.0 42.9L336.0 49.5L345.0 56.9L354.1 66.0L362.2 76.0L369.2 87.0L375.1 99.0L380.2 113.0L383.3 127.0L385.0 143.0L384.8 157.0L382.4 174.0L379.0 187.0L373.1 202.0L366.5 214.0L358.0 226.0L348.9 236.0L336.0 247.1L325.0 254.4L309.0 262.3L295.0 267.2L281.0 270.3L263.0 272.0ZM474.0 273.1L461.0 274.0L447.0 272.3L437.0 269.1L426.0 263.2L417.1 256.0L410.4 248.0L403.9 236.0L400.6 225.0L399.4 213.0L400.6 200.0L403.8 189.0L409.7 178.0L417.1 169.0L426.0 161.5L437.0 155.7L450.0 151.8L462.0 150.7L475.0 151.7L489.0 155.9L500.0 161.9L509.0 169.3L516.0 178.0L522.2 190.0L525.3 201.0L526.3 213.0L525.1 225.0L521.3 237.0L515.1 248.0L508.0 256.3L498.0 264.1L488.0 269.3L474.0 273.1ZM648.0 272.0L597.0 272.2L585.0 270.4L575.2 267.0L567.0 262.6L560.0 257.1L553.4 250.0L547.0 240.0L542.8 229.0L540.8 215.0L541.6 202.0L544.7 190.0L549.7 180.0L556.0 171.4L564.0 164.0L576.0 157.0L590.0 152.7L604.0 151.7L644.0 151.8L649.0 152.4L649.6 161.0L648.4 167.0L645.0 172.0L639.0 176.2L633.0 177.5L597.0 177.7L589.0 179.8L581.2 184.0L575.8 189.0L571.8 195.0L568.7 203.0L567.7 212.0L568.8 222.0L572.6 231.0L578.4 238.0L586.0 243.2L592.0 245.3L598.0 246.2L636.0 246.5L643.0 249.5L647.3 254.0L649.4 259.0L649.6 270.0L648.0 272.0ZM467.5 249.0L475.0 247.4L480.0 245.0L487.0 240.0L491.7 235.0L495.5 229.0L498.0 222.0L499.1 215.0L499.0 209.0L498.2 204.0L495.4 196.0L491.0 189.2L485.9 184.0L480.0 180.0L474.0 177.5L466.0 175.9L459.0 176.0L452.0 177.4L446.0 179.9L439.0 184.8L434.0 190.1L429.9 197.0L427.8 203.0L426.7 210.0L426.9 217.0L428.6 225.0L431.4 231.0L435.6 237.0L441.0 242.0L448.0 246.2L454.0 248.3L461.0 249.2L467.5 249.0Z"/><circle cx="81" cy="170" r="46" fill="url(#dgl)"><animate attributeName="r" values="40;58;40" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="1.5s" repeatCount="indefinite"/><animate attributeName="opacity" values=".55;.95;.55" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="1.5s" repeatCount="indefinite"/></circle><circle cx="81" cy="170" r="25.5" fill="#E5302B"/></g></defs></svg>
@@ -525,7 +551,7 @@ start:'ابدأ',tt:'أدوات التجربة (محاكاة الإدارة)',tt
 r1:'بيانات غير صحيحة',r2:'بيانات مكررة',r3:'اسم أو يوزر مخالف',r4:'عمر غير مطابق للشروط',
 edit:'تعديل',bio:'نبذة',bio_ph:'اكتب نبذة (150 حرفاً كحد أقصى)',nobio:'لا توجد نبذة بعد',joined:'منضم منذ',followers:'متابِعون',following:'أتابع',hearts:'قلوب',broadcasts:'بثوث',replays:'إعادات',hidden:'مخفي',
 restricted:'حسابك الجديد محدود لأول 24 ساعة (مثل الرسائل الخاصة). ينتهي بعد:',settings:'الخصوصية والإعدادات',s_priv:'حساب خاص',s_hb:'إخفاء تاريخ ميلادي (يبقى الاحتفال بيوم الميلاد)',s_hfol:'إخفاء قائمة المتابِعين',s_hfng:'إخفاء قائمة من أتابع',s_hls:'إخفاء آخر ظهور',
-language:'اللغة',v_title:'التوثيق (التاج البنفسجي)',v_none:'اطلب توثيق حسابك وتقرر الإدارة: مدفوع أو مجاني أو رفض.',v_req:'طلب التوثيق',v_wait:'طلبك قيد المراجعة لدى الإدارة.',v_pay:'تمت الموافقة على التوثيق بمبلغ {a}. ادفع لتفعيله فوراً (محاكاة).',v_paybtn:'دفع وتفعيل',v_ok:'حسابك موثّق ✓',v_rej:'لم تتم الموافقة على التوثيق. السبب: {r}',v_again:'طلب جديد',
+language:'اللغة',v_title:'التوثيق (شارة التوثيق)',v_none:'اطلب توثيق حسابك وتقرر الإدارة: مدفوع أو مجاني أو رفض.',v_req:'طلب التوثيق',v_wait:'طلبك قيد المراجعة لدى الإدارة.',v_pay:'تمت الموافقة على التوثيق بمبلغ {a}. ادفع لتفعيله فوراً (محاكاة).',v_paybtn:'دفع وتفعيل',v_ok:'حسابك موثّق ✓',v_rej:'لم تتم الموافقة على التوثيق. السبب: {r}',v_again:'طلب جديد',
 t_ok_free:'توثيق مجاني',t_ok_paid:'توثيق مدفوع بمبلغ',t_rej:'رفض التوثيق',
 change_img:'تغيير الصورة',change_cover:'تغيير الغلاف',reset:'إعادة ضبط التطبيق',reset_q:'سيتم مسح كل الحسابات والبيانات المحلية. متابعة؟',followed:'من أتابعهم',nofol:'لم تتابع أحداً بعد',unf:'إلغاء',live_now:'مباشر الآن',
 gh:'جنس',bd_icon:'ميلاد',min:'د',sec:'ث',h:'س'};
@@ -546,7 +572,7 @@ start:'Start',tt:'Test tools (simulated admin)',tt_ok:'Approve now',tt_rej:'Reje
 r1:'Incorrect details',r2:'Duplicate details',r3:'Offensive name or username',r4:'Age does not meet requirements',
 edit:'Edit',bio:'Bio',bio_ph:'Write a bio (150 characters max)',nobio:'No bio yet',joined:'Joined',followers:'Followers',following:'Following',hearts:'Hearts',broadcasts:'Streams',replays:'Replays',hidden:'hidden',
 restricted:'Your new account is limited for the first 24 hours (e.g. no direct messages). Ends in:',settings:'Privacy & settings',s_priv:'Private account',s_hb:'Hide my birth date (the birthday celebration remains)',s_hfol:'Hide followers list',s_hfng:'Hide following list',s_hls:'Hide last seen',
-language:'Language',v_title:'Verification (lavender crown)',v_none:'Request verification; the admin decides: paid, free, or reject.',v_req:'Request verification',v_wait:'Your request is under admin review.',v_pay:'Verification approved for {a}. Pay to activate it instantly (simulated).',v_paybtn:'Pay & activate',v_ok:'Your account is verified ✓',v_rej:'Verification was not approved. Reason: {r}',v_again:'New request',
+language:'Language',v_title:'Verification (badge)',v_none:'Request verification; the admin decides: paid, free, or reject.',v_req:'Request verification',v_wait:'Your request is under admin review.',v_pay:'Verification approved for {a}. Pay to activate it instantly (simulated).',v_paybtn:'Pay & activate',v_ok:'Your account is verified ✓',v_rej:'Verification was not approved. Reason: {r}',v_again:'New request',
 t_ok_free:'Free verification',t_ok_paid:'Paid verification, amount',t_rej:'Reject verification',
 change_img:'Change photo',change_cover:'Change cover',reset:'Reset app',reset_q:'This will erase all accounts and local data. Continue?',followed:'Following',nofol:"You aren't following anyone yet",unf:'Unfollow',live_now:'Live now',
 gh:'Gender',bd_icon:'Birthday',min:'m',sec:'s',h:'h'};
@@ -838,7 +864,7 @@ function pageMe(){
  const avt=me.avatar?`<img class="avimg" src="${me.avatar}" alt="" data-a="avbig" data-h="${esc(me.handle)}">`:`<div data-a="avbig" data-h="${esc(me.handle)}" style="border-radius:50%">${av(me.name,me.color,72)}</div>`;
  const fl=stats.followers+followersOf(me.handle).length;
  const showL=!(me.isAlias&&me.hideLikes);
- return `<div class="prow"><div class="pinfo"><div class="pname" dir="auto">${esc(me.name)} ${verified(me)?CROWN:''} <span style="color:var(--mut);font-weight:400;font-size:14px">${me.gender==='m'?'♂':'♀'}</span> <button style="color:var(--mut);font-size:12px" data-a="editname">✏️</button></div><div class="phandle" dir="ltr">@${esc(me.handle)}</div>
+ return `<div class="prow"><div class="pinfo"><div class="pname" dir="auto">${esc(me.name)} ${verified(me)?CROWN:''} ${bcb(me.handle)} <span style="color:var(--mut);font-weight:400;font-size:14px">${me.gender==='m'?'♂':'♀'}</span> <button style="color:var(--mut);font-size:12px" data-a="editname">✏️</button></div><div class="phandle" dir="ltr">@${esc(me.handle)}</div>
  <div class="pstats"><span data-a="fol"><b>${hd.followers?'—':fl}</b>${t('followers')}</span><span data-a="ulist" data-h="${esc(me.handle)}" data-k="following"><b>${hd.following?'—':following.size}</b>${t('following')}</span>${showL?`<span><b>${stats.hearts}</b>♥</span>`:''}<span data-a="wallet"><b>${me.gems||0}</b>💎</span></div></div>
  <div class="avwrap2">${avt}<button class="imgbtn2" data-a="img" data-k="avatar">📷</button></div></div>
  <div class="mini" style="color:${me.bio?'var(--txt)':'var(--mut)'}">${me.bio?esc(me.bio):t('nobio')} <button style="color:var(--acc);font-size:12px" data-a="editbio">✏️</button></div>
@@ -870,7 +896,7 @@ function render(){
  ${showNotifs?notifSheet():''}${me.welcomed===false?welcomeSheet():''}`;
  if($('#main'))$('#main').scrollTop=sc;
 }
-async function loadReplays(){replays=await idbAll()}
+async function loadReplays(){replays=await idbAll();for(const r of replays){if(r.commentsOpen!==false||(r.comments&&r.comments.length)){r.commentsOpen=false;delete r.comments;try{await idbPut(r)}catch(e){}}}}
 
 /* ============ المشاهدة ============ */
 let W=null;
@@ -1107,10 +1133,10 @@ const A={
  t_reject:()=>reject(($('#t_r')||{}).value||t('r1')),
  t_skip:()=>{me.rejectedAt=Date.now()-REAPPLY_MS;saveMe();render()},
  vreq:()=>{me.verify={s:'requested'};saveMe();render()},
- t_vfree:()=>{me.verify={s:'approved',free:true};saveMe();toast('👑');render()},
+ t_vfree:()=>{me.verify={s:'approved',free:true};saveMe();toast('✓');render()},
  t_vpaid:async ()=>{const a=parseInt((await askP('USD','20')),10);if(a>0){me.verify={s:'unpaid',amount:a};saveMe();render()}},
  t_vrej:()=>{me.verify={s:'rejected',reason:t('r1')};saveMe();render()},
- vpay:()=>{me.verify={s:'approved',amount:me.verify.amount};saveMe();toast('👑');render()},
+ vpay:()=>{me.verify={s:'approved',amount:me.verify.amount};saveMe();toast('✓');render()},
  reset:async ()=>{if((await askC(t('reset_q')))){localStorage.clear();location.reload()}}
 };
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const f=A[t.dataset.a];if(f){e.stopPropagation();f(t.dataset,e)}});
@@ -1713,7 +1739,7 @@ function openWatch(id,mode){
  if(me&&isBlocked(s.handle,me.handle))return toast(L2('لا يمكنك دخول هذا البث','You cannot enter this stream'));
  if(s.priv&&!canSee(s))return toast(L2('بث خاص','Private stream'));
  showNotifs=false;sheet=null;
- if(staff()&&mode===undefined){if(isAdmin()||hasPerm('stealth')){const o=document.createElement('div');o.id='entch';o.innerHTML=`<div class="entbox"><b>🛡 ${L2('كيف تريد الدخول؟','How do you want to enter?')}</b><div class="row" style="margin-top:12px;gap:10px"><button class="btn" data-a="entry" data-m="declared" data-id="${id}">👑 ${L2('دخول عام','Public entry')}</button><button class="btn sec" data-a="entry" data-m="stealth" data-id="${id}">🕶 ${L2('دخول متخفٍّ','Stealth entry')}</button></div><button class="mini" data-a="entryx" style="margin-top:10px">${L2('إلغاء','Cancel')}</button></div>`;document.body.appendChild(o);return}mode='normal'}
+ if(staff()&&mode===undefined){if(isAdmin()||hasPerm('stealth')){const o=document.createElement('div');o.id='entch';o.innerHTML=`<div class="entbox"><b>🛡 ${L2('كيف تريد الدخول؟','How do you want to enter?')}</b><div class="row" style="margin-top:12px;gap:10px"><button class="btn" data-a="entry" data-m="declared" data-id="${id}">${L2('دخول عام','Public entry')}</button><button class="btn sec" data-a="entry" data-m="stealth" data-id="${id}">🕶 ${L2('دخول متخفٍّ','Stealth entry')}</button></div><button class="mini" data-a="entryx" style="margin-top:10px">${L2('إلغاء','Cancel')}</button></div>`;document.body.appendChild(o);return}mode='normal'}
  W={id,vid:null,pc:null,q:[],timers:[],raf:0,s,mode:mode||'normal',guest:null,chatOff:false,kickedUntil:0,myHearts:0};
  const isReal=!!s.real,adm=staff()&&W.mode!=='normal';
  ov.className='show';
@@ -2062,14 +2088,14 @@ function endBroadcast(why){
   <div class="stats"><div><b>$${fN(B.net||0)}</b><small>${L2('الصافي المكتسب','Net earned')}</small></div><div><b>${B.sset?B.sset.size:0}</b><small>${L2('الداعمون','Supporters')}</small></div><div><b>${Math.max(0,followersOf(me.handle).length-(B.f0||0))}</b><small>${L2('متابعون جدد','New followers')}</small></div></div><div class="stats"><div><b>${fmt(dur)}</b><small>${L2('المدة','Duration')}</small></div><div><b>${sum.viewers}</b><small>${L2('أقصى مشاهدين','Peak viewers')}</small></div><div><b>${sum.hearts}</b><small>${L2('قلوب','Hearts')}</small></div></div>
   ${B.supportTotal||B.gemsTotal?`<div class="tl">💎 ${B.gemsTotal} ${L2('جوهرة','gems')} · 💰 ${money(B.supportTotal)}<br>${Object.entries(B.supporters).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([n,v],i)=>`${i+1}. ${esc(n)} — ${money(v)}`).join('<br>')}</div>`:''}
   ${sum.peaks.length?`<div class="tl">⚡ ${L2('أبرز اللحظات','Highlights')}: ${sum.peaks.map(p=>fmt(p)).join(' · ')}</div>`:''}
-  ${blob?`${B.priv?`<div class="hint">🔒 ${L2('إعادة البث الخاص لا تُنشر عامة أبداً','Private-stream replays are never published')}</div>`:`<label class="toggle"><span>🌐 ${L2('إعادة عامة (وإلا مخفية) — تُحذف بعد 30 يوماً دون تجديد','Public replay (otherwise hidden) — removed after 30 days unless renewed')}</span><input type="checkbox" id="rvis"></label>`}<label class="toggle"${B.priv?' style="display:none"':''}><span>💬 ${L2('فتح التعليقات على الإعادة','Allow comments on the replay')}</span><input type="checkbox" id="rcom"></label><label class="toggle"><span>📌 ${L2('تثبيت الإعادة (وإلا تُحذف بعد 24 ساعة)','Pin replay (otherwise deleted after 24h)')}</span><input type="checkbox" id="rkeep" checked></label><button class="btn" data-a="savebc" style="width:100%;margin-bottom:10px">💾 ${L2('حفظ كإعادة','Save as replay')}</button>`:''}
+  ${blob?`${B.priv?`<div class="hint">🔒 ${L2('إعادة البث الخاص لا تُنشر عامة أبداً','Private-stream replays are never published')}</div>`:`<label class="toggle"><span>🌐 ${L2('إعادة عامة (وإلا مخفية) — تُحذف بعد 30 يوماً دون تجديد','Public replay (otherwise hidden) — removed after 30 days unless renewed')}</span><input type="checkbox" id="rvis"></label>`}<label class="toggle"><span>📌 ${L2('تثبيت الإعادة (وإلا تُحذف بعد 24 ساعة)','Pin replay (otherwise deleted after 24h)')}</span><input type="checkbox" id="rkeep" checked></label><button class="btn" data-a="savebc" style="width:100%;margin-bottom:10px">💾 ${L2('حفظ كإعادة','Save as replay')}</button>`:''}
   <button class="btn sec" data-a="pcard" style="width:100%;margin-bottom:10px">🗺️ ${L2('بطاقة المكان','Place card')}</button><button class="btn sec" data-a="discbc" style="width:100%">${L2('تجاهل','Discard')}</button></div>`;
  };
  if(B.rec&&B.rec.state!=='inactive'){B.rec.onstop=done;B.rec.stop()}else done();
 }
 async function saveReplay(){
  if(!B||!B.blob)return;const s=B.sum;
- const ok=await idbPut({id:'rp'+Date.now(),title:s.title,date:Date.now(),dur:s.dur,viewers:s.viewers,hearts:s.hearts,blob:B.blob,owner:me.handle,vis:(!B.priv&&$('#rvis')&&$('#rvis').checked)?'public':'hidden',commentsOpen:!!($('#rcom')&&$('#rcom').checked),keep:!!($('#rkeep')&&$('#rkeep').checked),renew:Date.now(),viewOK:true,comments:[],peaks:s.peaks,city:s.city});
+ const ok=await idbPut({id:'rp'+Date.now(),title:s.title,date:Date.now(),dur:s.dur,viewers:s.viewers,hearts:s.hearts,blob:B.blob,owner:me.handle,vis:(!B.priv&&$('#rvis')&&$('#rvis').checked)?'public':'hidden',commentsOpen:false,keep:!!($('#rkeep')&&$('#rkeep').checked),renew:Date.now(),viewOK:true,comments:[],peaks:s.peaks,city:s.city});
  toast(ok?L2('تم حفظ الإعادة ✓','Replay saved ✓'):L2('تعذّر الحفظ','Could not save'));B=null;await loadReplays();tab='replays';closeOv();
 }
 function closeBc(force){
@@ -2085,7 +2111,7 @@ function pageReplays(){
  const demos=[];DEMO.forEach(d=>(d.pubReplays||[]).forEach(r=>demos.push({...r,owner:d.handle,name:d.name,color:d.color})));
  let h=`<button class="mini" data-a="tab" data-t="me" style="color:var(--acc)">${lang==='ar'?'→':'←'} ${t('nav_me')}</button><div class="icons" style="margin:8px 0"><button data-a="slogopen"><span>🗂</span>${L2('سجلات البثوث','Stream logs')}</button></div><h3>${L2('البثوث المحفوظة','Saved streams')}</h3>`;
  h+=mine.length?mine.map(r=>`<div class="card" style="flex-wrap:wrap"><button class="row" style="flex:1;text-align:start;min-width:0" data-a="play" data-id="${r.id}"><div class="thumb" style="background:linear-gradient(135deg,${me.color},#222);width:70px;height:70px">▶️</div><div class="meta"><b>${esc(r.title)}</b><small>${fmtT(r.date)}</small><small>⏱ ${fmt(r.dur)} · 👁 ${r.viewers} · ♥ ${r.hearts} · 💬 ${(r.comments||[]).length}</small></div></button><button class="x" data-a="delreplay" data-id="${r.id}">🗑</button>
-  <div class="row" style="width:100%;gap:8px;flex-wrap:wrap"><button class="btn sm ${r.vis==='public'?'':'sec'}" data-a="rvis" data-id="${r.id}">${r.vis==='public'?'🌐 '+L2('عامة','Public'):'🙈 '+L2('مخفية','Hidden')}</button><button class="btn sm ${r.commentsOpen!==false?'':'sec'}" data-a="rcom" data-id="${r.id}">💬 ${r.commentsOpen!==false?L2('التعليقات مفتوحة','Comments open'):L2('التعليقات مغلقة','Comments closed')}</button>${r.blob?`<button class="btn sm sec" data-a="redl" data-id="${r.id}">⬇ ${L2('حفظ على جهازي','Save to device')}</button>`:''}</div></div>`).join(''):`<div class="empty">🎞️<br>${L2('لا توجد إعادات بعد. عند إنهاء بث تستطيع حفظه هنا.','No replays yet. Save one after you end a stream.')}</div>`;
+  <div class="row" style="width:100%;gap:8px;flex-wrap:wrap"><button class="btn sm ${r.vis==='public'?'':'sec'}" data-a="rvis" data-id="${r.id}">${r.vis==='public'?'🌐 '+L2('عامة','Public'):'🙈 '+L2('مخفية','Hidden')}</button>${r.blob?`<button class="btn sm sec" data-a="redl" data-id="${r.id}">⬇ ${L2('حفظ على جهازي','Save to device')}</button>`:''}</div></div>`).join(''):`<div class="empty">🎞️<br>${L2('لا توجد إعادات بعد. عند إنهاء بث تستطيع حفظه هنا.','No replays yet. Save one after you end a stream.')}</div>`;
  return h;
 }
 /* ================= تشغيل الإعادة + التعليقات + المشاهدة معاً ================= */
@@ -2105,22 +2131,12 @@ function rpPanel(r){
  const el=$('#rpanel');if(!el)return;const isOwner=r.owner===me.handle||!r.owner,cs=r.comments||[];
  el.innerHTML=`${(r.peaks||[]).length?`<div class="row" style="flex-wrap:wrap;margin-bottom:8px"><span style="color:var(--mut);font-size:13px">⚡ ${L2('أبرز اللحظات','Highlights')}:</span>${r.peaks.map(p=>`<button class="chip" data-a="rpseek" data-t="${p}">${fmt(p)}</button>`).join('')}</div>`:''}
  <div class="row" style="margin-bottom:8px">${r.demo?'':`<button class="btn sm sec" data-a="rptog">👥 ${L2('مشاهدة مع صديق','Watch with a friend')}</button>`}<button class="btn sm sec" data-a="rprep">🚩</button></div>
- <b>💬 ${L2('التعليقات','Comments')} (${cs.length})</b>
- <div id="rcs" style="margin:8px 0">${cs.map(c=>`<div class="row" style="justify-content:space-between;margin:4px 0"><div><b style="font-size:13px">${esc(c.name)}</b> <span>${esc(c.text)}</span></div>${(isOwner||c.by===me.handle)?`<button class="x" style="width:28px;height:28px" data-a="rcdel" data-c="${c.id}">🗑</button>`:''}</div>`).join('')||`<div style="color:var(--mut)">—</div>`}</div>
- ${r.commentsOpen!==false?`<form id="rcf" class="row" autocomplete="off"><input id="rct" maxlength="200" placeholder="${L2('اكتب تعليقاً…','Write a comment…')}" style="flex:1;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px 14px;outline:none;color:var(--txt)"><button class="btn sm">${L2('إرسال','Send')}</button></form>`:`<div style="color:var(--mut)">${L2('أغلق صاحب الإعادة التعليقات','The owner closed comments')}</div>`}`;
+`;
 }
-async function persistReplay(r){if(r.demo){const c=dcom();c[r.id]=r.comments;db.set('democomments',c)}else{await idbPut(r);await loadReplays()}}
-document.addEventListener('submit',async e=>{if(e.target.id!=='rcf')return;e.preventDefault();e.stopImmediatePropagation();
- const r=findReplay(RP.rid),i=$('#rct'),v=i.value.trim();if(!v||!r)return;
- if(r.owner&&isBlocked(r.owner,me.handle))return toast(L2('لا يمكنك التعليق','You cannot comment'));
- r.comments=[...(r.comments||[]),{id:'k'+Date.now(),by:me.handle,name:me.name,text:v,time:Date.now()}];await persistReplay(r);rpPanel(findReplay(RP.rid));
-},true);
 Object.assign(A,{
  play:d=>playReplay(d.id),
  rvis:async d=>{const r=replays.find(x=>x.id===d.id);if(!r)return;r.vis=r.vis==='public'?'hidden':'public';await idbPut(r);await loadReplays();render()},
- rcom:async d=>{const r=replays.find(x=>x.id===d.id);if(!r)return;r.commentsOpen=r.commentsOpen===false;await idbPut(r);await loadReplays();render()},
- rcdel:async d=>{const r=findReplay(RP.rid);if(!r)return;r.comments=r.comments.filter(c=>c.id!==d.c);await persistReplay(r);rpPanel(findReplay(RP.rid))},
- rpseek:d=>{const v=$('#pv');if(v){v.currentTime=+d.t;v.play().catch(()=>{})}},
+   rpseek:d=>{const v=$('#pv');if(v){v.currentTime=+d.t;v.play().catch(()=>{})}},
  rprep:async ()=>{const r=(await askP(L2('سبب البلاغ عن الإعادة','Reason for reporting this replay')));if(r&&r.trim()){const x=findReplay(RP.rid);addReport({type:'replay',handle:x.owner,rid:x.id,title:x.title,reason:r.trim()});toast(L2('تم الإرسال','Sent'))}},
  rptog:()=>{const c=inviteCandidates();wsheet2(`<div class="row" style="justify-content:space-between"><h2>👥 ${L2('مشاهدة معاً','Watch together')}</h2><button class="x" data-a="wclose2">✕</button></div>${c.length?c.map(x=>`<button class="card" data-a="rpinv" data-h="${esc(x.handle)}">${av(x.name,x.color,38)}<div class="meta"><b>${esc(x.name)}</b><small>@${esc(x.handle)}</small></div></button>`).join(''):`<div class="empty">${L2('تابع أصدقاء أولاً','Follow friends first')}</div>`}`)},
  wclose2:()=>{const d=$('#ws3');if(d)d.remove()},
@@ -2131,6 +2147,8 @@ function wsheet2(html){let d=$('#ws3');if(!d){d=document.createElement('div');d.
 
 /* ================= بطاقة المكان ================= */
 function pcTheme(h){return h>=5&&h<8?['#ff9a6b','#6a4c93','🌅',L2('فجر','Dawn')]:h>=8&&h<16?['#4aa3ff','#1d3b7a','☀️',L2('نهار','Day')]:h>=16&&h<19?['#ff7b54','#51306b','🌇',L2('غروب','Sunset')]:['#2a2d6e','#0b0d20','🌙',L2('ليل','Night')]}
+const VER_D='M12 2.5 14.6 4l3 .2 1.2 2.7 2.2 2-.9 2.9.9 2.9-2.2 2-1.2 2.7-3 .2L12 21.5 9.4 20l-3-.2-1.2-2.7-2.2-2 .9-2.9-.9-2.9 2.2-2 1.2-2.7 3-.2z',VER_C='m8.6 12.2 2.3 2.3 4.5-4.7';
+function drawVerBadge(x,txt,tx,ty){try{const w=x.measureText(txt).width,sz=34,rtl=x.direction==='rtl'||(x.direction==='inherit'&&getComputedStyle(x.canvas).direction==='rtl'),bx=rtl?tx-w-sz-10:tx+w+10,by=ty-sz+4;x.save();x.translate(bx,by);x.scale(sz/24,sz/24);x.strokeStyle='#B497E8';x.lineWidth=1.7;x.lineCap='round';x.lineJoin='round';x.stroke(new Path2D(VER_D));x.stroke(new Path2D(VER_C));x.restore()}catch(e){}}
 function makePlaceCard(sum,handle,isVer){
  const W0=600,H0=800,c=document.createElement('canvas');c.width=W0;c.height=H0;const x=c.getContext('2d'),th=pcTheme(sum.startHour);
  const g=x.createLinearGradient(0,0,W0,H0);g.addColorStop(0,th[0]);g.addColorStop(1,th[1]);x.fillStyle=g;x.fillRect(0,0,W0,H0);
@@ -2148,7 +2166,7 @@ function makePlaceCard(sum,handle,isVer){
  const cap=sum.hearts>200?L2('لحظة حماس شاركها العالم','A moment the world shared'):sum.dur>1800?L2('بث طويل ولحظات جميلة','A long stream of good moments'):'';
  x.font='italic 24px system-ui,sans-serif';x.fillStyle='rgba(255,255,255,.9)';x.fillText(cap,300,590);
  x.fillStyle='rgba(0,0,0,.35)';x.beginPath();x.roundRect?x.roundRect(40,640,330,100,20):x.rect(40,640,330,100);x.fill();
- x.fillStyle='#fff';x.textAlign='start';x.font='bold 30px system-ui,sans-serif';x.fillText('@'+handle+(isVer?' 👑':''),60,694);x.font='18px system-ui,sans-serif';x.fillStyle='rgba(255,255,255,.75)';x.fillText(L2('امسح للدخول إلى حسابي','Scan to open my profile'),60,722);
+ x.fillStyle='#fff';x.textAlign='start';x.font='bold 30px system-ui,sans-serif';x.fillText('@'+handle,60,694);if(isVer)drawVerBadge(x,'@'+handle,60,694);x.font='18px system-ui,sans-serif';x.fillStyle='rgba(255,255,255,.75)';x.fillText(L2('امسح للدخول إلى حسابي','Scan to open my profile'),60,722);
  drawQR(x,'doc://@'+handle,400,628,5);
  return c;
 }
@@ -2429,7 +2447,7 @@ function userSheet(h){
  const fl=a?followersOf(a.handle):[];
  const closed=a&&a.dmClosed,self=lc(h)===lc(me.handle);
  return `<div class="sheet light"><div class="row" style="justify-content:space-between"><button class="x" data-a="sheetclose">←</button><button class="x" data-a="ushare" data-h="${esc(u.handle)}" title="${L2('مشاركة الحساب','Share')}">↗</button></div>
- <div class="prow"><div class="pinfo"><div class="pname" dir="auto">${esc(name)} ${ver?CROWN:''} ${a&&a.gender?`<span style="color:var(--mut);font-weight:400;font-size:14px">${a.gender==='m'?'♂':'♀'}</span>`:''}</div><div class="phandle" dir="ltr">@${esc(u.handle)}</div>${(()=>{const ls=liveOf(u.handle);return ls&&lc(u.handle)!==lc(me.handle)?`<button class="btn sm" data-a="watch" data-id="${ls.id}" style="margin-top:6px">🟢 ${L2('مباشر الآن — دخول البث','Live now — join')}</button>`:''})()}${!a||(a.hideLikes&&!isAdmin())?'':`<div class="pstats"><span data-a="ulist" data-h="${esc(a.handle)}" data-k="followers"><b>${hide.followers?'—':fl.length}</b>${t('followers')}</span><span data-a="ulist" data-h="${esc(a.handle)}" data-k="following"><b>${hide.following?'—':folOf(a).length}</b>${t('following')}</span><span><b>${LS.get('doc_stats_'+a.id,{hearts:0}).hearts}</b>♥</span></div>`}
+ <div class="prow"><div class="pinfo"><div class="pname" dir="auto">${esc(name)} ${ver?CROWN:''} ${bcb(h)} ${a&&a.gender?`<span style="color:var(--mut);font-weight:400;font-size:14px">${a.gender==='m'?'♂':'♀'}</span>`:''}</div><div class="phandle" dir="ltr">@${esc(u.handle)}</div>${(()=>{const ls=liveOf(u.handle);return ls&&lc(u.handle)!==lc(me.handle)?`<button class="btn sm" data-a="watch" data-id="${ls.id}" style="margin-top:6px">🟢 ${L2('مباشر الآن — دخول البث','Live now — join')}</button>`:''})()}${!a||(a.hideLikes&&!isAdmin())?'':`<div class="pstats"><span data-a="ulist" data-h="${esc(a.handle)}" data-k="followers"><b>${hide.followers?'—':fl.length}</b>${t('followers')}</span><span data-a="ulist" data-h="${esc(a.handle)}" data-k="following"><b>${hide.following?'—':folOf(a).length}</b>${t('following')}</span><span><b>${LS.get('doc_stats_'+a.id,{hearts:0}).hearts}</b>♥</span></div>`}
  ${self?'':`<div class="ubar"><button class="btn sm ${following.has(u.handle)?'on':''}" data-a="ufollow" data-h="${esc(u.handle)}" title="${L2('متابعة','Follow')}">${following.has(u.handle)?'✓':'＋'}</button><button class="x" data-a="dmopen" data-h="${esc(u.handle)}" title="${closed?L2('الرسائل مغلقة','Messages closed'):L2('رسالة خاصة','Message')}">${closed?'🔒':'✉'}</button></div>`}</div>
  <div class="avwrap2" data-a="avbig" data-h="${esc(u.handle)}">${a&&a.avatar?`<img class="avimg" src="${a.avatar}" width="72" height="72" style="width:72px;height:72px">`:av(name,color,72)}</div></div>
  <div class="mini" style="color:${a&&a.bio?'var(--txt)':'var(--mut)'}">${a&&a.bio?esc(a.bio):t('nobio')}</div>
@@ -2752,7 +2770,7 @@ function sgCheck(h){h=String(h||'').trim();if(!h)return{ok:false,empty:true};con
 async function sgCheckA(h){h=String(h||'').trim().replace(/^@+/,'');let r=sgCheck(h);if(!r.ok&&!r.empty&&window.DOC_SERVER&&!findAcct(h)){try{const j=await(await fetch('/api/dir',{cache:'no-store'})).json();RDIR=(j.list||[]).map(x=>({...x,status:'active'}));LS.set('doc_dir',RDIR)}catch(e){}r=sgCheck(h)}return r}
 var sgT=null;
 
-var BUILD='r39b';
+var BUILD='r40';
 try{if(sessionStorage.getItem('doc_upd')||localStorage.getItem('doc_upd')){sessionStorage.removeItem('doc_upd');localStorage.removeItem('doc_upd');setTimeout(()=>toast('✅ '+L2('تم التحديث','Updated')+' · '+BUILD),1000)}}catch(e){}
 var USEC={ban:0,susp:0,del:0,act:1};
 const DIRF=()=>db.get('dirflags',{});
@@ -3019,7 +3037,7 @@ if(bc)bc.addEventListener('message',e=>{const m=e.data;if(!m||!m.t||!me)return;
 /* --- أيقونات للضيف على المسرح + enterkeyhint + مزامنة --- */
 setInterval(()=>{
  if(W&&W.guest){const f=$('#cf');if(f&&!$('#gmbtn')){const b=document.createElement('button');b.className='hbtn';b.type='button';b.id='gmbtn';b.dataset.a='gmuteopt';b.textContent='🔇';f.insertBefore(b,f.querySelector('[data-a=heart]'))}
-  const t=$('.top',ov);if(t&&!$('#gaud')){const b=document.createElement('button');b.className='pill';b.type='button';b.id='gaud';b.dataset.a='aud';b.textContent='🏅';t.insertBefore(b,t.querySelector('[data-a=closeov]'))}}
+  const t=$('.top',ov);if(t&&!$('#gaud')){const b=document.createElement('button');b.className='pill';b.type='button';b.id='gaud';b.dataset.a='aud';b.textContent='🏅';{const cx=t.querySelector('[data-a=closeov]');t.insertBefore(b,cx&&cx.parentNode===t?cx:null)}}}
  else{const a=$('#gmbtn');if(a)a.remove();const b=$('#gaud');if(b)b.remove()}
  {const gp=$('#wguest>.row');if(W&&W.guest&&gp&&!gp.querySelector('#gquit')){const x=document.createElement('button');x.type='button';x.id='gquit';x.dataset.a='gquit';x.textContent='✕';x.setAttribute('aria-label',L2('النزول من المسرح','Leave the stage'));x.style.cssText='background:rgba(255,255,255,.22);border:0;color:#fff;width:26px;height:26px;border-radius:50%;font-size:14px;line-height:26px;cursor:pointer;margin-inline-start:4px;padding:0';gp.appendChild(x)}}
  if(W&&W.allMuted){const v=$('#wv');if(v&&!v.muted)v.muted=true}
@@ -3456,7 +3474,7 @@ function nextPayout(from,extra){const d=new Date(from),out=[];for(let i=0;i<40&&
 const fDT=t=>new Date(t).toLocaleString(lang==='ar'?'ar-SA':'en',{weekday:'long',hour:'numeric',minute:'2-digit',day:'numeric',month:'short'});
 /* ---------- لافتات الدعم (3 درجات، بدون مبلغ) ---------- */
 function supBanner(name,lv,an){
- if(!ov)return;const o=document.createElement('div');o.className='supb l'+lv;o.innerHTML=`<span class="sbi">${lv===3?'👑💎👑':lv===2?'💎✨':'💎'}</span><b dir="auto">${esc(an?L2('داعم مجهول','Anonymous'):name)}</b><small>${L2('دعم البث','supported the stream')}</small>`;
+ if(!ov)return;const o=document.createElement('div');o.className='supb l'+lv;o.innerHTML=`<span class="sbi">${lv===3?'💎💎💎':lv===2?'💎✨':'💎'}</span><b dir="auto">${esc(an?L2('داعم مجهول','Anonymous'):name)}</b><small>${L2('دعم البث','supported the stream')}</small>`;
  ov.appendChild(o);setTimeout(()=>o.remove(),lv===3?4200:lv===2?3400:2600);
 }
 function showSup(name){/* لا مبالغ للضيوف: اللافتة تُدار من supBanner */}
@@ -4074,7 +4092,7 @@ function makePlaceCard(sum,handle,isVer){
  const cap=sum.hearts>200?L2('لحظة حماس شاركها العالم','A moment the world shared'):sum.dur>1800?L2('بث طويل ولحظات جميلة','A long stream of good moments'):'';
  x.font='italic 24px system-ui,sans-serif';x.fillStyle='rgba(255,255,255,.9)';x.fillText(cap,300,590);
  x.fillStyle='#181a22';x.beginPath();x.roundRect?x.roundRect(40,640,330,100,20):x.rect(40,640,330,100);x.fill();
- x.fillStyle='#fff';x.textAlign='start';x.font='bold 30px system-ui,sans-serif';x.fillText('@'+handle+(isVer?' 👑':''),60,694);x.font='18px system-ui,sans-serif';x.fillStyle='rgba(255,255,255,.75)';x.fillText(L2('امسح للدخول إلى حسابي','Scan to open my profile'),60,722);
+ x.fillStyle='#fff';x.textAlign='start';x.font='bold 30px system-ui,sans-serif';x.fillText('@'+handle,60,694);if(isVer)drawVerBadge(x,'@'+handle,60,694);x.font='18px system-ui,sans-serif';x.fillStyle='rgba(255,255,255,.75)';x.fillText(L2('امسح للدخول إلى حسابي','Scan to open my profile'),60,722);
  drawQR(x,'doc://@'+handle,400,628,5);
  return c}
 
@@ -4325,6 +4343,77 @@ A.chpwadm=()=>staffPw('admin');A.chpwal=()=>staffPw('alias');
  <button class="btn wide sec" data-a="chpwal" style="margin-top:8px">🔐 ${L2('تغيير كلمة مرور الحساب البديل (A)','Change alias (A) password')}</button>`;
  return h.slice(0,i)+x+h.slice(i)}}
 
+
+/* ===== r40: top bar in two lines, hand with server counter, completed-stream counter, verification badge ===== */
+const VERB=CROWN.replace('width="17" height="17"','width="16" height="16"');
+const BCN={};const BCIC='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg>';
+function bcb(h){h=String(h||'').toLowerCase();const n=BCN[h];return `<button type="button" class="bcb" data-a="bcinfo" data-bh="${esc(h)}" ${n==null?'hidden':''}>${BCIC}<i>${n==null?'':nf(n)}</i></button>`}
+function bcSet(h,n){h=String(h||'').toLowerCase();if(!h||typeof n!=='number')return;BCN[h]=n;bcPaint()}
+function bcPaint(){document.querySelectorAll('.bcb[data-bh]').forEach(e=>{const n=BCN[e.dataset.bh];if(n==null){e.hidden=true;return}const i=e.querySelector('i'),t=nf(n);if(i.textContent!==t)i.textContent=t;e.hidden=false})}
+const BCQ={};function bcWant(h){h=String(h||'').toLowerCase();if(!h||!window.DOC_SERVER)return;if(BCQ[h]&&Date.now()-BCQ[h]<20000)return;BCQ[h]=Date.now();fetch('/api/bc?h='+encodeURIComponent(h)).then(r=>r.json()).then(j=>{if(j&&typeof j.n==='number')bcSet(h,j.n)}).catch(()=>{})}
+A.bcinfo=()=>{let p=$('#bcpop');if(p)p.remove();p=document.createElement('div');p.id='bcpop';p.textContent=L2('عدد البثوث اللي كملت 15 دقيقة','Streams that completed 15 minutes');document.body.appendChild(p);setTimeout(()=>{try{p.remove()}catch(e){}},3200)};
+if(bc)bc.addEventListener('message',e=>{const m=e.data;if(!m)return;
+ if(m.t==='bcn'&&m.h)bcSet(m.h,m.n);
+ else if(m.t==='sxc'&&typeof m.bn==='number'){const sid=m.sid;let hh=null;if(W&&W.id===sid&&W.s)hh=W.s.handle;else if(B&&B.id===sid)hh=me.handle;if(hh)bcSet(hh,m.bn)}
+ else if(m.t==='verchg'&&m.h){try{const k=String(m.h).toLowerCase();RDIR=(RDIR||[]).map(x=>String(x.handle).toLowerCase()===k?{...x,verify:{s:m.v?'approved':'none'}}:x);if(W&&W.s&&String(W.s.handle).toLowerCase()===k)W.s.verified=!!m.v;pullDir();vbRefresh()}catch(x){}}});
+/* verification badge next to the name in the stream header, synced live */
+function vbRefresh(){try{if(!ov||!ov.classList.contains('show')||!W||!W.s)return;const k=String(W.s.handle).toLowerCase();const a=findAcct(W.s.handle);const v=a?verified(a):!!W.s.verified;const nm=$('.t40who b,.who b',ov);if(!nm)return;let e=nm.querySelector('.vbd');if(v&&!e){e=document.createElement('span');e.className='vbd';e.innerHTML=VERB;nm.appendChild(e)}else if(!v&&e)e.remove()}catch(x){}}
+/* sxMount: only the new-adds pill; the cast counter now lives on the hand */
+function sxMount(){if(!ov||!ov.classList.contains('show'))return;const top=$('.top',ov);if(!top||$('#sxadd',top))return;
+ const add=document.createElement('span');add.className='pill sxp';add.id='sxadd';add.title=L2('الإضافات الجديدة أثناء هذا البث','New adds during this stream');
+ add.innerHTML='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M19 6.5v7M15.5 10h7"/></svg><i>0</i>';
+ top.appendChild(add)}
+const HANDSVG='<svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1V4a1.5 1.5 0 0 1 3 0v6m0-3.5a1.5 1.5 0 0 1 3 0V14c0 4-2.5 7-6 7-2.6 0-4.2-1.4-5.4-3.6L3.6 14a1.6 1.6 0 0 1 2.7-1.6L8 14.5"/></svg>';
+function handFix(){if(!ov||!ov.classList.contains('show'))return;
+ const hb=$('.tbar [data-a=gsheet0]',ov)||$('[data-a=wguestreq]',ov);if(!hb)return;
+ if(!hb.querySelector('#sxq')){hb.classList.add('handb');hb.innerHTML=HANDSVG+'<span id="sxq" class="hnd"><i>0</i></span>';hb.title=L2('طلبات الانضمام للقست','Cast join requests')}
+ document.querySelectorAll('#ov .top #sxq').forEach(e=>e.remove())}
+/* top bar: two clean lines */
+function t40Build(top){
+ if(top.dataset.t40)return;const host=!!$('#bt_t',top),vw=!!$('#wn',top);if(!host&&!vw)return;
+ sxMount();top.dataset.t40='1';top.classList.add('t40');
+ const mk=(c,t)=>{const e=document.createElement(t||'div');e.className=c;return e};
+ const r1=mk('t40r1'),rA=mk('rA'),rC=mk('rC'),rL=mk('rL'),r2=mk('t40r2'),cap=mk('t40cap');
+ const grab=sel=>{const e=$(sel,top);return e&&(e.closest('.pill')&&e.closest('.pill')!==top?e.closest('.pill'):e)};
+ let r3=null;
+ if(host){
+  const lb=$('.livebadge',top),tm=$('#bt_t',top);lb&&rA.appendChild(lb);tm&&rA.appendChild(tm);
+  const sh=$('.fixsh',ov);if(sh){sh.classList.remove('fixsh');sh.classList.add('t40sh');sh.innerHTML=ic('share',18);rC.appendChild(sh)}
+  const en=$('.fixend',ov);if(en){en.classList.remove('fixend');en.classList.add('t40end');en.textContent=L2('إنهاء','End');rL.appendChild(en)}
+  ['#bn','#bh','#bs'].forEach(s=>{const e=grab(s);e&&cap.appendChild(e)});const ad=$('#sxadd',top);ad&&cap.appendChild(ad);
+  r3=mk('t40r3');const nm=mk('t40nm');nm.innerHTML='<b dir="auto">@'+esc(me.handle)+'</b>'+bcb(me.handle);r3.appendChild(nm);
+  ['#bstar','[data-a=aud]','#bgt'].forEach(s=>{const e=grab(s);e&&r3.appendChild(e)});
+  const hg=document.createElement('span');hg.className='pill';hg.id='hgem';hg.title=L2('الجواهر المستلمة','Gems received');hg.textContent='💎 0';r3.appendChild(hg);
+  const hn=$('#hnet',top);hn&&r3.appendChild(hn);
+  [...top.children].forEach(c=>{if(c.style&&c.style.flex)c.remove()});
+  bcWant(me.handle);
+ }else{
+  const s=W&&W.s||{};const lb=document.createElement('span');lb.className='livebadge';lb.textContent=L2('مباشر','LIVE');const tm=document.createElement('span');tm.className='pill';tm.id='wt_t';tm.textContent='0:00';rA.appendChild(lb);rA.appendChild(tm);
+  const sb=document.createElement('button');sb.type='button';sb.className='x t40sh';sb.dataset.a='wshare';sb.innerHTML=ic('share',18);if(!s.priv)rC.appendChild(sb);
+  const x=$('[data-a=closeov]',top);if(x){x.classList.add('t40x');x.textContent='';x.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';rL.appendChild(x)}
+  const who=$('.who',top);who&&(who.classList.add('t40who'),r2.appendChild(who));const wf=$('#wf',top);wf&&r2.appendChild(wf);
+  ['#wn','#wh','#ws'].forEach(sl=>{const e=grab(sl);e&&cap.appendChild(e)});const ad=$('#sxadd',top);ad&&cap.appendChild(ad);
+  if(who){const nb=who.querySelector('b');if(nb){nb.querySelectorAll('svg').forEach(v=>v.remove());nb.insertAdjacentHTML('beforeend',(s.verified?'<span class="vbd">'+VERB+'</span>':'')+bcb(s.handle))}}
+  bcWant(s.handle);
+ }
+ r1.appendChild(rA);r1.appendChild(rC);r1.appendChild(rL);r2.appendChild(cap);
+ [...top.children].forEach(c=>{if(c!==r1&&c!==r2&&c!==r3&&c.parentNode===top&&!(c.id==='hnet'))c.remove()});
+ top.appendChild(r1);top.appendChild(r2);if(r3)top.appendChild(r3);
+ vbRefresh();bcPaint()}
+function t40Tick(){if(!ov||!ov.classList.contains('show'))return;const top=$('.top',ov);if(!top)return;t40Build(top);handFix();
+ const hn=$('#hnet',top);if(hn&&hn.parentNode===top){const r3=$('.t40r3',top);r3&&r3.appendChild(hn)}
+ [...top.children].forEach(c=>{if(c.classList.contains('t40r1')||c.classList.contains('t40r2')||c.classList.contains('t40r3'))return;if(c.tagName==='BUTTON'&&c.id!=='hnet'){const rc=$('.rC',top);if(rc){rc.insertBefore(c,rc.firstChild);c.classList.add('t40mini')}}});
+ const wt=$('#wt_t',top);if(wt&&W&&W.s){const st=W.s.start||W.t40||(W.t40=Date.now());const sec=Math.max(0,Math.floor((Date.now()-st)/1000));const t=Math.floor(sec/3600)?Math.floor(sec/3600)+':'+String(Math.floor(sec/60)%60).padStart(2,'0')+':'+String(sec%60).padStart(2,'0'):Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');if(wt.textContent!==t)wt.textContent=t}
+ const bt=top.getBoundingClientRect().bottom-ov.getBoundingClientRect().top,d=Math.max(0,Math.round(bt-62));
+ [['#gtiles',64],['#wguest',64],['#supbar',64],['#wgl',190]].forEach(([s,p])=>{const e=$(s,ov);if(e&&e._t40!==d){e._t40=d;e.style.top='calc('+(p+d)+'px + env(safe-area-inset-top))'}});
+ const hg=$('#hgem',top);if(hg&&B){const t='💎 '+nf(B.gemsTotal||0);if(hg.textContent!==t)hg.textContent=t}
+ vbRefresh();try{sxPaint()}catch(e){}}
+setInterval(t40Tick,250);
+
+
+{const _sp=sxPaint;sxPaint=function(){_sp.apply(this,arguments);try{const sid=W&&W.id?W.id:(B&&B.stage==='live'?B.id:null);const q=$('#sxq',ov);if(q&&sid){const v=SXC[sid];const n=v?v.q:0;q.classList.toggle('hot',n>0)}}catch(e){}}}
+{const _bp=bcPaint;bcPaint=function(){_bp.apply(this,arguments);document.querySelectorAll('.bcb[hidden][data-bh]').forEach(e=>bcWant(e.dataset.bh))}}
+setInterval(()=>{try{if(document.querySelector('.bcb[hidden]'))bcPaint()}catch(e){}},2500);
 </script>
 </body>
 </html>
