@@ -226,12 +226,14 @@ function presReport(target, from, to, now) {
     days: dayList.slice(0, 120), sessions: rows, views: pres.v.filter(v => v.tg === target.id).slice(-10).reverse().map(v => ({ by: v.by, t: v.t })) };
 }
 
+const BC_FILE = path.join(DATA, 'bcount.json'); let bcnt = {}; try { bcnt = JSON.parse(fs.readFileSync(BC_FILE, 'utf8')) || {}; } catch {}
+const BC_MS = (+process.env.DOC_BC_MS || 15 * 60e3);               // a stream counts once its host has been connected for this long (default 15 min, server clock)
 const SX = new Map(), sxHost = new Map();                     // per-stream counters: new adds, waiting cast requests
-const sxSnap = (sid, st, extra) => JSON.stringify({ t: 'sxc', sid, adds: st.adds.size, q: st.q.length, ...extra });
+const sxSnap = (sid, st, extra) => JSON.stringify({ t: 'sxc', sid, adds: st.adds.size, q: st.q.length, ...(st.host ? { bn: bcnt[st.host] || 0 } : {}), ...extra });
 setInterval(() => { const cut = Date.now() - 12 * 3600e3; for (const [sid, st] of SX) if (st.t < cut) { SX.delete(sid); if (sxHost.get(st.host) === sid) sxHost.delete(st.host); } }, 600000);
 function sxOp(m, h) {
   const op = str(m.op, 8), sid = str(m.sid, 40);
-  if (op === 'start' && sid && h) { const old = sxHost.get(h); if (old && old !== sid) SX.delete(old); const st = { host: h, adds: new Set(), pre: new Set(), q: [], t: Date.now() }; SX.set(sid, st); sxHost.set(h, sid); broadcast(sxSnap(sid, st), null); return; }
+  if (op === 'start' && sid && h) { const ex = SX.get(sid); if (ex && ex.host === h) { broadcast(sxSnap(sid, ex), null); return; } const old = sxHost.get(h); if (old && old !== sid) SX.delete(old); const st = { host: h, adds: new Set(), pre: new Set(), q: [], t: Date.now(), last: Date.now(), live: 0, counted: false }; SX.set(sid, st); sxHost.set(h, sid); broadcast(sxSnap(sid, st), null); return; }
   if (op === 'end') { const st = SX.get(sid); if (st && st.host === h) { broadcast(sxSnap(sid, { adds: new Set(), q: [] }, { end: 1 }), null); SX.delete(sid); if (sxHost.get(h) === sid) sxHost.delete(h); } return; }
   if (op === 'view') { const st = SX.get(sid); if (st && h && m.pre && !st.adds.has(h) && st.pre.size < 200000) st.pre.add(h); return; }
   if (op === 'follow') {
@@ -242,6 +244,17 @@ function sxOp(m, h) {
   }
   if (op === 'qset') { const st = SX.get(sid); if (!st || st.host !== h) return; const seen = new Set(); st.q = (Array.isArray(m.list) ? m.list : []).slice(0, 60).map(x => ({ h: str(x && x.h, 20).toLowerCase(), n: str(x && x.n, 40) })).filter(x => x.h && !seen.has(x.h) && seen.add(x.h)); broadcast(sxSnap(sid, st), null); }
 }
+
+setInterval(() => {                                               // completed-stream counter: counted once per stream, on the server clock, only while the host stays connected
+  const now = Date.now(); let ch = false;
+  for (const [sid, st] of SX) {
+    const dt = Math.min(now - (st.last || now), 15000); st.last = now;
+    if (st.counted || !st.host) continue;
+    if ([...clients.values()].some(cl => cl.h === st.host)) st.live += dt;
+    if (st.live >= BC_MS) { st.counted = true; bcnt[st.host] = (bcnt[st.host] || 0) + 1; ch = true; broadcast(JSON.stringify({ t: 'bcn', h: st.host, n: bcnt[st.host] }), null); broadcast(sxSnap(sid, st), null); }
+  }
+  if (ch) { try { fs.writeFileSync(BC_FILE, JSON.stringify(bcnt)); } catch {} }
+}, 5000);
 
 const VAPID_FILE = path.join(DATA, 'vapid.json'); let vapid = null;
 try { vapid = JSON.parse(fs.readFileSync(VAPID_FILE, 'utf8')); } catch {}
@@ -358,6 +371,7 @@ const server = http.createServer(async (req, res) => {
         pend[to] = d; persistPend();
         const acc = Object.values(accts).find(x => x.handle.toLowerCase() === to);        // keep the server copy of the account in step
         if (acc) { try { const bl = JSON.parse(acc.blob || '{}'); applyPatchSrv(bl, np); acc.blob = JSON.stringify(bl); if (np.newHandle && !Object.values(accts).some(x => x !== acc && x.handle.toLowerCase() === np.newHandle.toLowerCase())) acc.handle = np.newHandle; persistAcc(); } catch {} }
+        if (np.verify) { const dr = Object.values(dir).find(r => r.pub.handle.toLowerCase() === to); if (dr) { dr.pub.verify = { s: np.verify.s }; persist(); } broadcast(JSON.stringify({ t: 'verchg', h: to, v: np.verify.s === 'approved' }), null); broadcast(JSON.stringify({ t: 'dirchg' }), null); }
         const raw2 = JSON.stringify(d);
         for (const [k, cl] of clients) if (cl.h && cl.h === to) { try { send(cl.res, raw2); } catch { clients.delete(k); } }
         res.writeHead(204); return res.end();
@@ -379,7 +393,8 @@ const server = http.createServer(async (req, res) => {
     }
     if (req.method === 'GET' && u.pathname === '/api/ver') return json(res, 200, { v: appVer() });
     if (req.method === 'GET' && u.pathname === '/api/push/key') return json(res, 200, { key: vapid.pub });
-    if (req.method === 'GET' && u.pathname === '/api/sx') { const st = SX.get(str(u.searchParams.get('sid'), 40)); return json(res, 200, st ? { adds: st.adds.size, q: st.q.length } : { adds: 0, q: 0 }); }
+    if (req.method === 'GET' && u.pathname === '/api/bc') { const hh = str(u.searchParams.get('h'), 16).toLowerCase(); return json(res, 200, { n: bcnt[hh] || 0 }); }
+    if (req.method === 'GET' && u.pathname === '/api/sx') { const st = SX.get(str(u.searchParams.get('sid'), 40)); return json(res, 200, st ? { adds: st.adds.size, q: st.q.length, bn: bcnt[st.host] || 0 } : { adds: 0, q: 0 }); }
     if (req.method === 'GET' && u.pathname === '/api/dir') {
       return json(res, 200, { list: Object.values(dir).map(r => ({ ...r.pub })), deleted: Object.values(tomb) });
     }
