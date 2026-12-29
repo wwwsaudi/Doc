@@ -497,7 +497,7 @@ html[data-theme=light] .pname .bcb,html[data-theme=light] .meta .bcb{background:
 <div id="app"></div>
 <div id="ov"></div>
 <script>/* boot diagnostics: if the app fails to start, show why instead of a blank screen */
-(function(){var n=0;function show(m){try{if(document.getElementById('bootdiag'))return;if(document.getElementById('app')&&document.getElementById('app').children.length>0)return;var d=document.createElement('pre');d.id='bootdiag';d.style.cssText='position:fixed;inset:0;margin:0;padding:24px 16px;background:#0b0c10;color:#ff8a80;font:12px/1.6 monospace;white-space:pre-wrap;z-index:2147483647;overflow:auto';d.textContent='Doc — startup error\n\n'+m+'\n\nBuild r40c — send a screenshot of this screen';document.body.appendChild(d)}catch(e){}}
+(function(){var n=0;function show(m){try{if(document.getElementById('bootdiag'))return;if(document.getElementById('app')&&document.getElementById('app').children.length>0)return;var d=document.createElement('pre');d.id='bootdiag';d.style.cssText='position:fixed;inset:0;margin:0;padding:24px 16px;background:#0b0c10;color:#ff8a80;font:12px/1.6 monospace;white-space:pre-wrap;z-index:2147483647;overflow:auto';d.textContent='Doc — startup error\n\n'+m+'\n\nBuild r40d — send a screenshot of this screen';document.body.appendChild(d)}catch(e){}}
 window.addEventListener('error',function(e){n++;setTimeout(function(){show((e.message||'error')+'\n'+(e.filename||'').split('/').pop()+':'+(e.lineno||'')+':'+(e.colno||''))},1500)});
 window.addEventListener('unhandledrejection',function(e){setTimeout(function(){show('promise: '+(e.reason&&e.reason.message||e.reason))},1500)})})();</script>
 <script>
@@ -2774,7 +2774,7 @@ function sgCheck(h){h=String(h||'').trim();if(!h)return{ok:false,empty:true};con
 async function sgCheckA(h){h=String(h||'').trim().replace(/^@+/,'');let r=sgCheck(h);if(!r.ok&&!r.empty&&window.DOC_SERVER&&!findAcct(h)){try{const j=await(await fetch('/api/dir',{cache:'no-store'})).json();RDIR=(j.list||[]).map(x=>({...x,status:'active'}));LS.set('doc_dir',RDIR)}catch(e){}r=sgCheck(h)}return r}
 var sgT=null;
 
-var BUILD='r40c';
+var BUILD='r40d';
 try{if(sessionStorage.getItem('doc_upd')||localStorage.getItem('doc_upd')){sessionStorage.removeItem('doc_upd');localStorage.removeItem('doc_upd');setTimeout(()=>toast('✅ '+L2('تم التحديث','Updated')+' · '+BUILD),1000)}}catch(e){}
 var USEC={ban:0,susp:0,del:0,act:1};
 const DIRF=()=>db.get('dirflags',{});
@@ -2887,7 +2887,7 @@ async function authRegister(a,pw){if(!window.DOC_SERVER)return {ok:true,local:tr
 var asT=null;function authSyncSoon(){if(!window.DOC_SERVER||!me)return;clearTimeout(asT);asT=setTimeout(authSync,2500)}
 async function authSync(){if(!window.DOC_SERVER||!me)return;const tok=LS.get('doc_atok_'+me.id,null);if(!tok)return;const a=accounts().find(x=>x.id===me.id);if(!a)return;const rs=await authCall('sync',{id:a.id,acct:authBlob(a)},tok);if(rs&&rs.status===401&&typeof authLost==='function')authLost()}
 async function authLoginServer(idv,pw){const r=await authCall('login',{id:idv,pw});if(r.ok&&r.acct){const acc={...r.acct};const fol=acc._fol;delete acc._fol;acc.id=r.id||acc.id;LS.set('doc_atok_'+acc.id,r.token);window.__must=r.must?{id:acc.id,pw:pw,tok:r.token}:null;window.__seed=!!r.seed;return {ok:true,acc,fol}}return {ok:false,status:r.status,error:r.error}}
-setTimeout(async()=>{try{if(!window.DOC_SERVER||!me||me.status==='pending'||LS.get('doc_atok_'+me.id,null)||sessionStorage.getItem('doc_asknag'))return;sessionStorage.setItem('doc_asknag','1');
+setTimeout(async()=>{try{if(!window.DOC_SERVER||!me||me.isAlias||me.role==='admin'||String(me.handle).toLowerCase()==='a'||me.status==='pending'||LS.get('doc_atok_'+me.id,null)||sessionStorage.getItem('doc_asknag'))return;sessionStorage.setItem('doc_asknag','1');
  const pw=await askP(L2('لحفظ حسابك على السيرفر (لتدخل من أي جوال) اكتب كلمة المرور','To save your account on the server (so you can log in from any phone) enter your password'));if(!pw)return;
  if((await sha(pw))!==me.pass)return toast(L2('كلمة المرور غير صحيحة','Wrong password'));const r=await authRegister(me,pw);toast(r.ok?L2('✓ تم ربط حسابك بالسيرفر','✓ Account linked to the server'):r.msg)}catch(e){}},4500);
 var THUMB=window.THUMB||{};
