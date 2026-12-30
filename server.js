@@ -119,6 +119,11 @@ function applyPatchSrv(x, p) {
   if ('role' in p) { if (p.role) { x.role = p.role; if (p.perms) x.perms = p.perms; } else { delete x.role; delete x.perms; } }
   if (p.newHandle) x.handle = p.newHandle;
   if (p.premiumPaid) x.premiumPaid = true;
+  if (p.warn) x.warnings = [...(x.warnings || []), p.warn];
+  if (p.unwarn) x.warnings = [];
+  if ('idv' in p) x.idv = !!p.idv;
+  if ('partner' in p) x.partner = !!p.partner;
+  if (p.refund) { x.refunds = (x.refunds || 0) + 1; x.tierReset = Date.now(); if (x.refunds >= 2) x.supBlocked = true; }
 }
 const auditFile = path.join(DATA, 'audit.log');
 function auditLog(o) { try { fs.appendFileSync(auditFile, JSON.stringify({ t: Date.now(), ...o }) + '\n'); } catch {} }
@@ -177,6 +182,7 @@ function page() {
 /* ---------- r39: presence log, stream counters, web push ---------- */
 const TZ_OFF = 3 * 3600e3;                                   // Saudi Arabia = UTC+3, no DST
 const PRES_FILE = path.join(DATA, 'presence.json');
+const wnow = {};                                              // accountId -> { h, sid, vis, t }
 let pres = { s: [], v: [] };                                 // s: sessions, v: who opened the log and when
 try { pres = JSON.parse(fs.readFileSync(PRES_FILE, 'utf8')); } catch {}
 if (!pres || !Array.isArray(pres.s)) pres = { s: [], v: [] };
@@ -383,12 +389,16 @@ const server = http.createServer(async (req, res) => {
         if ('role' in p) { np.role = str(p.role, 6); np.perms = p.perms && typeof p.perms === 'object' ? { approveAccounts: !!p.perms.approveAccounts, reports: !!p.perms.reports } : null; }
         if (typeof p.newHandle === 'string' && /^[A-Za-z0-9\u0621-\u064A]{1,16}$/.test(p.newHandle)) np.newHandle = p.newHandle;
         if (p.premiumPaid) np.premiumPaid = true;
+        if (p.warn && typeof p.warn === 'object') np.warn = { reason: str(p.warn.reason, 200), time: num(p.warn.time) || Date.now() };
+        if (p.unwarn) np.unwarn = true;
+        if ('idv' in p || 'partner' in p || p.refund) { if (!who.admin) return json(res, 403, { error: 'admin-only' }); if ('idv' in p) np.idv = !!p.idv; if ('partner' in p) np.partner = !!p.partner; if (p.refund) np.refund = true; }
         if (tgt && 'role' in np) { tgt.mod = np.role === 'mod'; persistAcc(); }
         const prev = pend[to] || { patch: {} };
         const d = { t: 'acctdir', h: to, id: str(m.id, 30), by: who.handle, patch: { ...prev.patch, ...np } };
         pend[to] = d; persistPend();
         const acc = Object.values(accts).find(x => x.handle.toLowerCase() === to);        // keep the server copy of the account in step
         if (acc) { try { const bl = JSON.parse(acc.blob || '{}'); applyPatchSrv(bl, np); acc.blob = JSON.stringify(bl); if (np.newHandle && !Object.values(accts).some(x => x !== acc && x.handle.toLowerCase() === np.newHandle.toLowerCase())) acc.handle = np.newHandle; persistAcc(); } catch {} }
+        if ('idv' in np || 'partner' in np) { const dr = Object.values(dir).find(r => r.pub.handle.toLowerCase() === to); if (dr) { if ('idv' in np) dr.pub.idv = np.idv; if ('partner' in np) dr.pub.partner = np.partner; persist(); } broadcast(JSON.stringify({ t: 'dirchg' }), null); }
         if (np.verify) { const dr = Object.values(dir).find(r => r.pub.handle.toLowerCase() === to); if (dr) { dr.pub.verify = { s: np.verify.s }; persist(); } broadcast(JSON.stringify({ t: 'verchg', h: to, v: np.verify.s === 'approved' }), null); broadcast(JSON.stringify({ t: 'dirchg' }), null); }
         const raw2 = JSON.stringify(d);
         for (const [k, cl] of clients) if (cl.h && cl.h === to) { try { send(cl.res, raw2); } catch { clients.delete(k); } }
@@ -471,6 +481,7 @@ const server = http.createServer(async (req, res) => {
       const lc = p.handle.toLowerCase();
       if (lc === 'a') { const wa = authOf(req); if (!(wa && wa.admin) && !(cur && cur.pub.handle.toLowerCase() === 'a')) return json(res, 409, { error: 'reserved' }); p.isAlias = true; p.role = ''; } else p.isAlias = false;
       for (const r of Object.values(dir)) if (r.pub.id !== p.id && r.pub.handle.toLowerCase() === lc) return json(res, 409, { error: 'handle-taken' });
+      if (cur) { p.idv = cur.pub.idv === true; p.partner = cur.pub.partner === true; } else { p.idv = false; p.partner = false; }
       if (typeof b.avatarData === 'string' && b.avatarData.startsWith('data:image/jpeg;base64,') && b.avatarData.length < 120000) {
         const bin = Buffer.from(b.avatarData.slice(23), 'base64'); try { fs.writeFileSync(path.join(AV_DIR, p.id.replace(/[^\w-]/g, '') + '.jpg'), bin); p.avatar = '/api/av?h=' + encodeURIComponent(p.handle) + '&v=' + sha(bin).slice(0, 8); } catch {}
       } else if (b.avatarData === '') { p.avatar = ''; } else if (cur && cur.pub.avatar) { p.avatar = cur.pub.avatar; }
@@ -596,10 +607,27 @@ const server = http.createServer(async (req, res) => {
         auditLog({ by: acc.handle, ev: 'kyc-ok', mode: KYC_MODE });
         return json(res, 200, { ok: true, mode: KYC_MODE });
       }
-      if (['/api/auth/pres', '/api/auth/presq', '/api/auth/push', '/api/auth/unread', '/api/auth/botsoff'].includes(u.pathname)) {
+      if (['/api/auth/pres', '/api/auth/presq', '/api/auth/presall', '/api/auth/watch', '/api/auth/wnow', '/api/auth/push', '/api/auth/unread', '/api/auth/botsoff'].includes(u.pathname)) {
         const acc = authOf(req); if (!acc) return json(res, 401, { error: 'auth' });
         const now = Date.now();
         if (u.pathname === '/api/auth/botsoff') { if (!isStaffRole(acc)) return json(res, 403, { error: 'forbidden' }); botsOff = b.v === true; saveCfg(); broadcast(JSON.stringify({ t: 'botsoff', v: botsOff }), null); return json(res, 200, { v: botsOff }); }
+        if (u.pathname === '/api/auth/watch') {     // where I am watching + who may see it (the rule is enforced in /wnow, never by the client)
+          const sid = str(b && b.sid, 40), vis = ['all', 'following', 'followers', 'none'].includes(b && b.vis) ? b.vis : 'all';
+          if (!throttle('watch:' + acc.id, 60 * 6)) return json(res, 429, { error: 'slow' });
+          if (!sid) delete wnow[acc.id]; else wnow[acc.id] = { h: acc.handle.toLowerCase(), sid, vis, t: now };
+          return json(res, 200, { ok: true });
+        }
+        if (u.pathname === '/api/auth/wnow') {      // for each asked handle: the stream they are in, only if THEY allow ME to see it
+          const hs = (Array.isArray(b && b.hs) ? b.hs : []).slice(0, 300).map(x => str(x, 16).toLowerCase()), out = [];
+          const myD = dirByHandle(acc.handle.toLowerCase()), myFol = new Set(((myD && myD.pub.following) || []).map(x => String(x).toLowerCase()));
+          for (const w of Object.values(wnow)) {
+            if (now - w.t > 90e3) continue; if (!hs.includes(w.h)) continue; if (w.h === acc.handle.toLowerCase()) { out.push({ h: w.h, sid: w.sid }); continue; }
+            const td = dirByHandle(w.h), tFol = new Set(((td && td.pub.following) || []).map(x => String(x).toLowerCase()));
+            const ok = w.vis === 'all' || (w.vis === 'following' && tFol.has(acc.handle.toLowerCase())) || (w.vis === 'followers' && myFol.has(w.h));
+            if (ok) out.push({ h: w.h, sid: w.sid });
+          }
+          return json(res, 200, { w: out });
+        }
         if (u.pathname === '/api/auth/pres') {
           if (!throttle('pres:' + acc.id, 60 * 8)) return json(res, 429, { error: 'slow' });
           const r = presOp(acc, b || {}, now); return r ? json(res, 200, r) : json(res, 400, { error: 'op' });
@@ -611,6 +639,16 @@ const server = http.createServer(async (req, res) => {
           const from = num(u.searchParams.get('from')) || dayStart(now), to = num(u.searchParams.get('to')) || now;
           pres.v.push({ by: acc.handle, tg: tg.id, t: now }); if (pres.v.length > 5000) pres.v.splice(0, pres.v.length - 5000); savePres(); auditLog({ by: acc.handle, ev: 'pres-view', to: tg.handle });
           return json(res, 200, presReport(tg, from, to, now));
+        }
+        const nmOf = x => { const d = dirByHandle(x.handle.toLowerCase()); return (d && d.pub.name) || x.name || x.handle; };
+        if (u.pathname === '/api/auth/presall') {          // staff only: everyone's sessions (admin/alias excluded), newest first
+          if (!isStaffRole(acc)) { auditLog({ by: acc.handle, ev: 'presall-denied' }); return json(res, 403, { error: 'forbidden' }); }
+          const q = str(u.searchParams.get('q'), 40).toLowerCase(), from = num(u.searchParams.get('from')) || 0, to = num(u.searchParams.get('to')) || now;
+          auditLog({ by: acc.handle, ev: 'presall-view' });
+          const list = Object.values(accts).filter(x => !isStaffRole(x) && x.handle.toLowerCase() !== 'doc' && x.handle.toLowerCase() !== 'a' && (!q || x.handle.toLowerCase().includes(q) || String(nmOf(x)).toLowerCase().includes(q)))
+            .map(x => { const r = presReport(x, from, to, now); return { h: x.handle, name: nmOf(x), online: r.online, last: r.last, total: r.totals.range, sessions: r.sessions.slice(0, 40).map(z => ({ s: z.s, e: z.e, ms: z.ms })) }; })
+            .filter(x => x.last || !q).sort((a, b) => (b.online - a.online) || (b.last - a.last)).slice(0, 200);
+          return json(res, 200, { list, now });
         }
         if (u.pathname === '/api/auth/push') {
           if (b && b.off) { acc.push = (acc.push || []).filter(x => x.endpoint !== str(b.endpoint, 600)); persistAcc(); return json(res, 200, { ok: true }); }
