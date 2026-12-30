@@ -48,6 +48,13 @@ const persist = () => { clearTimeout(saveT); saveT = setTimeout(() => {
 const sha = s => crypto.createHash('sha256').update(String(s)).digest('hex');
 const str = (v, n) => (typeof v === 'string' ? v.slice(0, n) : '');
 const num = v => (Number.isFinite(+v) ? +v : 0);
+
+/* ---------- profile photos + posts (photos/videos) stored on the server so other accounts can see them ---------- */
+const MEDIA_DIR = path.join(DATA, 'media'), AV_DIR = path.join(DATA, 'av'), POSTS_FILE = path.join(DATA, 'posts.json');
+try { fs.mkdirSync(MEDIA_DIR, { recursive: true }); fs.mkdirSync(AV_DIR, { recursive: true }); } catch {}
+let postsIdx = {}; try { postsIdx = JSON.parse(fs.readFileSync(POSTS_FILE, 'utf8')); } catch { postsIdx = {}; }
+const savePosts = () => saveJson(POSTS_FILE, postsIdx);
+const readBin = (req, lim) => new Promise((ok, no) => { let n = 0; const ch = []; req.on('data', d => { n += d.length; if (n > lim) { no(new Error('big')); req.destroy(); } else ch.push(d); }); req.on('end', () => ok(Buffer.concat(ch))); req.on('error', no); });
 function clean(b) {                 // whitelist: nothing private can pass through
   const hide = b.hide && typeof b.hide === 'object' ? b.hide : {};
   const bi = b.birth && typeof b.birth === 'object' ? b.birth : null;
@@ -61,7 +68,7 @@ function clean(b) {                 // whitelist: nothing private can pass throu
     hide: { birth: !!hide.birth, followers: !!hide.followers, following: !!hide.following, lastseen: !!hide.lastseen },
     country: b.country && typeof b.country === 'object' ? { ar: str(b.country.ar, 30), en: str(b.country.en, 30) } : null,
     sched: Array.isArray(b.sched) ? b.sched.slice(0, 5).map(x => ({ id: str(x.id, 20), title: str(x.title, 60), at: num(x.at) })) : [],
-    tc: str(b.tc, 8),
+    tc: str(b.tc, 8), isAlias: b.isAlias === true,
     following: Array.isArray(b.following) ? b.following.slice(0, 2000).map(x => str(x, 16)).filter(Boolean) : [],
   };
   if (bi) o.birth = { d: num(bi.d), m: num(bi.m), y: o.hide.birth ? 0 : num(bi.y) };
@@ -226,6 +233,12 @@ function presReport(target, from, to, now) {
     days: dayList.slice(0, 120), sessions: rows, views: pres.v.filter(v => v.tg === target.id).slice(-10).reverse().map(v => ({ by: v.by, t: v.t })) };
 }
 
+const CFG_FILE = path.join(DATA, 'cfg.json'); let cfg = {}; try { cfg = JSON.parse(fs.readFileSync(CFG_FILE, 'utf8')) || {}; } catch {}
+let botsOff = cfg.botsOff === true;                                 // admin switch: stop all simulated (bot) activity for everyone
+const saveCfg = () => { try { fs.writeFileSync(CFG_FILE, JSON.stringify({ botsOff })); } catch {} };
+if (!cfg.mk) { cfg.mk = crypto.randomBytes(16).toString('hex'); saveCfg(); }
+const mkTok = id => crypto.createHmac('sha256', cfg.mk).update(String(id)).digest('hex').slice(0, 20);
+const dirByHandle = h => Object.values(dir).find(r => r.pub.handle.toLowerCase() === h);
 const BC_FILE = path.join(DATA, 'bcount.json'); let bcnt = {}; try { bcnt = JSON.parse(fs.readFileSync(BC_FILE, 'utf8')) || {}; } catch {}
 const BC_MS = (+process.env.DOC_BC_MS || 15 * 60e3);               // a stream counts once its host has been connected for this long (default 15 min, server clock)
 const SX = new Map(), sxHost = new Map();                     // per-stream counters: new adds, waiting cast requests
@@ -330,6 +343,11 @@ const server = http.createServer(async (req, res) => {
         const who = authOf(req); delete m.va; delete m.vs; delete m.vby;
         if (who) { m.vby = who.handle.toLowerCase(); m.vs = (who.admin || who.mod) ? 1 : 0; m.va = who.admin ? 1 : 0; }
       }
+      if (m.t === 'kick' || m.t === 'block' || m.t === 'gmute' || m.t === 'gend' || m.t === 'gno' || m.t === 'ncmute' || m.t === 'nmute') {   // immunity: no host/moderator action may target the admin or the alias @A
+        const tg = str(m.h, 40).toLowerCase(), who0 = authOf(req);
+        const prot = tg === 'a' || Object.values(accts).some(x => x.admin === true && x.handle.toLowerCase() === tg);
+        if (prot && !(who0 && who0.admin)) { auditLog({ a: 'immunity-blocked', t: m.t, to: tg, by: who0 ? who0.handle : '(none)' }); res.writeHead(204); return res.end(); }
+      }
       if (m.t === 'thumb' && (typeof m.img !== 'string' || m.img.length > 40000 || !m.img.startsWith('data:image/jpeg;base64,'))) { res.writeHead(204); return res.end(); }   // live preview frames: small JPEG only
       if (m.t === 'gift' && m.an) {   // anonymous support: the real identity is kept for admins only (audit log), never relayed to the host
         const who = authOf(req); m.h = ''; delete m.vby;
@@ -391,10 +409,54 @@ const server = http.createServer(async (req, res) => {
       broadcast(JSON.stringify(m), cid);
       res.writeHead(204); return res.end();
     }
-    if (req.method === 'GET' && u.pathname === '/api/ver') return json(res, 200, { v: appVer() });
+    if (req.method === 'GET' && u.pathname === '/api/ver') return json(res, 200, { v: appVer(), bo: botsOff });
     if (req.method === 'GET' && u.pathname === '/api/push/key') return json(res, 200, { key: vapid.pub });
     if (req.method === 'GET' && u.pathname === '/api/bc') { const hh = str(u.searchParams.get('h'), 16).toLowerCase(); return json(res, 200, { n: bcnt[hh] || 0 }); }
     if (req.method === 'GET' && u.pathname === '/api/sx') { const st = SX.get(str(u.searchParams.get('sid'), 40)); return json(res, 200, st ? { adds: st.adds.size, q: st.q.length, bn: bcnt[st.host] || 0 } : { adds: 0, q: 0 }); }
+    if (req.method === 'GET' && u.pathname === '/api/av') {
+      const r = dirByHandle(str(u.searchParams.get('h'), 16).toLowerCase());
+      if (!r || !r.pub.avatar) { res.writeHead(404); return res.end(); }
+      try { const b = fs.readFileSync(path.join(AV_DIR, r.pub.id.replace(/[^\w-]/g, '') + '.jpg')); res.writeHead(200, { 'content-type': 'image/jpeg', 'cache-control': 'public, max-age=300' }); return res.end(b); } catch { res.writeHead(404); return res.end(); }
+    }
+    if (req.method === 'POST' && u.pathname === '/api/post/put') {
+      const h = str(u.searchParams.get('h'), 16).toLowerCase(), id = str(u.searchParams.get('id'), 40), kind = u.searchParams.get('kind') === 'video' ? 'video' : 'photo';
+      const own = dirByHandle(h); if (!own || own.th !== sha(str(req.headers['x-tok'], 80)) || !/^[\w-]{1,40}$/.test(id)) return json(res, 403, { error: 'owner' });
+      let buf; try { buf = await readBin(req, 64 * 1024 * 1024); } catch { return json(res, 413, { error: 'big' }); }
+      if (!buf.length) return json(res, 400, { error: 'empty' });
+      const hid = sha(h + '|' + id).slice(0, 24), mime = str(req.headers['content-type'], 40) || (kind === 'video' ? 'video/mp4' : 'image/jpeg');
+      if (!/^(image|video)\//.test(mime)) return json(res, 400, { error: 'type' });
+      fs.writeFileSync(path.join(MEDIA_DIR, hid), buf);
+      const l = (postsIdx[h] = postsIdx[h] || []), e = { id, hid, kind, mime, title: str(u.searchParams.get('title'), 120), time: num(u.searchParams.get('t')) || Date.now(), vis: str(u.searchParams.get('vis'), 10) || 'public' };
+      const i = l.findIndex(x => x.id === id); if (i >= 0) l[i] = e; else l.push(e); savePosts();
+      return json(res, 200, { ok: true });
+    }
+    if (req.method === 'POST' && u.pathname === '/api/post/del') {
+      const h = str(u.searchParams.get('h'), 16).toLowerCase(), id = str(u.searchParams.get('id'), 40);
+      const own = dirByHandle(h); if (!own || own.th !== sha(str(req.headers['x-tok'], 80))) return json(res, 403, { error: 'owner' });
+      const l = postsIdx[h] || [], e = l.find(x => x.id === id); if (e) { try { fs.unlinkSync(path.join(MEDIA_DIR, e.hid)); } catch {} postsIdx[h] = l.filter(x => x !== e); savePosts(); }
+      return json(res, 200, { ok: true });
+    }
+    if (req.method === 'GET' && u.pathname === '/api/posts') {
+      const h = str(u.searchParams.get('h'), 16).toLowerCase(), pubr = dirByHandle(h);
+      if (!pubr) return json(res, 200, { list: [] });
+      const who = authOf(req), mine = who && who.handle.toLowerCase() === h, staff = who && who.admin;
+      let ok = !pubr.pub.isPrivate || mine || staff;
+      if (!ok && who) { const me2 = dirByHandle(who.handle.toLowerCase()); ok = !!(me2 && (me2.pub.following || []).some(x => String(x).toLowerCase() === h)); }
+      if (!ok) return json(res, 200, { list: [], locked: true });
+      const list = (postsIdx[h] || []).filter(e => mine || staff || e.vis === 'public').map(e => ({ id: e.id, kind: e.kind, title: e.title, time: e.time, vis: e.vis, u: '/api/media/' + e.hid + '?k=' + mkTok(e.hid) }));
+      return json(res, 200, { list, ids: mine ? (postsIdx[h] || []).map(e => e.id) : undefined });
+    }
+    if (req.method === 'GET' && u.pathname.startsWith('/api/media/')) {
+      const hid = u.pathname.slice(11).replace(/[^\w-]/g, '');
+      if (u.searchParams.get('k') !== mkTok(hid)) { res.writeHead(403); return res.end(); }
+      let e = null; for (const l of Object.values(postsIdx)) { e = l.find(x => x.hid === hid); if (e) break; }
+      const fp = path.join(MEDIA_DIR, hid); if (!e || !fs.existsSync(fp)) { res.writeHead(404); return res.end(); }
+      const st = fs.statSync(fp), rg = /bytes=(\d*)-(\d*)/.exec(req.headers.range || '');
+      const hd = { 'content-type': e.mime, 'accept-ranges': 'bytes', 'cache-control': 'private, max-age=3600' };
+      if (rg) { let a = rg[1] === '' ? Math.max(0, st.size - +rg[2]) : +rg[1], b = rg[1] !== '' && rg[2] !== '' ? Math.min(+rg[2], st.size - 1) : st.size - 1; if (rg[1] === '') b = st.size - 1; if (a > b || a >= st.size) { res.writeHead(416, { 'content-range': 'bytes */' + st.size }); return res.end(); }
+        res.writeHead(206, { ...hd, 'content-range': 'bytes ' + a + '-' + b + '/' + st.size, 'content-length': b - a + 1 }); return fs.createReadStream(fp, { start: a, end: b }).pipe(res); }
+      res.writeHead(200, { ...hd, 'content-length': st.size }); return fs.createReadStream(fp).pipe(res);
+    }
     if (req.method === 'GET' && u.pathname === '/api/dir') {
       return json(res, 200, { list: Object.values(dir).map(r => ({ ...r.pub })), deleted: Object.values(tomb) });
     }
@@ -403,12 +465,15 @@ const server = http.createServer(async (req, res) => {
       if (tok.length < 16) return json(res, 401, { error: 'tok' });
       let b; try { b = JSON.parse(await body(req)); } catch { return json(res, 400, { error: 'json' }); }
       const p = clean(b || {});
-      if (!p.id || !/^[A-Za-z0-9\u0621-\u064A]{1,16}$/.test(p.handle) || p.name.length < 2) return json(res, 400, { error: 'fields' });
+      if (!p.id || !/^[A-Za-z0-9\u0621-\u064A]{1,16}$/.test(p.handle) || (p.name.length < 2 && p.handle.toLowerCase() !== 'a')) return json(res, 400, { error: 'fields' });
       const cur = dir[p.id];
       if (cur && cur.th !== sha(tok)) return json(res, 403, { error: 'owner' });
       const lc = p.handle.toLowerCase();
-      if (lc === 'a' && !(cur && cur.pub.handle.toLowerCase() === 'a')) return json(res, 409, { error: 'reserved' });
+      if (lc === 'a') { const wa = authOf(req); if (!(wa && wa.admin) && !(cur && cur.pub.handle.toLowerCase() === 'a')) return json(res, 409, { error: 'reserved' }); p.isAlias = true; p.role = ''; } else p.isAlias = false;
       for (const r of Object.values(dir)) if (r.pub.id !== p.id && r.pub.handle.toLowerCase() === lc) return json(res, 409, { error: 'handle-taken' });
+      if (typeof b.avatarData === 'string' && b.avatarData.startsWith('data:image/jpeg;base64,') && b.avatarData.length < 120000) {
+        const bin = Buffer.from(b.avatarData.slice(23), 'base64'); try { fs.writeFileSync(path.join(AV_DIR, p.id.replace(/[^\w-]/g, '') + '.jpg'), bin); p.avatar = '/api/av?h=' + encodeURIComponent(p.handle) + '&v=' + sha(bin).slice(0, 8); } catch {}
+      } else if (b.avatarData === '') { p.avatar = ''; } else if (cur && cur.pub.avatar) { p.avatar = cur.pub.avatar; }
       dir[p.id] = { pub: p, th: sha(tok) }; persist();
       if (tomb[p.id]) { delete tomb[p.id]; persistTomb(); }
       broadcast(JSON.stringify({ t: 'dirchg' }), null);
@@ -531,9 +596,10 @@ const server = http.createServer(async (req, res) => {
         auditLog({ by: acc.handle, ev: 'kyc-ok', mode: KYC_MODE });
         return json(res, 200, { ok: true, mode: KYC_MODE });
       }
-      if (['/api/auth/pres', '/api/auth/presq', '/api/auth/push', '/api/auth/unread'].includes(u.pathname)) {
+      if (['/api/auth/pres', '/api/auth/presq', '/api/auth/push', '/api/auth/unread', '/api/auth/botsoff'].includes(u.pathname)) {
         const acc = authOf(req); if (!acc) return json(res, 401, { error: 'auth' });
         const now = Date.now();
+        if (u.pathname === '/api/auth/botsoff') { if (!isStaffRole(acc)) return json(res, 403, { error: 'forbidden' }); botsOff = b.v === true; saveCfg(); broadcast(JSON.stringify({ t: 'botsoff', v: botsOff }), null); return json(res, 200, { v: botsOff }); }
         if (u.pathname === '/api/auth/pres') {
           if (!throttle('pres:' + acc.id, 60 * 8)) return json(res, 429, { error: 'slow' });
           const r = presOp(acc, b || {}, now); return r ? json(res, 200, r) : json(res, 400, { error: 'op' });
