@@ -301,10 +301,15 @@ async function notifyPush(acc, msg) {
   }
 }
 const PUSH_TXT = { dm: ['✉', 'رسالة جديدة'], dmreq: ['✉', 'طلب مراسلة'], dmacc: ['✉', 'تم قبول طلب المراسلة'], sgift: ['🎁', 'وصلتك هدية'], visit: ['👤', 'زيارة لملفك'], follow: ['➕', 'متابع جديد'] };
-function pushUnread(acc, m) {              // recipient has no open app: count it on the server and push the number to the app icon
+function pushUnread(acc, m) {              // recipient has no open app: count it on the server, keep it for the in-app list, push it
   const tx = PUSH_TXT[m.t]; if (!tx) return;
-  acc.unread = Math.min(9999, (acc.unread || 0) + 1); persistAcc();
-  notifyPush(acc, { title: 'Doc', body: tx[0] + ' ' + tx[1] + (m.t === 'dm' && m.fromName ? ' — ' + str(m.fromName, 30) : ''), tag: 'doc-' + m.t });
+  if (m.t === 'visit' && m.anon) return;                                   // an anonymous visit shows nothing (same rule as in the app)
+  const who = m.t === 'visit' ? { h: str(m.by, 16), n: str(m.name, 30) } : m.t === 'follow' ? { h: str(m.h, 16), n: str(m.n, 30) } : { h: '', n: str(m.fromName, 30) };
+  acc.unread = Math.min(9999, (acc.unread || 0) + 1);
+  if (m.t === 'follow' && who.h) { acc.inbox = [...(acc.inbox || []), { id: crypto.randomBytes(6).toString('hex'), t: m.t, h: who.h, n: who.n, time: Date.now() }].slice(-60); }
+  persistAcc();
+  const body = (who.n ? who.n : '') + (who.h && (m.t === 'visit' || m.t === 'follow') ? ' @' + who.h : '');   // title = the event, body = who (no repeated app name)
+  notifyPush(acc, { title: tx[0] + ' ' + tx[1], body: body || tx[1], tag: 'doc-' + m.t + '-' + (who.h || 'x') });
 }
 const STATIC = {};
 for (const [f, t] of Object.entries({ 'favicon.ico': 'image/x-icon', 'favicon-16.png': 'image/png', 'favicon-32.png': 'image/png', 'favicon-48.png': 'image/png', 'apple-touch-icon.png': 'image/png', 'icon-192.png': 'image/png', 'icon-512.png': 'image/png', 'icon-1024.png': 'image/png', 'icon.svg': 'image/svg+xml', 'icon-maskable.svg': 'image/svg+xml', 'logo.svg': 'image/svg+xml', 'logo-source.svg': 'image/svg+xml', 'logo-dark.svg': 'image/svg+xml', 'logo.png': 'image/png', 'watermark.svg': 'image/svg+xml', 'watermark.png': 'image/png', 'manifest.webmanifest': 'application/manifest+json', 'sw.js': 'text/javascript; charset=utf-8' })) STATIC['/' + f] = t;
@@ -607,7 +612,7 @@ const server = http.createServer(async (req, res) => {
         auditLog({ by: acc.handle, ev: 'kyc-ok', mode: KYC_MODE });
         return json(res, 200, { ok: true, mode: KYC_MODE });
       }
-      if (['/api/auth/pres', '/api/auth/presq', '/api/auth/presall', '/api/auth/watch', '/api/auth/wnow', '/api/auth/push', '/api/auth/unread', '/api/auth/botsoff'].includes(u.pathname)) {
+      if (['/api/auth/pres', '/api/auth/presq', '/api/auth/presall', '/api/auth/watch', '/api/auth/wnow', '/api/auth/push', '/api/auth/unread', '/api/auth/inbox', '/api/auth/botsoff'].includes(u.pathname)) {
         const acc = authOf(req); if (!acc) return json(res, 401, { error: 'auth' });
         const now = Date.now();
         if (u.pathname === '/api/auth/botsoff') { if (!isStaffRole(acc)) return json(res, 403, { error: 'forbidden' }); botsOff = b.v === true; saveCfg(); broadcast(JSON.stringify({ t: 'botsoff', v: botsOff }), null); return json(res, 200, { v: botsOff }); }
@@ -655,6 +660,9 @@ const server = http.createServer(async (req, res) => {
           const sb = b && b.sub, ep = str(sb && sb.endpoint, 600), k = sb && sb.keys;
           if (!(/^https:\/\//.test(ep) || (process.env.DOC_PUSH_TEST === '1' && /^http:\/\/127\.0\.0\.1:\d+\//.test(ep))) || !k || typeof k.p256dh !== 'string' || typeof k.auth !== 'string' || Buffer.from(k.p256dh, 'base64url').length !== 65) return json(res, 400, { error: 'sub' });
           acc.push = [...(acc.push || []).filter(x => x.endpoint !== ep), { endpoint: ep, keys: { p256dh: str(k.p256dh, 120), auth: str(k.auth, 40) }, t: now }].slice(-5); persistAcc(); return json(res, 200, { ok: true, unread: acc.unread || 0 });
+        }
+        if (u.pathname === '/api/auth/inbox') {       // events that arrived while the app was closed (visits / new followers); read once, then cleared
+          const l = acc.inbox || []; acc.inbox = []; persistAcc(); return json(res, 200, { l });
         }
         if (u.pathname === '/api/auth/unread') {
           const n = Math.max(0, Math.min(9999, Math.floor(num(b && b.n)))); acc.unread = n; persistAcc();
